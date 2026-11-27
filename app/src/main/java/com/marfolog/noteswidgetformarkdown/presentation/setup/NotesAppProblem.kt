@@ -6,11 +6,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.marfolog.noteswidgetformarkdown.R
 import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesApps
 import com.marfolog.noteswidgetformarkdown.presentation.widget.OpenWith
@@ -37,24 +44,32 @@ internal fun notesAppProblem(installed: Boolean?, logseqDatabase: Boolean, anyEd
 
 /**
  * Says so when the chosen app cannot open notes here: it is not installed (any more), it is Logseq 2,
- * which keeps no files, or nothing on the phone opens Markdown. Checked on every composition of
- * settings, so it follows an app installed or removed meanwhile.
+ * which keeps no files, or nothing on the phone opens Markdown. Checked again each time settings
+ * is resumed, so it follows an app installed or removed meanwhile.
  */
 @Composable
 internal fun NotesAppProblem(openWith: OpenWith) {
     val context = LocalContext.current
-    val problem = remember(openWith) {
-        notesAppProblem(
-            installed = NotesApps.isInstalled(context, openWith),
-            logseqDatabase = openWith == OpenWith.Logseq && NotesApps.isLogseqDatabaseVersion(context),
-            anyEditor = NotesApps.anyMarkdownEditor(context),
-            openWith = openWith
-        )
-    } ?: return
+    fun check() = notesAppProblem(
+        installed = NotesApps.isInstalled(context, openWith),
+        logseqDatabase = openWith == OpenWith.Logseq && NotesApps.isLogseqDatabaseVersion(context),
+        anyEditor = NotesApps.anyMarkdownEditor(context),
+        openWith = openWith
+    )
+    var problem by remember(openWith) { mutableStateOf(check()) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, openWith) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) problem = check()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val shown = problem ?: return
     val name = stringResource(notesAppName(openWith))
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-        text = when (problem) {
+        text = when (shown) {
             NotesAppProblemKind.NotInstalled -> stringResource(R.string.notes_app_not_installed, name)
             NotesAppProblemKind.LogseqDatabase -> stringResource(R.string.notes_app_logseq_database)
             NotesAppProblemKind.NoEditorAtAll -> stringResource(R.string.no_app_opens_notes)
