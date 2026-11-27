@@ -13,8 +13,11 @@ import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import com.marfolog.noteswidgetformarkdown.R
 
-/** Stable id of the [MoreNotesRow] item; note ids are hashes, so a fixed odd value will not clash in practice. */
-internal const val MORE_NOTES_ITEM_ID = Long.MIN_VALUE + 1
+/**
+ * Stable id of the [MoreNotesRow] item. Note ids are Int hashes widened to Long, so anything past
+ * Int.MAX_VALUE cannot clash; Glance reserves the very negative range for itself and throws there.
+ */
+internal const val MORE_NOTES_ITEM_ID = Int.MAX_VALUE.toLong() + 1
 
 /** The last line of a widget that left [count] notes out, so the list does not look complete. */
 @Composable

@@ -8,13 +8,17 @@ import org.junit.Test
 class WidgetDensityTest {
     @Test fun oneRowShowsOnlyTheTitle() = assertEquals(WidgetDensity.CompactTitle, WidgetDensity.of(40f))
 
-    @Test fun justBelowPreviewThresholdStaysTitleOnly() = assertEquals(WidgetDensity.CompactTitle, WidgetDensity.of(71.9f))
+    @Test fun justBelowPreviewThresholdStaysTitleOnly() = assertEquals(WidgetDensity.CompactTitle, WidgetDensity.of(79.9f))
 
-    @Test fun previewAppearsFromThreshold() = assertEquals(WidgetDensity.CompactPreview, WidgetDensity.of(72f))
+    @Test fun previewAppearsFromThreshold() = assertEquals(WidgetDensity.CompactPreview, WidgetDensity.of(80f))
 
-    @Test fun justBelowNormalStaysCompact() = assertEquals(WidgetDensity.CompactPreview, WidgetDensity.of(99.9f))
+    @Test fun justBelowNormalStaysCompact() = assertEquals(WidgetDensity.CompactPreview, WidgetDensity.of(124.9f))
 
-    @Test fun declaredMinimumHeightIsNormal() = assertEquals(WidgetDensity.Normal, WidgetDensity.of(110f))
+    @Test fun twoRowsAreNormal() = assertEquals(WidgetDensity.Normal, WidgetDensity.of(130f))
+
+    @Test fun oneLauncherRowIsCompactWithPreview() = assertEquals(WidgetDensity.CompactPreview, WidgetDensity.of(105f))
+
+    @Test fun belowPreviewIsTitleOnly() = assertEquals(WidgetDensity.CompactTitle, WidgetDensity.of(79f))
 
     @Test fun compactFlag() {
         assertTrue(WidgetDensity.CompactTitle.isCompact)
