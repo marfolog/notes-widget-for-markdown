@@ -168,7 +168,9 @@
     <string name="onboarding_app_question">Which app do you write your notes in?</string>
     <string name="onboarding_app_other">Another app</string>
     <string name="onboarding_app_hint_obsidian">Pick your vault, or the folder inside it that holds your notes.</string>
-    <string name="onboarding_app_hint_markor">Pick Documents/markor (Markor creates it the first time you open it), or the folder you set as your notebook in Markor.</string>
+    <string name="onboarding_app_hint_markor">Pick Documents/markor (Markor creates it the first time you open it, or make it with “New folder” in the picker), or the folder you set as your notebook in Markor.</string>
+    <string name="onboarding_no_editor">To open your notes you also need an app that edits Markdown. Markor is free and simple.</string>
+    <string name="onboarding_get_markor">Get Markor</string>
     <string name="onboarding_app_hint_logseq">Pick the journals folder inside your Logseq graph for daily pages, or the pages folder for the rest.</string>
     <string name="onboarding_app_hint_other">Pick the folder with your Markdown (.md) files. Tapping a note opens it in your Markdown app.</string>
     <string name="open_note_with">Open note with</string>

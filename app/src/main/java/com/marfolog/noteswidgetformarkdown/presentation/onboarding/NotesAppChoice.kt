@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -55,6 +56,25 @@ internal object NotesAppChoice {
     fun offered(installed: List<OpenWith>, logseqDatabase: Boolean): List<OpenWith> =
         installed.filterNot { it == OpenWith.Logseq && logseqDatabase } + OpenWith.DefaultApp
 
+    /**
+     * Whether to point at a Markdown editor: only when none of the named apps is there and nothing
+     * else on the phone opens Markdown either, so a note tap would have nowhere to go.
+     */
+    fun shouldOfferEditor(namedInstalled: List<OpenWith>, anyEditor: Boolean): Boolean =
+        namedInstalled.isEmpty() && !anyEditor
+
+    fun shouldOfferEditor(context: Context): Boolean = shouldOfferEditor(
+        namedInstalled = NAMED_NOTES_APPS.filter { NotesApps.isInstalled(context, it) == true },
+        anyEditor = NotesApps.anyMarkdownEditor(context)
+    )
+
+    /** After coming back to the guide: a stored choice stays, otherwise the app now installed is suggested. */
+    fun afterResume(stored: Boolean, current: OpenWith, suggested: OpenWith): OpenWith =
+        if (stored) current else suggested
+
+    fun hasStored(context: Context): Boolean =
+        context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE).contains(SetupActivity.KEY_OPEN_WITH)
+
     @StringRes
     fun folderHint(openWith: OpenWith): Int = when (openWith) {
         OpenWith.Obsidian -> R.string.onboarding_app_hint_obsidian
@@ -73,7 +93,13 @@ internal object NotesAppChoice {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun NotesAppChooser(offered: List<OpenWith>, selected: OpenWith, onSelect: (OpenWith) -> Unit) {
+internal fun NotesAppChooser(
+    offered: List<OpenWith>,
+    selected: OpenWith,
+    onSelect: (OpenWith) -> Unit,
+    offerEditor: Boolean = false,
+    onGetEditor: () -> Unit = {}
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.onboarding_app_question),
@@ -96,6 +122,14 @@ internal fun NotesAppChooser(offered: List<OpenWith>, selected: OpenWith, onSele
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (offerEditor) {
+            Text(
+                text = stringResource(R.string.onboarding_no_editor),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            TextButton(onClick = onGetEditor) { Text(stringResource(R.string.onboarding_get_markor)) }
+        }
         Spacer(modifier = Modifier.height(12.dp))
     }
 }

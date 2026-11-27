@@ -53,6 +53,7 @@ object UsageEvent {
     const val FOLDER_PICKER_CLOSED = "folder_picker_closed"
     const val STARTER_OFFER_TAPPED = "starter_offer_tapped"
     const val STARTER_FOLDER = "starter_folder"
+    const val GET_EDITOR_TAPPED = "get_editor_tapped"
 
     const val SYNC_PROBLEM_SHOWN = "sync_problem_shown"
 

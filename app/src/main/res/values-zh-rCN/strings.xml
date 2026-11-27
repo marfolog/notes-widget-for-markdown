@@ -154,7 +154,9 @@
     <string name="onboarding_app_question">你用哪个应用写笔记？</string>
     <string name="onboarding_app_other">其他应用</string>
     <string name="onboarding_app_hint_obsidian">选择你的仓库，或其中存放笔记的文件夹。</string>
-    <string name="onboarding_app_hint_markor">选择 Documents/markor（Markor 首次打开时会创建），或你在 Markor 中设为笔记本的文件夹。</string>
+    <string name="onboarding_app_hint_markor">选择 Documents/markor（Markor 首次打开时会创建，也可以在选择器中用“新建文件夹”创建），或你在 Markor 中设为笔记本的文件夹。</string>
+    <string name="onboarding_no_editor">打开笔记还需要一个能编辑 Markdown 的应用。Markor 免费且简单。</string>
+    <string name="onboarding_get_markor">获取 Markor</string>
     <string name="onboarding_app_hint_logseq">每日页面请选择 Logseq 图谱中的 journals 文件夹，其他页面请选择 pages 文件夹。</string>
     <string name="onboarding_app_hint_other">选择存放 Markdown（.md）文件的文件夹。点按笔记会在你的 Markdown 应用中打开。</string>
     <string name="open_note_with">打开笔记</string>

@@ -157,7 +157,9 @@
     <string name="onboarding_app_question">У якому застосунку ви пишете нотатки?</string>
     <string name="onboarding_app_other">Інший застосунок</string>
     <string name="onboarding_app_hint_obsidian">Виберіть сховище або папку в ньому, де лежать нотатки.</string>
-    <string name="onboarding_app_hint_markor">Виберіть Documents/markor (Markor створює її під час першого запуску) або папку, задану в Markor як блокнот.</string>
+    <string name="onboarding_app_hint_markor">Виберіть Documents/markor (Markor створює її під час першого запуску, або створіть її кнопкою «Нова папка» у вікні вибору) чи папку, задану в Markor як блокнот.</string>
+    <string name="onboarding_no_editor">Щоб відкривати нотатки, потрібен ще застосунок, який редагує Markdown. Markor безкоштовний і простий.</string>
+    <string name="onboarding_get_markor">Завантажити Markor</string>
     <string name="onboarding_app_hint_logseq">Виберіть папку journals у графі Logseq для щоденних сторінок або папку pages для решти.</string>
     <string name="onboarding_app_hint_other">Виберіть папку з файлами Markdown (.md). Дотик до нотатки відкриє її у вашому застосунку для Markdown.</string>
     <string name="open_note_with">Відкрити нотатку в</string>

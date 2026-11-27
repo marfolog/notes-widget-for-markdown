@@ -156,7 +156,9 @@
     <string name="onboarding_app_question">Em qual app você escreve suas notas?</string>
     <string name="onboarding_app_other">Outro app</string>
     <string name="onboarding_app_hint_obsidian">Escolha seu cofre ou a pasta dentro dele com suas notas.</string>
-    <string name="onboarding_app_hint_markor">Escolha Documents/markor (o Markor cria a pasta na primeira vez que é aberto) ou a pasta definida como caderno no Markor.</string>
+    <string name="onboarding_app_hint_markor">Escolha Documents/markor (o Markor cria a pasta na primeira vez que é aberto, ou crie você mesmo com “Nova pasta” no seletor) ou a pasta definida como caderno no Markor.</string>
+    <string name="onboarding_no_editor">Para abrir suas notas, você também precisa de um app que edite Markdown. O Markor é gratuito e simples.</string>
+    <string name="onboarding_get_markor">Baixar o Markor</string>
     <string name="onboarding_app_hint_logseq">Escolha a pasta journals do seu grafo do Logseq para as páginas diárias, ou a pasta pages para o resto.</string>
     <string name="onboarding_app_hint_other">Escolha a pasta com seus arquivos Markdown (.md). Tocar numa nota a abre no seu app de Markdown.</string>
     <string name="open_note_with">Abrir nota com</string>

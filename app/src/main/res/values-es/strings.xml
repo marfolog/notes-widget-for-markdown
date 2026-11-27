@@ -156,7 +156,9 @@
     <string name="onboarding_app_question">¿En qué app escribes tus notas?</string>
     <string name="onboarding_app_other">Otra app</string>
     <string name="onboarding_app_hint_obsidian">Elige tu bóveda o la carpeta dentro de ella que tiene tus notas.</string>
-    <string name="onboarding_app_hint_markor">Elige Documents/markor (Markor la crea la primera vez que lo abres) o la carpeta que configuraste como cuaderno en Markor.</string>
+    <string name="onboarding_app_hint_markor">Elige Documents/markor (Markor la crea la primera vez que lo abres, o créala con «Nueva carpeta» en el selector) o la carpeta que configuraste como cuaderno en Markor.</string>
+    <string name="onboarding_no_editor">Para abrir tus notas también necesitas una app que edite Markdown. Markor es gratis y sencillo.</string>
+    <string name="onboarding_get_markor">Obtener Markor</string>
     <string name="onboarding_app_hint_logseq">Elige la carpeta journals de tu grafo de Logseq para las páginas diarias, o la carpeta pages para el resto.</string>
     <string name="onboarding_app_hint_other">Elige la carpeta con tus archivos Markdown (.md). Al tocar una nota se abre en tu app de Markdown.</string>
     <string name="open_note_with">Abrir la nota con</string>

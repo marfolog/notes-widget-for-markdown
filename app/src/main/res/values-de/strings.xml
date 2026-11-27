@@ -155,7 +155,9 @@
     <string name="onboarding_app_question">In welcher App schreibst du deine Notizen?</string>
     <string name="onboarding_app_other">Andere App</string>
     <string name="onboarding_app_hint_obsidian">Wähle deinen Vault oder den Ordner darin, der deine Notizen enthält.</string>
-    <string name="onboarding_app_hint_markor">Wähle Documents/markor (Markor legt den Ordner beim ersten Öffnen an) oder den Ordner, den du in Markor als Notizbuch eingestellt hast.</string>
+    <string name="onboarding_app_hint_markor">Wähle Documents/markor (Markor legt den Ordner beim ersten Öffnen an, oder erstelle ihn mit „Neuer Ordner“ in der Auswahl) oder den Ordner, den du in Markor als Notizbuch eingestellt hast.</string>
+    <string name="onboarding_no_editor">Zum Öffnen deiner Notizen brauchst du außerdem eine App, die Markdown bearbeiten kann. Markor ist kostenlos und einfach.</string>
+    <string name="onboarding_get_markor">Markor holen</string>
     <string name="onboarding_app_hint_logseq">Wähle den journals-Ordner in deinem Logseq-Graphen für Tagesseiten oder den pages-Ordner für den Rest.</string>
     <string name="onboarding_app_hint_other">Wähle den Ordner mit deinen Markdown-Dateien (.md). Ein Tippen auf eine Notiz öffnet sie in deiner Markdown-App.</string>
     <string name="open_note_with">Notiz öffnen mit</string>

@@ -157,7 +157,9 @@
     <string name="onboarding_app_question">В каком приложении вы пишете заметки?</string>
     <string name="onboarding_app_other">Другое приложение</string>
     <string name="onboarding_app_hint_obsidian">Выберите хранилище или папку в нём, где лежат заметки.</string>
-    <string name="onboarding_app_hint_markor">Выберите Documents/markor (Markor создаёт её при первом запуске) или папку, заданную в Markor как блокнот.</string>
+    <string name="onboarding_app_hint_markor">Выберите Documents/markor (Markor создаёт её при первом запуске, или создайте её кнопкой «Новая папка» в окне выбора) либо папку, заданную в Markor как блокнот.</string>
+    <string name="onboarding_no_editor">Чтобы открывать заметки, нужно ещё приложение, которое редактирует Markdown. Markor бесплатный и простой.</string>
+    <string name="onboarding_get_markor">Скачать Markor</string>
     <string name="onboarding_app_hint_logseq">Выберите папку journals в графе Logseq для ежедневных страниц или папку pages для остальных.</string>
     <string name="onboarding_app_hint_other">Выберите папку с файлами Markdown (.md). Нажатие на заметку откроет её в приложении для Markdown.</string>
     <string name="open_note_with">Открыть заметку в</string>

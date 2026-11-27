@@ -157,7 +157,9 @@
     <string name="onboarding_app_question">V jaké appce si píšete poznámky?</string>
     <string name="onboarding_app_other">Jiná appka</string>
     <string name="onboarding_app_hint_obsidian">Vyberte svůj vault nebo složku v něm, kde máte poznámky.</string>
-    <string name="onboarding_app_hint_markor">Vyberte Documents/markor (Markor ji vytvoří při prvním otevření) nebo složku, kterou máte v Markoru nastavenou jako notebook.</string>
+    <string name="onboarding_app_hint_markor">Vyberte Documents/markor (Markor ji vytvoří při prvním otevření, nebo ji založte tlačítkem „Nová složka“ ve výběru) nebo složku, kterou máte v Markoru nastavenou jako notebook.</string>
+    <string name="onboarding_no_editor">K otevírání poznámek potřebujete i appku, která umí Markdown. Markor je zdarma a jednoduchý.</string>
+    <string name="onboarding_get_markor">Stáhnout Markor</string>
     <string name="onboarding_app_hint_logseq">Vyberte složku journals ve svém grafu Logseq pro denní stránky, nebo pages pro ostatní.</string>
     <string name="onboarding_app_hint_other">Vyberte složku se soubory Markdown (.md). Ťuknutí na poznámku ji otevře ve vaší appce na Markdown.</string>
     <string name="open_note_with">Otevřít poznámku v</string>

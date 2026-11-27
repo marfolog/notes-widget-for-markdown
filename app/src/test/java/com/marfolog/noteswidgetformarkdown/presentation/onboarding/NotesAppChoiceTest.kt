@@ -39,4 +39,18 @@ class NotesAppChoiceTest {
     fun `every choice has a folder hint`() {
         OpenWith.entries.forEach { NotesAppChoice.folderHint(it) }
     }
+
+    @Test
+    fun `the editor is offered only when nothing opens Markdown`() {
+        assertEquals(true, NotesAppChoice.shouldOfferEditor(emptyList(), anyEditor = false))
+        assertEquals(false, NotesAppChoice.shouldOfferEditor(emptyList(), anyEditor = true))
+        assertEquals(false, NotesAppChoice.shouldOfferEditor(listOf(OpenWith.Markor), anyEditor = false))
+        assertEquals(false, NotesAppChoice.shouldOfferEditor(listOf(OpenWith.Obsidian), anyEditor = true))
+    }
+
+    @Test
+    fun `a stored choice survives coming back and none is replaced by the suggestion`() {
+        assertEquals(OpenWith.DefaultApp, NotesAppChoice.afterResume(true, OpenWith.DefaultApp, OpenWith.Markor))
+        assertEquals(OpenWith.Markor, NotesAppChoice.afterResume(false, OpenWith.DefaultApp, OpenWith.Markor))
+    }
 }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +23,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.ui.unit.dp
 import com.marfolog.noteswidgetformarkdown.R
 import com.marfolog.noteswidgetformarkdown.presentation.setup.NotesFolderSelection
@@ -30,6 +34,7 @@ import com.marfolog.noteswidgetformarkdown.presentation.setup.launchSafely
 import com.marfolog.noteswidgetformarkdown.presentation.setup.subfolderPickerStart
 import com.marfolog.noteswidgetformarkdown.presentation.widget.AddButtons
 import com.marfolog.noteswidgetformarkdown.util.AppLog
+import com.marfolog.noteswidgetformarkdown.util.MarkdownEditorStore
 import com.marfolog.noteswidgetformarkdown.util.ReportingConsent
 import com.marfolog.noteswidgetformarkdown.util.Telemetry
 import com.marfolog.noteswidgetformarkdown.util.TelemetrySwitch
@@ -52,7 +57,22 @@ internal fun OnboardingScreen(session: OnboardingSession, onLeave: () -> Unit) {
     var progress by remember { mutableStateOf(OnboardingStore.progress(context)) }
     var notesUri by rememberSaveable { mutableStateOf(OnboardingStore.notesUri(context)) }
     var notesApp by remember { mutableStateOf(NotesAppChoice.current(context)) }
-    val notesApps = remember { NotesAppChoice.offered(context) }
+    var notesApps by remember { mutableStateOf(NotesAppChoice.offered(context)) }
+    var offerEditor by remember { mutableStateOf(NotesAppChoice.shouldOfferEditor(context)) }
+
+    // Markor may have been installed from the store page the button opened: look again on return.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                notesApps = NotesAppChoice.offered(context)
+                offerEditor = NotesAppChoice.shouldOfferEditor(context)
+                notesApp = NotesAppChoice.afterResume(NotesAppChoice.hasStored(context), notesApp, NotesAppChoice.current(context))
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     fun refresh() {
         progress = OnboardingStore.progress(context)
@@ -141,6 +161,11 @@ internal fun OnboardingScreen(session: OnboardingSession, onLeave: () -> Unit) {
                     folder = rememberFolderSummary(notesUri),
                     notesApps = notesApps,
                     notesApp = notesApp,
+                    offerEditor = offerEditor,
+                    onGetEditor = {
+                        Telemetry.event(UsageEvent.GET_EDITOR_TAPPED)
+                        MarkdownEditorStore.openMarkor(context)
+                    },
                     onNotesApp = { app ->
                         notesApp = app
                         NotesAppChoice.store(context, app)

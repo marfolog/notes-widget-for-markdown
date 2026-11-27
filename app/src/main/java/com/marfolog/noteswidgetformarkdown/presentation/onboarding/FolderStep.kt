@@ -50,6 +50,8 @@ internal fun ColumnScope.FolderStep(
     folder: FolderSummary?,
     notesApps: List<OpenWith>,
     notesApp: OpenWith,
+    offerEditor: Boolean,
+    onGetEditor: () -> Unit,
     onNotesApp: (OpenWith) -> Unit,
     onPick: () -> Unit,
     onPickSubfolder: (SubfolderCount) -> Unit,
@@ -67,7 +69,13 @@ internal fun ColumnScope.FolderStep(
         titleRes = R.string.onboarding_folder_title,
         bodyRes = R.string.onboarding_folder_body,
         content = {
-            NotesAppChooser(offered = notesApps, selected = notesApp, onSelect = onNotesApp)
+            NotesAppChooser(
+                offered = notesApps,
+                selected = notesApp,
+                onSelect = onNotesApp,
+                offerEditor = offerEditor,
+                onGetEditor = onGetEditor
+            )
             if (folder != null) {
                 val problem = diagnosis?.let { folderProblemText(folder.name, it, R.string.onboarding_folder_empty) }
                 StatusCard(

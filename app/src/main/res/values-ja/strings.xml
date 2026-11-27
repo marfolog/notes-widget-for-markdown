@@ -154,7 +154,9 @@
     <string name="onboarding_app_question">どのアプリでノートを書いていますか？</string>
     <string name="onboarding_app_other">ほかのアプリ</string>
     <string name="onboarding_app_hint_obsidian">Vault、またはその中のノートがあるフォルダを選んでください。</string>
-    <string name="onboarding_app_hint_markor">Documents/markor（Markor を初めて開くと作成されます）、または Markor でノートブックに設定したフォルダを選んでください。</string>
+    <string name="onboarding_app_hint_markor">Documents/markor を選んでください（Markor を初めて開くと作成されます。選択画面の「新しいフォルダ」で作ることもできます）。または Markor でノートブックに設定したフォルダでも構いません。</string>
+    <string name="onboarding_no_editor">ノートを開くには、Markdown を編集できるアプリも必要です。Markor は無料でシンプルです。</string>
+    <string name="onboarding_get_markor">Markor を入手</string>
     <string name="onboarding_app_hint_logseq">日々のページには Logseq グラフ内の journals フォルダを、それ以外には pages フォルダを選んでください。</string>
     <string name="onboarding_app_hint_other">Markdown（.md）ファイルのあるフォルダを選んでください。ノートをタップすると Markdown アプリで開きます。</string>
     <string name="open_note_with">ノートを開く</string>
