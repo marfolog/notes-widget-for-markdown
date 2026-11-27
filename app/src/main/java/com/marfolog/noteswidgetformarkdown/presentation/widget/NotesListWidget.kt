@@ -90,6 +90,7 @@ class NotesListWidget : GlanceAppWidget() {
                             when (val state = current.state) {
                                 is WidgetState.Success -> NoteNameList(
                                     notes = state.notes,
+                                    moreCount = state.moreCount,
                                     vaultName = current.vaultName,
                                     noteFolderPath = current.noteFolderPath,
                                     cardAppearances = current.cardAppearances,
@@ -121,6 +122,7 @@ class NotesListWidget : GlanceAppWidget() {
 @Composable
 private fun NoteNameList(
     notes: List<NoteSummary>,
+    moreCount: Int,
     vaultName: String?,
     noteFolderPath: String?,
     cardAppearances: CardAppearances,
@@ -143,6 +145,7 @@ private fun NoteNameList(
                 Spacer(modifier = GlanceModifier.height(4.dp))
             }
         }
+        if (moreCount > 0) item(itemId = MORE_NOTES_ITEM_ID) { MoreNotesRow(moreCount) }
     }
 }
 

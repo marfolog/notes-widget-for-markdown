@@ -14,6 +14,9 @@
     <string name="widget_permission_lost">权限已失效</string>
     <string name="widget_permission_hint">点按以重新选择文件夹</string>
     <string name="widget_no_notes">没有笔记</string>
+    <plurals name="widget_more_notes">
+        <item quantity="other">还有 %d 条笔记</item>
+    </plurals>
     <string name="widget_pick_folder_hint">点按铅笔图标选择笔记文件夹</string>
     <string name="widget_permission_lost_short">文件夹权限已失效 — 请打开设置</string>
     <string name="widget_new_note_name">新建笔记</string>

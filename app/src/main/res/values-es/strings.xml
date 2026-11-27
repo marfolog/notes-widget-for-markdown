@@ -14,6 +14,11 @@
     <string name="widget_permission_lost">Permiso perdido</string>
     <string name="widget_permission_hint">Toca para volver a elegir la carpeta</string>
     <string name="widget_no_notes">No hay notas</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d nota más</item>
+        <item quantity="many">+ %d notas más</item>
+        <item quantity="other">+ %d notas más</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Toca el lápiz para elegir tu carpeta de notas</string>
     <string name="widget_permission_lost_short">Permiso de carpeta perdido — abre los ajustes</string>
     <string name="widget_new_note_name">Nota nueva</string>

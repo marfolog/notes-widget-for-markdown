@@ -14,6 +14,11 @@
     <string name="widget_permission_lost">Autorisation perdue</string>
     <string name="widget_permission_hint">Touchez pour resélectionner le dossier</string>
     <string name="widget_no_notes">Aucune note</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d autre note</item>
+        <item quantity="many">+ %d autres notes</item>
+        <item quantity="other">+ %d autres notes</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Touchez le crayon pour choisir votre dossier de notes</string>
     <string name="widget_permission_lost_short">Autorisation du dossier perdue — ouvrez les réglages</string>
     <string name="widget_new_note_name">Nouvelle note</string>

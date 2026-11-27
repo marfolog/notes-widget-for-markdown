@@ -158,7 +158,7 @@ private fun WidgetRoot(
         when (state) {
             is WidgetState.Uninitialized -> UninitializedContent()
             is WidgetState.PermissionLost -> PermissionLostContent()
-            is WidgetState.Success -> ConfiguredContent(state.notes, vaultName, noteFolderPath, cardAppearances, bottomBarChip, isLoading, extraNoteFolders, backgroundPercent, showAddButtons)
+            is WidgetState.Success -> ConfiguredContent(state.notes, state.moreCount, vaultName, noteFolderPath, cardAppearances, bottomBarChip, isLoading, extraNoteFolders, backgroundPercent, showAddButtons)
             is WidgetState.Empty -> ConfiguredContentEmpty(state.hint, vaultName, noteFolderPath, bottomBarChip, isLoading, backgroundPercent, showAddButtons)
             is WidgetState.Error -> ConfiguredContentError(state.message, vaultName, noteFolderPath, bottomBarChip, isLoading, backgroundPercent, showAddButtons)
         }
@@ -282,6 +282,7 @@ private fun PermissionLostContent() {
 @Composable
 private fun ConfiguredContent(
     notes: List<NoteSummary>,
+    moreCount: Int,
     vaultName: String?,
     noteFolderPath: String?,
     cardAppearances: CardAppearances,
@@ -292,7 +293,7 @@ private fun ConfiguredContent(
     showAddButtons: Boolean = true
 ) {
     ConfiguredScaffold(vaultName, noteFolderPath, bottomBarChip, backgroundPercent, isLoading, showAddButtons) {
-        NotesList(notes, vaultName, noteFolderPath, cardAppearances, extraNoteFolders)
+        NotesList(notes, moreCount, vaultName, noteFolderPath, cardAppearances, extraNoteFolders)
     }
 }
 
@@ -333,6 +334,7 @@ private fun ConfiguredContentError(
 @Composable
 private fun NotesList(
     notes: List<NoteSummary>,
+    moreCount: Int,
     vaultName: String?,
     noteFolderPath: String?,
     cardAppearances: CardAppearances,
@@ -358,6 +360,7 @@ private fun NotesList(
                 Spacer(modifier = GlanceModifier.height(8.dp))
             }
         }
+        if (moreCount > 0) item(itemId = MORE_NOTES_ITEM_ID) { MoreNotesRow(moreCount) }
     }
 }
 

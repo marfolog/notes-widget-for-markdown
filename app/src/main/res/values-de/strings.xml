@@ -14,6 +14,10 @@
     <string name="widget_permission_lost">Berechtigung verloren</string>
     <string name="widget_permission_hint">Tippen, um den Ordner erneut zu wählen</string>
     <string name="widget_no_notes">Keine Notizen gefunden</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d weitere Notiz</item>
+        <item quantity="other">+ %d weitere Notizen</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Auf den Stift tippen, um den Notizordner zu wählen</string>
     <string name="widget_permission_lost_short">Ordnerberechtigung verloren — Einstellungen öffnen</string>
     <string name="widget_new_note_name">Neue Notiz</string>

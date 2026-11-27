@@ -17,6 +17,10 @@
     <string name="widget_permission_lost">Permission lost</string>
     <string name="widget_permission_hint">Tap to re-select your folder</string>
     <string name="widget_no_notes">No notes found</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d more note</item>
+        <item quantity="other">+ %d more notes</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Tap the pencil to pick your notes folder</string>
     <string name="widget_permission_lost_short">Folder permission lost — open settings</string>
     <string name="widget_new_note_name">New Note</string>

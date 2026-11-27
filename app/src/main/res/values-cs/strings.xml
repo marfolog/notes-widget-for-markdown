@@ -14,6 +14,12 @@
     <string name="widget_permission_lost">Ztracené oprávnění</string>
     <string name="widget_permission_hint">Klepnutím vyberte složku znovu</string>
     <string name="widget_no_notes">Žádné poznámky</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d další poznámka</item>
+        <item quantity="few">+ %d další poznámky</item>
+        <item quantity="many">+ %d další poznámky</item>
+        <item quantity="other">+ %d dalších poznámek</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Složku s poznámkami vyberete klepnutím na tužku</string>
     <string name="widget_permission_lost_short">Ztracené oprávnění ke složce — otevřete nastavení</string>
     <string name="widget_new_note_name">Nová poznámka</string>

@@ -24,7 +24,8 @@ import org.koin.java.KoinJavaComponent.get
 internal sealed interface WidgetState {
     data object Uninitialized : WidgetState
     data object PermissionLost : WidgetState
-    data class Success(val notes: List<NoteSummary>) : WidgetState
+    /** [moreCount] notes did not fit under [MAX_WIDGET_NOTES] and are left out. */
+    data class Success(val notes: List<NoteSummary>, val moreCount: Int = 0) : WidgetState
     data class Empty(val hint: EmptyHint = EmptyHint.None) : WidgetState
     data class Error(val message: String) : WidgetState
 }
@@ -54,6 +55,18 @@ internal fun emptyMessageRes(hint: EmptyHint): Int = when (hint) {
     EmptyHint.EmptyFolder -> R.string.widget_folder_empty
     EmptyHint.None -> R.string.widget_no_notes
 }
+
+/**
+ * How many notes a widget shows at most. A widget is one set of RemoteViews sent to the launcher;
+ * with a few hundred cards that grew past what the launcher accepts and the widget showed only
+ * "Can't show content" (180 still fit, 330 did not). With an exact size mode the launcher gets one
+ * layout per size it reports, so the same notes can travel twice; this keeps well under the limit.
+ * Nobody scrolls that far in a widget anyway.
+ */
+internal const val MAX_WIDGET_NOTES = 60
+
+internal fun cappedForWidget(notes: List<NoteSummary>, max: Int = MAX_WIDGET_NOTES): WidgetState.Success =
+    WidgetState.Success(notes.take(max), moreCount = (notes.size - max).coerceAtLeast(0))
 
 /** Everything a widget needs to render, so both widget flavours read the vault identically. */
 internal data class WidgetData(
@@ -113,7 +126,7 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
                 // Looked into only now, when there is nothing to show: a widget with notes never pays for it.
                 WidgetState.Empty(emptyHintFor(FolderDiagnoser(context).diagnose(folderUri)))
             } else {
-                WidgetState.Success(notes)
+                cappedForWidget(notes)
             }
         }.getOrElse { e ->
             val message = e.message ?: "Unknown error"

@@ -14,6 +14,11 @@
     <string name="widget_permission_lost">Permissão perdida</string>
     <string name="widget_permission_hint">Toque para escolher a pasta novamente</string>
     <string name="widget_no_notes">Nenhuma nota encontrada</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d nota a mais</item>
+        <item quantity="many">+ %d notas a mais</item>
+        <item quantity="other">+ %d notas a mais</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Toque no lápis para escolher a pasta das suas notas</string>
     <string name="widget_permission_lost_short">Permissão da pasta perdida — abra as configurações</string>
     <string name="widget_new_note_name">Nova nota</string>

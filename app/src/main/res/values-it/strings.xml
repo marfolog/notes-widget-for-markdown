@@ -14,6 +14,11 @@
     <string name="widget_permission_lost">Autorizzazione persa</string>
     <string name="widget_permission_hint">Tocca per scegliere di nuovo la cartella</string>
     <string name="widget_no_notes">Nessuna nota trovata</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ %d altra nota</item>
+        <item quantity="many">+ %d altre note</item>
+        <item quantity="other">+ %d altre note</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Tocca la matita per scegliere la cartella delle note</string>
     <string name="widget_permission_lost_short">Autorizzazione alla cartella persa — apri le impostazioni</string>
     <string name="widget_new_note_name">Nuova nota</string>

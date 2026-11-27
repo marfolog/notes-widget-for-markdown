@@ -14,6 +14,12 @@
     <string name="widget_permission_lost">Доступ потерян</string>
     <string name="widget_permission_hint">Нажми, чтобы выбрать папку заново</string>
     <string name="widget_no_notes">Заметки не найдены</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ ещё %d заметка</item>
+        <item quantity="few">+ ещё %d заметки</item>
+        <item quantity="many">+ ещё %d заметок</item>
+        <item quantity="other">+ ещё %d заметки</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Нажми на карандаш, чтобы выбрать папку с заметками</string>
     <string name="widget_permission_lost_short">Доступ к папке потерян — откройте настройки</string>
     <string name="widget_new_note_name">Новая заметка</string>

@@ -14,6 +14,12 @@
     <string name="widget_permission_lost">Дозвіл втрачено</string>
     <string name="widget_permission_hint">Торкніться, щоб вибрати теку знову</string>
     <string name="widget_no_notes">Нотатки не знайдено</string>
+    <plurals name="widget_more_notes">
+        <item quantity="one">+ ще %d нотатка</item>
+        <item quantity="few">+ ще %d нотатки</item>
+        <item quantity="many">+ ще %d нотаток</item>
+        <item quantity="other">+ ще %d нотатки</item>
+    </plurals>
     <string name="widget_pick_folder_hint">Торкніться олівця, щоб вибрати теку з нотатками</string>
     <string name="widget_permission_lost_short">Дозвіл на теку втрачено — відкрийте налаштування</string>
     <string name="widget_new_note_name">Нова нотатка</string>

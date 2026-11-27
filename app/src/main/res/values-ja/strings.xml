@@ -14,6 +14,9 @@
     <string name="widget_permission_lost">権限が失われました</string>
     <string name="widget_permission_hint">タップしてフォルダを選び直してください</string>
     <string name="widget_no_notes">ノートがありません</string>
+    <plurals name="widget_more_notes">
+        <item quantity="other">ほか %d 件のノート</item>
+    </plurals>
     <string name="widget_pick_folder_hint">鉛筆をタップしてノートのフォルダを選んでください</string>
     <string name="widget_permission_lost_short">フォルダの権限が失われました — 設定を開いてください</string>
     <string name="widget_new_note_name">新規ノート</string>
