@@ -65,8 +65,15 @@ internal fun emptyMessageRes(hint: EmptyHint): Int = when (hint) {
  */
 internal const val MAX_WIDGET_NOTES = 60
 
-internal fun cappedForWidget(notes: List<NoteSummary>, max: Int = MAX_WIDGET_NOTES): WidgetState.Success =
-    WidgetState.Success(notes.take(max), moreCount = (notes.size - max).coerceAtLeast(0))
+/**
+ * Extra notes are there because the user added them one by one, so they all stay and only folder
+ * notes are cut, from the end, to what [max] leaves after them. The order is kept as it is.
+ */
+internal fun cappedForWidget(notes: List<NoteSummary>, max: Int = MAX_WIDGET_NOTES): WidgetState.Success {
+    var folderRoom = (max - notes.count { it.isExtra }).coerceAtLeast(0)
+    val kept = notes.filter { it.isExtra || folderRoom-- > 0 }
+    return WidgetState.Success(kept, moreCount = notes.size - kept.size)
+}
 
 /** Everything a widget needs to render, so both widget flavours read the vault identically. */
 internal data class WidgetData(
@@ -114,6 +121,8 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
     val syncMode = prefs.getString(SetupActivity.KEY_SYNC_MODE, null)
         ?: if (prefs.getBoolean(SetupActivity.KEY_SHOW_GIT_STATUS, true)) "git" else "none"
 
+    // Before the cap: what the sync time and the extra notes' folders are worked out from.
+    var allNotes: List<NoteSummary> = emptyList()
     val state: WidgetState = if (folderUri.isNullOrEmpty()) {
         WidgetState.Uninitialized
     } else {
@@ -122,6 +131,7 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
             val notes = cardSettingsStore.applyOrder(
                 getNotesUseCase(folderUri, ExtraNotesStore(context).getAll()).firstOrNull() ?: emptyList()
             )
+            allNotes = notes
             if (notes.isEmpty()) {
                 // Looked into only now, when there is nothing to show: a widget with notes never pays for it.
                 WidgetState.Empty(emptyHintFor(FolderDiagnoser(context).diagnose(folderUri)))
@@ -143,10 +153,9 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
     val gitSyncStatus: GitSyncStatus? = when (syncMode) {
         "git" -> GitSyncStatusReader(context).read(prefs.getString(SetupActivity.KEY_VAULT_URI, null))
         // Extra notes live outside the synced folder, so they say nothing about the sync.
-        "other" -> (state as? WidgetState.Success)
-            ?.notes
-            ?.filterNot { it.isExtra }
-            ?.maxOfOrNull { it.lastModified }
+        "other" -> allNotes
+            .filterNot { it.isExtra }
+            .maxOfOrNull { it.lastModified }
             ?.takeIf { it > 0 }
             ?.let { GitSyncStatus.FileActivity(it) }
         else -> null
@@ -155,12 +164,12 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
     // Worked out once here rather than per tap: each extra note can sit in a different folder of
     // the vault, or outside it altogether.
     val extraNoteFolders = detectedVault?.let { vault ->
-        (state as? WidgetState.Success)?.notes
-            ?.filter { it.isExtra }
-            ?.mapNotNull { note ->
+        allNotes
+            .filter { it.isExtra }
+            .mapNotNull { note ->
                 ObsidianVaultLocator.folderOfNote(vault, note.fileUri)?.let { note.fileUri to it }
             }
-            ?.toMap()
+            .toMap()
     }.orEmpty()
 
     // The sync label compares with the times of files, which are real; the rate chip counts days of use.
