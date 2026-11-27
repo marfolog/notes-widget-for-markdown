@@ -147,6 +147,7 @@ import com.marfolog.noteswidgetformarkdown.presentation.widget.AddButtons
 import com.marfolog.noteswidgetformarkdown.presentation.widget.CardDefaults
 import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesWidget
 import com.marfolog.noteswidgetformarkdown.presentation.widget.OpenWith
+import com.marfolog.noteswidgetformarkdown.presentation.widget.notesAppName
 import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetBackground
 import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetInventory
 import com.marfolog.noteswidgetformarkdown.debug.DebugTools
@@ -1382,16 +1383,11 @@ internal fun SetupScreenContent(
         }
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = stringResource(
-                when (openWith) {
-                    OpenWith.Obsidian -> R.string.open_with_hint_obsidian
-                    OpenWith.DefaultApp -> R.string.open_with_hint_default
-                    OpenWith.AskEveryTime -> R.string.open_with_hint_ask
-                }
-            ),
+            text = stringResource(openWithHint(openWith)),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        NotesAppProblem(openWith)
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -2467,8 +2463,4 @@ private fun themeModeLabel(mode: ThemePreference.Mode): Int = when (mode) {
     ThemePreference.Mode.Dark -> R.string.theme_dark
 }
 
-private val OPEN_WITH_CHOICES = listOf(
-    OpenWith.Obsidian to R.string.open_with_obsidian,
-    OpenWith.DefaultApp to R.string.open_with_default,
-    OpenWith.AskEveryTime to R.string.open_with_ask
-)
+private val OPEN_WITH_CHOICES = OpenWith.entries.map { it to notesAppName(it) }

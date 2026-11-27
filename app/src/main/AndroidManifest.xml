@@ -2,6 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Only the notes apps the widget can hand a note to, and whether anything opens Markdown at all:
+         enough to offer the installed ones and to say which is missing. Not QUERY_ALL_PACKAGES. -->
+    <queries>
+        <package android:name="md.obsidian" />
+        <package android:name="net.gsantner.markor" />
+        <package android:name="com.logseq.app" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="text/markdown" />
+        </intent>
+    </queries>
+
     <application
         android:name=".NotesWidgetApp"
         android:allowBackup="true"

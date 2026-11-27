@@ -32,6 +32,7 @@ import com.marfolog.noteswidgetformarkdown.domain.model.SubfolderCount
 import com.marfolog.noteswidgetformarkdown.presentation.setup.SubfolderPickerDialog
 import com.marfolog.noteswidgetformarkdown.presentation.setup.folderProblemText
 import com.marfolog.noteswidgetformarkdown.presentation.setup.rememberFolderDiagnosis
+import com.marfolog.noteswidgetformarkdown.presentation.widget.OpenWith
 
 /** The picked folder as the step shows it; [diagnosis] is null while the folder is being looked at. */
 internal data class FolderSummary(val name: String, val diagnosis: FolderDiagnosis?)
@@ -47,6 +48,9 @@ internal fun rememberFolderSummary(notesUri: String?): FolderSummary? {
 @Composable
 internal fun ColumnScope.FolderStep(
     folder: FolderSummary?,
+    notesApps: List<OpenWith>,
+    notesApp: OpenWith,
+    onNotesApp: (OpenWith) -> Unit,
     onPick: () -> Unit,
     onPickSubfolder: (SubfolderCount) -> Unit,
     onStarterOffered: () -> Unit,
@@ -63,6 +67,7 @@ internal fun ColumnScope.FolderStep(
         titleRes = R.string.onboarding_folder_title,
         bodyRes = R.string.onboarding_folder_body,
         content = {
+            NotesAppChooser(offered = notesApps, selected = notesApp, onSelect = onNotesApp)
             if (folder != null) {
                 val problem = diagnosis?.let { folderProblemText(folder.name, it, R.string.onboarding_folder_empty) }
                 StatusCard(

@@ -1,5 +1,8 @@
 package com.marfolog.noteswidgetformarkdown.presentation.widget
 
+import android.provider.DocumentsContract
+import java.time.LocalDate
+
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
@@ -95,6 +98,8 @@ class AddNoteActivity : ComponentActivity() {
             return
         }
 
+        if (openInLogseq(folderUri)) return
+
         creating = true
         lifecycleScope.launch {
             val title = uniqueTitle(folderUri)
@@ -116,6 +121,24 @@ class AddNoteActivity : ComponentActivity() {
                 Toast.makeText(this@AddNoteActivity, R.string.new_note_failed, Toast.LENGTH_SHORT).show()
                 finish()
             }
+        }
+    }
+
+    /** True when Logseq took the new page; see [logseqNewPageIntent]. */
+    private fun openInLogseq(folderUri: String): Boolean {
+        if (OpenWith.current(this) != OpenWith.Logseq) return false
+        val treeId = runCatching { DocumentsContract.getTreeDocumentId(Uri.parse(folderUri)) }.getOrNull() ?: return false
+        val place = LogseqLink.placeOfFolder(treeId) ?: return false
+        val intent = logseqNewPageIntent(place, uniqueTitle(folderUri), LocalDate.now())
+        return try {
+            startActivity(intent)
+            Telemetry.event(UsageEvent.NOTE_CREATED)
+            AppLog.d(AREA, "Asked Logseq for a new ${place.kind} page")
+            finish()
+            true
+        } catch (e: ActivityNotFoundException) {
+            AppLog.w(AREA, "Logseq is not there, creating the file instead", e)
+            false
         }
     }
 
@@ -197,7 +220,8 @@ class AddNoteActivity : ComponentActivity() {
             ?.let { ObsidianVaultLocator.relativePath(it.documentId, folderUri) }
             ?: prefs.getString(SetupActivity.KEY_NOTE_FOLDER_PATH, null)
 
-        val intent = noteOpenIntent(this, summary, vaultName, noteFolderPath)
+        val intent = openableNoteIntent(this, summary, vaultName, noteFolderPath)
+            ?: noteOpenIntent(this, summary, vaultName, noteFolderPath)
         AppLog.d(
             AREA,
             "Opening: uri=${intent.data} vaultName=$vaultName folderPath=$noteFolderPath title=$actualTitle"

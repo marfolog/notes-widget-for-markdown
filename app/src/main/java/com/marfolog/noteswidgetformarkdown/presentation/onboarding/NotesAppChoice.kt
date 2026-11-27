@@ -1,0 +1,101 @@
+package com.marfolog.noteswidgetformarkdown.presentation.onboarding
+
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.marfolog.noteswidgetformarkdown.R
+import com.marfolog.noteswidgetformarkdown.presentation.setup.SetupActivity
+import com.marfolog.noteswidgetformarkdown.presentation.widget.NAMED_NOTES_APPS
+import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesApps
+import com.marfolog.noteswidgetformarkdown.presentation.widget.OpenWith
+import com.marfolog.noteswidgetformarkdown.presentation.widget.notesAppName
+
+/**
+ * Which notes app the guide asks about, on the folder step itself rather than as a step of its own:
+ * one more screen before the folder, where most people already leave, would cost more than it tells.
+ * Only apps on the phone are offered, plus "another app" for everything else.
+ */
+internal object NotesAppChoice {
+
+    private const val STORAGE_AUTHORITY = "com.android.externalstorage.documents"
+
+    /** What the guide shows as picked: what was chosen before, else the first app installed. */
+    fun current(context: Context): OpenWith {
+        val stored = context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(SetupActivity.KEY_OPEN_WITH, null)
+        return if (stored != null) OpenWith.from(stored) else NotesApps.suggested(context)
+    }
+
+    fun store(context: Context, openWith: OpenWith) {
+        context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE).edit()
+            .putString(SetupActivity.KEY_OPEN_WITH, openWith.storageValue).apply()
+    }
+
+    /** The choices to show: installed named apps (Logseq 2 keeps no files, so not that), then any other. */
+    fun offered(context: Context): List<OpenWith> = offered(
+        installed = NAMED_NOTES_APPS.filter { NotesApps.isInstalled(context, it) == true },
+        logseqDatabase = NotesApps.isLogseqDatabaseVersion(context)
+    )
+
+    fun offered(installed: List<OpenWith>, logseqDatabase: Boolean): List<OpenWith> =
+        installed.filterNot { it == OpenWith.Logseq && logseqDatabase } + OpenWith.DefaultApp
+
+    @StringRes
+    fun folderHint(openWith: OpenWith): Int = when (openWith) {
+        OpenWith.Obsidian -> R.string.onboarding_app_hint_obsidian
+        OpenWith.Markor -> R.string.onboarding_app_hint_markor
+        OpenWith.Logseq -> R.string.onboarding_app_hint_logseq
+        OpenWith.DefaultApp, OpenWith.AskEveryTime -> R.string.onboarding_app_hint_other
+    }
+
+    /** Where the folder picker opens: Markor's default notebook, Documents for Logseq, else wherever. */
+    fun pickerStart(openWith: OpenWith): Uri? = when (openWith) {
+        OpenWith.Markor -> DocumentsContract.buildDocumentUri(STORAGE_AUTHORITY, "primary:Documents/markor")
+        OpenWith.Logseq -> DocumentsContract.buildDocumentUri(STORAGE_AUTHORITY, "primary:Documents")
+        else -> null
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun NotesAppChooser(offered: List<OpenWith>, selected: OpenWith, onSelect: (OpenWith) -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.onboarding_app_question),
+            style = MaterialTheme.typography.titleSmall
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            offered.forEach { app ->
+                FilterChip(
+                    selected = selected == app,
+                    onClick = { onSelect(app) },
+                    label = {
+                        Text(stringResource(if (app == OpenWith.DefaultApp) R.string.onboarding_app_other else notesAppName(app)))
+                    }
+                )
+            }
+        }
+        Text(
+            text = stringResource(NotesAppChoice.folderHint(selected)),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+}

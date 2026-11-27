@@ -183,6 +183,13 @@ object UsageEvent {
 
     fun onOff(enabled: Boolean): String = if (enabled) "on" else "off"
 
+    /** The notes app choice, same shape as [addButtonsChanged]; [value] is an [OpenWith] storage value. */
+    fun notesAppChosen(value: String, from: String): Array<Pair<String, String>> = arrayOf(
+        PARAM_SETTING to SETTING_OPEN_WITH,
+        PARAM_VALUE to value,
+        PARAM_FROM to from
+    )
+
     /**
      * The add buttons choice as the parameters of [SETTING_CHANGED]: one setting, told apart by
      * where it was changed ([FROM_ONBOARDING], [FROM_WHATS_NEW] or [FROM_SETTINGS]).

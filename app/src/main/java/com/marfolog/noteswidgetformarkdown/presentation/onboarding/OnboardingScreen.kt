@@ -51,6 +51,8 @@ internal fun OnboardingScreen(session: OnboardingSession, onLeave: () -> Unit) {
     val scope = rememberCoroutineScope()
     var progress by remember { mutableStateOf(OnboardingStore.progress(context)) }
     var notesUri by rememberSaveable { mutableStateOf(OnboardingStore.notesUri(context)) }
+    var notesApp by remember { mutableStateOf(NotesAppChoice.current(context)) }
+    val notesApps = remember { NotesAppChoice.offered(context) }
 
     fun refresh() {
         progress = OnboardingStore.progress(context)
@@ -134,7 +136,18 @@ internal fun OnboardingScreen(session: OnboardingSession, onLeave: () -> Unit) {
                 OnboardingStep.Consent -> ConsentStep(onAnswer = ::answerConsent, onBack = ::goBack)
                 OnboardingStep.Folder -> FolderStep(
                     folder = rememberFolderSummary(notesUri),
-                    onPick = { openPicker(UsageEvent.PICKER_KIND_PICK, null) },
+                    notesApps = notesApps,
+                    notesApp = notesApp,
+                    onNotesApp = { app ->
+                        notesApp = app
+                        NotesAppChoice.store(context, app)
+                        Telemetry.event(UsageEvent.SETTING_CHANGED, *UsageEvent.notesAppChosen(app.storageValue, UsageEvent.FROM_ONBOARDING))
+                    },
+                    onPick = {
+                        // Whatever is shown as picked is what the widget will use, chosen or not.
+                        NotesAppChoice.store(context, notesApp)
+                        openPicker(UsageEvent.PICKER_KIND_PICK, NotesAppChoice.pickerStart(notesApp))
+                    },
                     // The same picker, opened inside the subfolder: confirming it makes it the folder.
                     onPickSubfolder = { subfolder ->
                         openPicker(UsageEvent.PICKER_KIND_SUBFOLDER, subfolderPickerStart(notesUri, subfolder))

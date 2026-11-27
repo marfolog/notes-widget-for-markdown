@@ -71,6 +71,14 @@ class UsageEventTest {
     }
 
     @Test
+    fun `the notes app choice is the open with setting told apart by where it was made`() {
+        assertEquals(
+            listOf("setting" to "open_with", "value" to "markor", "from" to "onboarding"),
+            UsageEvent.notesAppChosen(OpenWith.Markor.storageValue, UsageEvent.FROM_ONBOARDING).toList()
+        )
+    }
+
+    @Test
     fun `switches and flags map to fixed words`() {
         assertEquals("on", UsageEvent.onOff(true))
         assertEquals("off", UsageEvent.onOff(false))

@@ -1,0 +1,42 @@
+package com.marfolog.noteswidgetformarkdown.presentation.onboarding
+
+import com.marfolog.noteswidgetformarkdown.presentation.widget.OpenWith
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class NotesAppChoiceTest {
+
+    @Test
+    fun `installed apps keep their order and another app comes last`() {
+        assertEquals(
+            listOf(OpenWith.Obsidian, OpenWith.Markor, OpenWith.Logseq, OpenWith.DefaultApp),
+            NotesAppChoice.offered(listOf(OpenWith.Obsidian, OpenWith.Markor, OpenWith.Logseq), logseqDatabase = false)
+        )
+    }
+
+    @Test
+    fun `Logseq is left out when it is the database version`() {
+        assertEquals(
+            listOf(OpenWith.Markor, OpenWith.DefaultApp),
+            NotesAppChoice.offered(listOf(OpenWith.Markor, OpenWith.Logseq), logseqDatabase = true)
+        )
+    }
+
+    @Test
+    fun `the database flag changes nothing without Logseq`() {
+        assertEquals(
+            listOf(OpenWith.Obsidian, OpenWith.DefaultApp),
+            NotesAppChoice.offered(listOf(OpenWith.Obsidian), logseqDatabase = true)
+        )
+    }
+
+    @Test
+    fun `with nothing installed only another app is offered`() {
+        assertEquals(listOf(OpenWith.DefaultApp), NotesAppChoice.offered(emptyList(), logseqDatabase = false))
+    }
+
+    @Test
+    fun `every choice has a folder hint`() {
+        OpenWith.entries.forEach { NotesAppChoice.folderHint(it) }
+    }
+}
