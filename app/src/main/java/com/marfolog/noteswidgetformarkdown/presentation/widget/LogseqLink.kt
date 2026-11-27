@@ -90,8 +90,8 @@ internal object LogseqLink {
         var i = 0
         while (i < text.length) {
             val c = text[i]
-            val hex = if (c == '%' && i + 2 <= text.lastIndex) text.substring(i + 1, i + 3).toIntOrNull(16) else null
-            if (hex != null) {
+            val hex = if (c == '%' && i + 2 <= text.lastIndex) hexByte(text[i + 1], text[i + 2]) else -1
+            if (hex >= 0) {
                 out.write(hex)
                 i += 3
             } else {
@@ -100,6 +100,13 @@ internal object LogseqLink {
             }
         }
         return out.toString(Charsets.UTF_8.name())
+    }
+
+    /** Both digits must be hex: `toIntOrNull(16)` on "+1" or "-1" would pass as a sign. */
+    private fun hexByte(high: Char, low: Char): Int {
+        val h = Character.digit(high, 16)
+        val l = Character.digit(low, 16)
+        return if (h < 0 || l < 0) -1 else h * 16 + l
     }
 
     private val FILE_DATE = DateTimeFormatter.ofPattern("yyyy_MM_dd")

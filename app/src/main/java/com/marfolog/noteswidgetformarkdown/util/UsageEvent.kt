@@ -18,6 +18,7 @@ object UsageEvent {
     const val WIDGET_ADDED = "widget_added"
     const val NOTE_OPENED = "note_opened"
     const val NOTE_CREATED = "note_created"
+    const val NOTE_HANDED_TO_APP = "note_handed_to_app"
     const val FAST_NOTE_SAVED = "fast_note_saved"
     const val REFRESH_TAPPED = "refresh_tapped"
     const val SETTINGS_OPENED = "settings_opened"
@@ -91,6 +92,8 @@ object UsageEvent {
     const val DURATION_TIMEOUT = "timeout"
     const val DURATION_ERROR = "error"
     const val DURATION_GONE = "gone"
+
+    const val TARGET_LOGSEQ = "logseq"
 
     const val TARGET_KIND_EXISTING = "existing"
     const val TARGET_KIND_CREATED = "created"

@@ -87,4 +87,17 @@ class NoteOpenStepTest {
         assertEquals(OpenWith.Obsidian, OpenWith.from(null))
         assertEquals(OpenWith.Obsidian, OpenWith.from("unknown"))
     }
+
+    @Test
+    fun `Logseq 2 gets the file instead of a link it cannot open`() {
+        val inJournals = note(folder = "Logseq%2Fjournals")
+        assertEquals(OpenStep.LogseqLink, openStepFor(OpenWith.Logseq, inJournals, null, logseqUsable = true))
+        assertEquals(OpenStep.File, openStepFor(OpenWith.Logseq, inJournals, null, logseqUsable = false))
+    }
+
+    @Test
+    fun `Logseq being unusable changes nothing for other apps`() {
+        assertEquals(OpenStep.MarkorFile, openStepFor(OpenWith.Markor, note(), "Notes", logseqUsable = false))
+        assertEquals(OpenStep.ObsidianLink, openStepFor(OpenWith.Obsidian, note(), "Notes", logseqUsable = false))
+    }
 }

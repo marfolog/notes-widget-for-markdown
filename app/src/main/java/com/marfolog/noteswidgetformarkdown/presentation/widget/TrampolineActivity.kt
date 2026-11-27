@@ -32,7 +32,7 @@ class TrampolineActivity : ComponentActivity() {
         }
         Telemetry.event(UsageEvent.NOTE_OPENED, noteOpenedEvent(OpenWith.current(this)))
         // Without a handler for obsidian:// startActivity throws and would take the app down with it.
-        var step: OpenStep? = openStepFor(OpenWith.current(this), request.note, request.noteFolderPath)
+        var step: OpenStep? = firstOpenStep(this, request.note, request.noteFolderPath)
         while (step != null) {
             try {
                 startActivity(noteOpenIntent(this, step, request.note, request.vaultName, request.noteFolderPath))

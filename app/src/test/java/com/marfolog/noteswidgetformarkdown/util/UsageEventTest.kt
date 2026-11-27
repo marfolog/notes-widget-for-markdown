@@ -247,7 +247,8 @@ class UsageEventTest {
     fun `new event names stay within firebase's forty characters`() {
         listOf(
             UsageEvent.FOLDER_PICKER_OPENED, UsageEvent.FOLDER_PICKER_CLOSED,
-            UsageEvent.STARTER_OFFER_TAPPED, UsageEvent.STARTER_FOLDER, UsageEvent.GET_EDITOR_TAPPED
+            UsageEvent.STARTER_OFFER_TAPPED, UsageEvent.STARTER_FOLDER, UsageEvent.GET_EDITOR_TAPPED,
+            UsageEvent.NOTE_HANDED_TO_APP
         ).forEach { assertTrue("$it is too long", it.length <= 40) }
     }
 

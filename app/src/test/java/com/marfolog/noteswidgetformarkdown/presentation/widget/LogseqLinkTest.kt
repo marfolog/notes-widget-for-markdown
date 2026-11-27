@@ -130,6 +130,19 @@ class LogseqLinkTest {
     }
 
     @Test
+    fun `a sign after the percent is not a hex digit`() {
+        assertEquals("%+1", LogseqLink.percentDecode("%+1"))
+        assertEquals("%-1", LogseqLink.percentDecode("%-1"))
+        assertEquals("%1+", LogseqLink.percentDecode("%1+"))
+        assertEquals("%+1 A", LogseqLink.percentDecode("%+1%20%41"))
+    }
+
+    @Test
+    fun `upper and lower case hex both decode`() {
+        assertEquals("\u00e9\u00e9", LogseqLink.percentDecode("%C3%A9%c3%a9"))
+    }
+
+    @Test
     fun `a stray percent is kept`() {
         assertEquals("100%", LogseqLink.percentDecode("100%"))
         assertEquals("50%zz", LogseqLink.percentDecode("50%zz"))

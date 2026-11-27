@@ -126,13 +126,13 @@ class AddNoteActivity : ComponentActivity() {
 
     /** True when Logseq took the new page; see [logseqNewPageIntent]. */
     private fun openInLogseq(folderUri: String): Boolean {
-        if (OpenWith.current(this) != OpenWith.Logseq) return false
+        if (OpenWith.current(this) != OpenWith.Logseq || NotesApps.isLogseqDatabaseVersion(this)) return false
         val treeId = runCatching { DocumentsContract.getTreeDocumentId(Uri.parse(folderUri)) }.getOrNull() ?: return false
         val place = LogseqLink.placeOfFolder(treeId) ?: return false
-        val intent = logseqNewPageIntent(place, uniqueTitle(folderUri), LocalDate.now())
+        val intent = logseqNewPageIntent(place, { uniqueTitle(folderUri) }, LocalDate.now())
         return try {
             startActivity(intent)
-            Telemetry.event(UsageEvent.NOTE_CREATED)
+            Telemetry.event(UsageEvent.NOTE_HANDED_TO_APP, UsageEvent.PARAM_TARGET to UsageEvent.TARGET_LOGSEQ)
             AppLog.d(AREA, "Asked Logseq for a new ${place.kind} page")
             finish()
             true

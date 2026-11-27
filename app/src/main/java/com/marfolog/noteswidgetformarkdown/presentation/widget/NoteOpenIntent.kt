@@ -59,14 +59,25 @@ internal const val MARKOR_PACKAGE = "net.gsantner.markor"
  * The first way to try. An extra note outside the vault has no path Obsidian could resolve — a deep
  * link would open whatever note Obsidian had up last. The file itself can still be opened, so do that.
  */
-internal fun openStepFor(openWith: OpenWith, note: NoteSummary, noteFolderPath: String?): OpenStep = when (openWith) {
+internal fun openStepFor(
+    openWith: OpenWith,
+    note: NoteSummary,
+    noteFolderPath: String?,
+    logseqUsable: Boolean = true
+): OpenStep = when (openWith) {
     OpenWith.Obsidian -> if (note.isExtra && noteFolderPath == null) OpenStep.File else OpenStep.ObsidianLink
     OpenWith.DefaultApp -> OpenStep.File
     OpenWith.AskEveryTime -> OpenStep.FileChooser
     OpenWith.Markor -> OpenStep.MarkorFile
     // A note outside a graph's journals or pages has no page Logseq could find; the file still opens.
-    OpenWith.Logseq -> if (logseqPlaceOf(note) != null) OpenStep.LogseqLink else OpenStep.File
+    // Logseq 2 has no file graphs, so a link to it would resolve and then open nothing.
+    OpenWith.Logseq -> if (logseqUsable && logseqPlaceOf(note) != null) OpenStep.LogseqLink else OpenStep.File
 }
+
+/** [openStepFor] for the setting and the Logseq version this phone has. */
+internal fun firstOpenStep(context: Context, note: NoteSummary, noteFolderPath: String?): OpenStep = openStepFor(
+    OpenWith.current(context), note, noteFolderPath, logseqUsable = !NotesApps.isLogseqDatabaseVersion(context)
+)
 
 internal fun logseqPlaceOf(note: NoteSummary): LogseqLink.Place? =
     LogseqLink.documentIdOf(note.fileUri)?.let(LogseqLink::placeOfFile)
@@ -94,7 +105,7 @@ internal fun noteOpenIntent(
     vaultName: String?,
     noteFolderPath: String?
 ): Intent = noteOpenIntent(
-    context, openStepFor(OpenWith.current(context), note, noteFolderPath), note, vaultName, noteFolderPath
+    context, firstOpenStep(context, note, noteFolderPath), note, vaultName, noteFolderPath
 )
 
 internal fun noteOpenIntent(
@@ -142,7 +153,7 @@ internal fun openableNoteIntent(
     vaultName: String?,
     noteFolderPath: String?
 ): Intent? {
-    var step: OpenStep? = openStepFor(OpenWith.current(context), note, noteFolderPath)
+    var step: OpenStep? = firstOpenStep(context, note, noteFolderPath)
     while (step != null) {
         val intent = noteOpenIntent(context, step, note, vaultName, noteFolderPath)
         if (step == OpenStep.FileChooser || intent.resolveActivity(context.packageManager) != null) return intent
@@ -153,12 +164,13 @@ internal fun openableNoteIntent(
 
 /**
  * The + button with Logseq: Logseq makes its own pages, so it is asked to open one instead of a file
- * being written behind its back. In journals that is today's page; in pages, a new page called [newTitle].
+ * being written behind its back. In journals that is today's page; in pages, a new page called [newTitle],
+ * which is only asked for there because finding a free name lists the folder.
  */
-internal fun logseqNewPageIntent(place: LogseqLink.Place, newTitle: String, today: java.time.LocalDate): Intent {
+internal fun logseqNewPageIntent(place: LogseqLink.Place, newTitle: () -> String, today: java.time.LocalDate): Intent {
     val page = when (place.kind) {
         LogseqLink.Kind.Journals -> LogseqLink.journalTitle(today)
-        LogseqLink.Kind.Pages -> newTitle
+        LogseqLink.Kind.Pages -> newTitle()
     }
     return Intent(Intent.ACTION_VIEW, Uri.parse(LogseqLink.deepLink(place.graph, page)))
         .setPackage(LogseqLink.PACKAGE)

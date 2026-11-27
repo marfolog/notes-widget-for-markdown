@@ -35,12 +35,19 @@ internal object NotesAppChoice {
 
     private const val STORAGE_AUTHORITY = "com.android.externalstorage.documents"
 
-    /** What the guide shows as picked: what was chosen before, else the first app installed. */
+    /**
+     * What the guide shows as picked: what was chosen before when the guide offers it, else the first
+     * app installed. A choice made in settings ("ask every time") or an app since removed has no chip
+     * here, and showing it would leave every chip unselected while the hint describes it.
+     */
     fun current(context: Context): OpenWith {
         val stored = context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE)
             .getString(SetupActivity.KEY_OPEN_WITH, null)
-        return if (stored != null) OpenWith.from(stored) else NotesApps.suggested(context)
+        return shownChoice(stored?.let(OpenWith::from), offered(context), NotesApps.suggested(context))
     }
+
+    fun shownChoice(stored: OpenWith?, offered: List<OpenWith>, suggested: OpenWith): OpenWith =
+        if (stored != null && stored in offered) stored else suggested
 
     fun store(context: Context, openWith: OpenWith) {
         context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE).edit()
@@ -48,10 +55,10 @@ internal object NotesAppChoice {
     }
 
     /** The choices to show: installed named apps (Logseq 2 keeps no files, so not that), then any other. */
-    fun offered(context: Context): List<OpenWith> = offered(
-        installed = NAMED_NOTES_APPS.filter { NotesApps.isInstalled(context, it) == true },
-        logseqDatabase = NotesApps.isLogseqDatabaseVersion(context)
-    )
+    fun offered(context: Context): List<OpenWith> = offered(installedNamed(context), NotesApps.isLogseqDatabaseVersion(context))
+
+    private fun installedNamed(context: Context): List<OpenWith> =
+        NAMED_NOTES_APPS.filter { NotesApps.isInstalled(context, it) == true }
 
     fun offered(installed: List<OpenWith>, logseqDatabase: Boolean): List<OpenWith> =
         installed.filterNot { it == OpenWith.Logseq && logseqDatabase } + OpenWith.DefaultApp
@@ -63,8 +70,9 @@ internal object NotesAppChoice {
     fun shouldOfferEditor(namedInstalled: List<OpenWith>, anyEditor: Boolean): Boolean =
         namedInstalled.isEmpty() && !anyEditor
 
+    /** Logseq 2 does not count as a named app, same as in [offered]: it cannot open a note file. */
     fun shouldOfferEditor(context: Context): Boolean = shouldOfferEditor(
-        namedInstalled = NAMED_NOTES_APPS.filter { NotesApps.isInstalled(context, it) == true },
+        namedInstalled = offered(context) - OpenWith.DefaultApp,
         anyEditor = NotesApps.anyMarkdownEditor(context)
     )
 
