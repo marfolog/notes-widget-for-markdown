@@ -299,6 +299,10 @@
     <string name="whats_new_150_folder">Пустой виджет теперь объясняет причину и находит заметки в подпапках</string>
     <string name="whats_new_150_fast_target">Файл для быстрых заметок можно сбросить, либо приложение создаст собственный</string>
     <string name="whats_new_150_git">Git-синхронизация сообщает, когда твой git-клиент больше не достаёт до удалённого репозитория</string>
+    <string name="whats_new_160_open">Нажми на заметку, чтобы открыть её в Markor или Logseq; мастер спросит, каким приложением ты пользуешься</string>
+    <string name="whats_new_160_row">Виджет можно уменьшить до одной строки</string>
+    <string name="whats_new_160_large">Огромная папка больше не ломает виджет: он показывает 60 заметок и считает остальные</string>
+    <string name="whats_new_160_starter">Заметок на телефоне ещё нет? Мастер создаст папку Notes с примером заметки</string>
     <string name="feature_interest_title">Отдельный виджет для каждой папки?</string>
     <string name="feature_interest_text">Пользовался бы ты виджетами, каждый из которых показывает свою папку?</string>
     <string name="feature_interest_yes">Да, пользовался бы</string>

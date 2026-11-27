@@ -295,6 +295,10 @@
     <string name="whats_new_150_folder">Ein leeres Widget sagt jetzt, warum, und findet Notizen in Unterordnern</string>
     <string name="whats_new_150_fast_target">Das Ziel für Schnellnotizen lässt sich entfernen, oder die App legt eine eigene Datei dafür an</string>
     <string name="whats_new_150_git">Die Git-Synchronisierung meldet, wenn dein Git-Client das Remote nicht mehr erreicht</string>
+    <string name="whats_new_160_open">Tippe auf eine Notiz, um sie in Markor oder Logseq zu öffnen; die Einrichtung fragt, welche App du nutzt</string>
+    <string name="whats_new_160_row">Widgets lassen sich auf eine einzige Zeile verkleinern</string>
+    <string name="whats_new_160_large">Ein riesiger Ordner bringt das Widget nicht mehr zum Absturz: Es zeigt 60 Notizen und zählt den Rest</string>
+    <string name="whats_new_160_starter">Noch keine Notizen auf dem Handy? Die Einrichtung legt einen Ordner Notes mit einer Beispielnotiz an</string>
     <string name="feature_interest_title">Ein eigenes Widget für jeden Ordner?</string>
     <string name="feature_interest_text">Würdest du Widgets nutzen, die jeweils einen anderen Ordner zeigen?</string>
     <string name="feature_interest_yes">Ja, würde ich nutzen</string>

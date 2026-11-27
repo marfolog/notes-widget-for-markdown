@@ -293,6 +293,10 @@
     <string name="whats_new_150_folder">空のウィジェットが理由を教え、サブフォルダにあるノートも見つけます</string>
     <string name="whats_new_150_fast_target">クイックノートの保存先を解除でき、アプリ専用のファイルも作成できます</string>
     <string name="whats_new_150_git">Git 同期は、Git クライアントがリモートに接続できなくなると知らせます</string>
+    <string name="whats_new_160_open">ノートをタップすると Markor や Logseq で開きます。ガイドでは使っているアプリを選べます</string>
+    <string name="whats_new_160_row">ウィジェットを 1 行まで小さくできます</string>
+    <string name="whats_new_160_large">巨大なフォルダでもウィジェットが壊れません。60 件を表示し、残りは件数で示します</string>
+    <string name="whats_new_160_starter">スマホにまだノートがない場合は、ガイドがサンプルノート入りの Notes フォルダを作成します</string>
     <string name="feature_interest_title">フォルダごとに別のウィジェット？</string>
     <string name="feature_interest_text">それぞれ別のフォルダを表示するウィジェットを使いたいですか？</string>
     <string name="feature_interest_yes">はい、使いたい</string>

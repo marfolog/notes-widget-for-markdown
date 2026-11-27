@@ -297,6 +297,10 @@
     <string name="whats_new_150_folder">Un widget vide dit désormais pourquoi, et trouve les notes situées dans des sous-dossiers</string>
     <string name="whats_new_150_fast_target">La destination des notes rapides peut être retirée, ou l\'appli crée son propre fichier</string>
     <string name="whats_new_150_git">La synchronisation Git prévient quand votre client git n\'atteint plus le dépôt distant</string>
+    <string name="whats_new_160_open">Touchez une note pour l\'ouvrir dans Markor ou Logseq ; le guide demande quelle appli vous utilisez</string>
+    <string name="whats_new_160_row">Les widgets peuvent se réduire à une seule ligne</string>
+    <string name="whats_new_160_large">Un dossier énorme ne casse plus le widget : il affiche 60 notes et compte les autres</string>
+    <string name="whats_new_160_starter">Pas encore de notes sur le téléphone ? Le guide crée un dossier Notes avec une note d\'exemple</string>
     <string name="feature_interest_title">Un widget distinct pour chaque dossier ?</string>
     <string name="feature_interest_text">Utiliseriez-vous des widgets qui affichent chacun un dossier différent ?</string>
     <string name="feature_interest_yes">Oui, je l\'utiliserais</string>

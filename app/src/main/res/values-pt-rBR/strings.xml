@@ -297,6 +297,10 @@
     <string name="whats_new_150_folder">Um widget vazio agora diz o motivo e encontra notas em subpastas</string>
     <string name="whats_new_150_fast_target">O destino das notas rápidas pode ser removido, ou o app cria um arquivo próprio</string>
     <string name="whats_new_150_git">A sincronização Git avisa quando seu cliente git não alcança mais o remoto</string>
+    <string name="whats_new_160_open">Toque em uma nota para abri-la no Markor ou no Logseq; o guia pergunta qual app você usa</string>
+    <string name="whats_new_160_row">Os widgets podem encolher até uma única linha</string>
+    <string name="whats_new_160_large">Uma pasta enorme não quebra mais o widget: ele mostra 60 notas e conta o resto</string>
+    <string name="whats_new_160_starter">Ainda sem notas no celular? O guia cria uma pasta Notes com uma nota de exemplo</string>
     <string name="feature_interest_title">Um widget separado para cada pasta?</string>
     <string name="feature_interest_text">Você usaria widgets que mostram, cada um, uma pasta diferente?</string>
     <string name="feature_interest_yes">Sim, eu usaria</string>

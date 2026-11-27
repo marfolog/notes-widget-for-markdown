@@ -297,6 +297,10 @@
     <string name="whats_new_150_folder">Un widget vacío ahora dice por qué y encuentra notas en subcarpetas</string>
     <string name="whats_new_150_fast_target">El destino de las notas rápidas se puede quitar, o la app crea su propio archivo</string>
     <string name="whats_new_150_git">La sincronización con Git avisa cuando tu cliente git ya no llega al remoto</string>
+    <string name="whats_new_160_open">Toca una nota para abrirla en Markor o Logseq; la guía pregunta qué app usas</string>
+    <string name="whats_new_160_row">Los widgets se pueden reducir a una sola fila</string>
+    <string name="whats_new_160_large">Una carpeta enorme ya no rompe el widget: muestra 60 notas y cuenta el resto</string>
+    <string name="whats_new_160_starter">¿Aún no tienes notas en el móvil? La guía crea una carpeta Notes con una nota de ejemplo</string>
     <string name="feature_interest_title">¿Un widget distinto para cada carpeta?</string>
     <string name="feature_interest_text">¿Usarías widgets que muestren cada uno una carpeta diferente?</string>
     <string name="feature_interest_yes">Sí, lo usaría</string>

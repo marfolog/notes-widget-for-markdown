@@ -45,6 +45,20 @@ class WhatsNewTest {
     }
 
     @Test
+    fun `1_6_0 lists the notes apps, the single row, large folders and the starter folder`() {
+        assertEquals(
+            listOf(
+                WhatsNewItem(WhatsNewIcon.Folder, R.string.whats_new_160_open),
+                WhatsNewItem(WhatsNewIcon.Palette, R.string.whats_new_160_row),
+                WhatsNewItem(WhatsNewIcon.Checklist, R.string.whats_new_160_large),
+                WhatsNewItem(WhatsNewIcon.Sync, R.string.whats_new_160_starter)
+            ),
+            WhatsNew.itemsFor("1.6.0-foss")
+        )
+        assertEquals(WhatsNewPage.News, WhatsNew.firstPage("1.6.0", buttonsChoice = null))
+    }
+
+    @Test
     fun `whoever never set the add buttons starts the 1_4 dialog with that question`() {
         assertEquals(WhatsNewPage.ButtonsChoice, WhatsNew.firstPage("1.4.0", buttonsChoice = null))
         assertTrue(WhatsNew.needsButtonsChoice("1.4.0", buttonsChoice = null))

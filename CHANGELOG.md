@@ -2,7 +2,19 @@
 
 All notable public changes will be documented in this file.
 
-## v1.5.1 - 2026-11-11
+## v1.6.0 - 2026-11-27
+
+- Markor: tapping a note opens it directly in Markor.
+- Logseq (the file-based version): tapping a note opens the page in Logseq, for journals and pages alike; **+** opens today's journal or a new page. Logseq 2 keeps notes in a database instead of files, so it is not supported: the app says so and opens the notes as files.
+- The first-launch guide asks which app you write notes in (only installed apps are offered), opens the folder picker where that app keeps its notes, and suggests Markor when no app on the phone can open Markdown. It is usable in landscape and the folder step is clearer.
+- Settings, *Open notes with*, offers Markor and Logseq and warns when the chosen app is not installed.
+- Widgets can be shrunk to a single row (GitHub #15): a short widget shows the first note as a compact card. Known limit: on a home screen rotated to landscape, a 2-row widget may also show the compact card.
+- Very large folders: a widget shows at most 60 notes plus "+ N more notes" instead of failing with "Can't show content". Notes you added from elsewhere (extra notes) are always kept.
+- The two widgets have their own names in the widget picker (*Note cards*, *Note list*); card size, text size and colour names are translated.
+- From 1.5.1 (never released, so first shipped here): the guide has a way out for people with no notes on the phone yet, **I don't have notes on this phone yet**, which creates a *Notes* folder in *Documents* with an example note (*Welcome to Notes Widget.md*) and opens the folder picker right in it. Nothing is created when the folder already holds Markdown files, and an existing note is never overwritten. Tapping a note with a missing notes app falls back to any app that opens the file, and only then says no app on the phone opens Markdown. The quick note texts now say new notes go to the top, below the title.
+- From 1.5.1, Play build: `folder_picker_opened` and `folder_picker_closed`, `starter_offer_tapped` and `starter_folder` show where people drop out of the folder step, and every request for Google's review card ends with one `rate_native_finished` (`duration` is `timeout`, `error` or `gone` when Play does not answer). Sent only with your consent.
+
+## v1.5.1 - 2026-11-11 (not released, included in 1.6.0)
 
 - The first-launch guide has a way out for people with no notes on the phone yet: **I don't have notes on this phone yet** creates a *Notes* folder in *Documents* with an example note (*Welcome to Notes Widget.md*) and opens the folder picker right in it, so the widget has something to show. Nothing is created when the folder already holds Markdown files, and an existing note is never overwritten. No storage permission is needed.
 - Play build: `folder_picker_opened` and `folder_picker_closed` (kind and place of the picker, picked or cancelled), `starter_offer_tapped` and `starter_folder` (created, existing or failed) show where people drop out of the folder step. Sent only with your consent.

@@ -293,6 +293,10 @@
     <string name="whats_new_150_folder">空的小部件现在会说明原因，并能找到子文件夹中的笔记</string>
     <string name="whats_new_150_fast_target">可以清除快速笔记的目标文件，也可以让应用自己创建一个</string>
     <string name="whats_new_150_git">Git 同步会在 Git 客户端无法再连接远程仓库时提醒你</string>
+    <string name="whats_new_160_open">点按笔记即可在 Markor 或 Logseq 中打开；引导会询问你使用哪个应用</string>
+    <string name="whats_new_160_row">小部件可以缩小到只有一行</string>
+    <string name="whats_new_160_large">超大文件夹不再让小部件出错：它显示 60 条笔记，其余只计数</string>
+    <string name="whats_new_160_starter">手机上还没有笔记？引导会创建带示例笔记的 Notes 文件夹</string>
     <string name="feature_interest_title">每个文件夹一个独立小部件？</string>
     <string name="feature_interest_text">你会使用各自显示不同文件夹的小部件吗？</string>
     <string name="feature_interest_yes">会，我会用</string>

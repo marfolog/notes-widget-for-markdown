@@ -331,6 +331,10 @@
     <string name="whats_new_150_folder">An empty widget now says why, and finds notes that sit in subfolders</string>
     <string name="whats_new_150_fast_target">Clear the Fast note target, or let the app create its own Quick notes file</string>
     <string name="whats_new_150_git">Git sync tells you when your git client can no longer reach the remote</string>
+    <string name="whats_new_160_open">Tap a note to open it in Markor or Logseq; the guide asks which app you use</string>
+    <string name="whats_new_160_row">Widgets can shrink to a single row</string>
+    <string name="whats_new_160_large">A huge folder no longer breaks the widget: it shows 60 notes and counts the rest</string>
+    <string name="whats_new_160_starter">No notes on the phone yet? The guide can create a Notes folder with an example note</string>
     <string name="feature_interest_title">A separate widget for each folder?</string>
     <string name="feature_interest_text">Would you use widgets that each show a different folder?</string>
     <string name="feature_interest_yes">Yes, I\'d use it</string>

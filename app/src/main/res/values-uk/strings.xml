@@ -299,6 +299,10 @@
     <string name="whats_new_150_folder">Порожній віджет тепер пояснює причину і знаходить нотатки в підтеках</string>
     <string name="whats_new_150_fast_target">Файл для швидких нотаток можна скинути, або застосунок створить власний</string>
     <string name="whats_new_150_git">Git-синхронізація повідомляє, коли твій git-клієнт більше не сягає віддаленого репозиторію</string>
+    <string name="whats_new_160_open">Торкнись нотатки, щоб відкрити її в Markor або Logseq; майстер спитає, яким застосунком ти користуєшся</string>
+    <string name="whats_new_160_row">Віджет можна зменшити до одного рядка</string>
+    <string name="whats_new_160_large">Величезна тека більше не ламає віджет: він показує 60 нотаток і рахує решту</string>
+    <string name="whats_new_160_starter">Нотаток на телефоні ще немає? Майстер створить теку Notes із прикладом нотатки</string>
     <string name="feature_interest_title">Окремий віджет для кожної теки?</string>
     <string name="feature_interest_text">Чи користувався б ти віджетами, кожен з яких показує свою теку?</string>
     <string name="feature_interest_yes">Так, користувався б</string>
