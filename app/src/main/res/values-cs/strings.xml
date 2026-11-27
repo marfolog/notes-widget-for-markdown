@@ -290,4 +290,22 @@
     <string name="onboarding_starter_create">Vytvořit složku</string>
     <string name="onboarding_starter_failed">Složku se nepodařilo vytvořit. Vyberte ji raději sami.</string>
     <string name="starter_note_text"># Vítejte v Notes Widgetu\n\nTahle poznámka tu je, aby widget měl co ukázat. Upravte ji, smažte ji, nebo vedle ní přidejte vlastní poznámky.\n\n## Co widget ukazuje\n- **Tučný** text a *kurzíva*\n- [Odkaz na projekt](https://github.com/marfolog/notes-widget-for-markdown)\n- Seznamy jako tento\n\n## Úkoly\n- [x] Vybrat složku\n- [ ] Přidat widget na plochu\n- [ ] Napsat první poznámku\n\nTuhle složku (Documents/Notes) otevře jakákoli aplikace pro Markdown, třeba Obsidian.</string>
+    <string name="card_size_compact">Kompaktní</string>
+    <string name="card_size_medium">Střední</string>
+    <string name="card_size_large">Velká</string>
+    <string name="card_size_xl">XL</string>
+    <string name="card_text_default">Výchozí</string>
+    <string name="card_text_large">Větší</string>
+    <string name="card_text_extra">Největší</string>
+    <string name="card_color_default">Výchozí</string>
+    <string name="card_color_rose">Růžová</string>
+    <string name="card_color_red">Červená</string>
+    <string name="card_color_amber">Jantarová</string>
+    <string name="card_color_orange">Oranžová</string>
+    <string name="card_color_mint">Mátová</string>
+    <string name="card_color_green">Zelená</string>
+    <string name="card_color_sky">Nebeská</string>
+    <string name="card_color_blue">Modrá</string>
+    <string name="card_color_lavender">Levandulová</string>
+    <string name="card_color_custom">Vlastní</string>
 </resources>

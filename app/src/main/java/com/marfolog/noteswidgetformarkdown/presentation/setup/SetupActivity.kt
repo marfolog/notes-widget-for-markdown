@@ -2147,7 +2147,7 @@ private fun CardAppearanceChooser(
             FilterChip(
                 selected = appearance.size == size,
                 onClick = { onSizeSelected(size) },
-                label = { Text(size.label) }
+                label = { Text(stringResource(size.labelRes())) }
             )
         }
     }
@@ -2166,7 +2166,7 @@ private fun CardAppearanceChooser(
             FilterChip(
                 selected = appearance.textSize == textSize,
                 onClick = { onTextSizeSelected(textSize) },
-                label = { Text(textSize.label) }
+                label = { Text(stringResource(textSize.labelRes())) }
             )
         }
     }
@@ -2184,7 +2184,7 @@ private fun CardAppearanceChooser(
         NoteCardColor.entries.forEach { color ->
             ColorChip(
                 selected = appearance.color == color,
-                label = color.label,
+                label = stringResource(color.labelRes()),
                 swatch = cardColorPreview(color),
                 onClick = { onColorSelected(color) }
             )
