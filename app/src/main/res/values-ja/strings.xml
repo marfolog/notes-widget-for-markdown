@@ -302,4 +302,22 @@
     <string name="onboarding_starter_create">フォルダを作成</string>
     <string name="onboarding_starter_failed">フォルダを作成できませんでした。代わりに自分で選んでください。</string>
     <string name="starter_note_text"># Notes Widget へようこそ\n\nこのノートはウィジェットに表示するものがあるように置いてあります。編集しても削除しても、横に自分のノートを足しても構いません。\n\n## ウィジェットに表示されるもの\n- **太字**と*斜体*\n- [プロジェクトへのリンク](https://github.com/marfolog/notes-widget-for-markdown)\n- このような箇条書き\n\n## チェックリスト\n- [x] フォルダを選ぶ\n- [ ] ウィジェットをホーム画面に追加する\n- [ ] 最初のノートを書く\n\nObsidian など、Markdown に対応したアプリならこのフォルダ（Documents/Notes）を開けます。</string>
+    <string name="card_size_compact">コンパクト</string>
+    <string name="card_size_medium">中</string>
+    <string name="card_size_large">大</string>
+    <string name="card_size_xl">XL</string>
+    <string name="card_text_default">標準</string>
+    <string name="card_text_large">大</string>
+    <string name="card_text_extra">特大</string>
+    <string name="card_color_default">標準</string>
+    <string name="card_color_rose">ローズ</string>
+    <string name="card_color_red">レッド</string>
+    <string name="card_color_amber">アンバー</string>
+    <string name="card_color_orange">オレンジ</string>
+    <string name="card_color_mint">ミント</string>
+    <string name="card_color_green">グリーン</string>
+    <string name="card_color_sky">スカイ</string>
+    <string name="card_color_blue">ブルー</string>
+    <string name="card_color_lavender">ラベンダー</string>
+    <string name="card_color_custom">カスタム</string>
 </resources>

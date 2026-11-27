@@ -304,4 +304,22 @@
     <string name="onboarding_starter_create">Ordner erstellen</string>
     <string name="onboarding_starter_failed">Der Ordner konnte nicht erstellt werden. Wähle stattdessen selbst einen aus.</string>
     <string name="starter_note_text"># Willkommen bei Notes Widget\n\nDiese Notiz ist nur da, damit das Widget etwas zeigen kann. Bearbeite oder lösche sie, oder leg daneben eigene Notizen an.\n\n## Was das Widget zeigt\n- **Fetter** und *kursiver* Text\n- [Ein Link zum Projekt](https://github.com/marfolog/notes-widget-for-markdown)\n- Listen wie diese\n\n## Eine Checkliste\n- [x] Ordner wählen\n- [ ] Widget zum Startbildschirm hinzufügen\n- [ ] Erste Notiz schreiben\n\nJede Markdown-App, zum Beispiel Obsidian, kann diesen Ordner (Documents/Notes) öffnen.</string>
+    <string name="card_size_compact">Kompakt</string>
+    <string name="card_size_medium">Mittel</string>
+    <string name="card_size_large">Groß</string>
+    <string name="card_size_xl">XL</string>
+    <string name="card_text_default">Standard</string>
+    <string name="card_text_large">Groß</string>
+    <string name="card_text_extra">Extra</string>
+    <string name="card_color_default">Standard</string>
+    <string name="card_color_rose">Rosa</string>
+    <string name="card_color_red">Rot</string>
+    <string name="card_color_amber">Bernstein</string>
+    <string name="card_color_orange">Orange</string>
+    <string name="card_color_mint">Mint</string>
+    <string name="card_color_green">Grün</string>
+    <string name="card_color_sky">Himmelblau</string>
+    <string name="card_color_blue">Blau</string>
+    <string name="card_color_lavender">Lavendel</string>
+    <string name="card_color_custom">Eigene</string>
 </resources>

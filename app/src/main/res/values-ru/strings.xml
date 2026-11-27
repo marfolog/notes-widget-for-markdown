@@ -308,4 +308,22 @@
     <string name="onboarding_starter_create">Создать папку</string>
     <string name="onboarding_starter_failed">Не удалось создать папку. Выбери её сам.</string>
     <string name="starter_note_text"># Добро пожаловать в Notes Widget\n\nЭта заметка нужна, чтобы виджету было что показать. Измени её, удали или добавь рядом свои заметки.\n\n## Что показывает виджет\n- **Жирный** и *курсивный* текст\n- [Ссылка на проект](https://github.com/marfolog/notes-widget-for-markdown)\n- Списки, как этот\n\n## Список дел\n- [x] Выбрать папку\n- [ ] Добавить виджет на главный экран\n- [ ] Написать первую заметку\n\nЛюбое приложение для Markdown, например Obsidian, может открыть эту папку (Documents/Notes).</string>
+    <string name="card_size_compact">Компактная</string>
+    <string name="card_size_medium">Средняя</string>
+    <string name="card_size_large">Большая</string>
+    <string name="card_size_xl">XL</string>
+    <string name="card_text_default">По умолчанию</string>
+    <string name="card_text_large">Крупный</string>
+    <string name="card_text_extra">Очень крупный</string>
+    <string name="card_color_default">По умолчанию</string>
+    <string name="card_color_rose">Розовый</string>
+    <string name="card_color_red">Красный</string>
+    <string name="card_color_amber">Янтарный</string>
+    <string name="card_color_orange">Оранжевый</string>
+    <string name="card_color_mint">Мятный</string>
+    <string name="card_color_green">Зелёный</string>
+    <string name="card_color_sky">Небесный</string>
+    <string name="card_color_blue">Синий</string>
+    <string name="card_color_lavender">Лавандовый</string>
+    <string name="card_color_custom">Свой</string>
 </resources>

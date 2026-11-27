@@ -306,4 +306,22 @@
     <string name="onboarding_starter_create">Crea cartella</string>
     <string name="onboarding_starter_failed">Impossibile creare la cartella. Sceglila tu.</string>
     <string name="starter_note_text"># Benvenuto in Notes Widget\n\nQuesta nota c\'è perché il widget abbia qualcosa da mostrare. Modificala, eliminala o aggiungi le tue note accanto.\n\n## Cosa mostra il widget\n- Testo in **grassetto** e in *corsivo*\n- [Un link al progetto](https://github.com/marfolog/notes-widget-for-markdown)\n- Elenchi come questo\n\n## Una lista di attività\n- [x] Scegliere una cartella\n- [ ] Aggiungere il widget alla schermata Home\n- [ ] Scrivere la prima nota\n\nQualsiasi app Markdown, per esempio Obsidian, può aprire questa cartella (Documents/Notes).</string>
+    <string name="card_size_compact">Compatta</string>
+    <string name="card_size_medium">Media</string>
+    <string name="card_size_large">Grande</string>
+    <string name="card_size_xl">XL</string>
+    <string name="card_text_default">Predefinito</string>
+    <string name="card_text_large">Grande</string>
+    <string name="card_text_extra">Extra</string>
+    <string name="card_color_default">Predefinito</string>
+    <string name="card_color_rose">Rosa</string>
+    <string name="card_color_red">Rosso</string>
+    <string name="card_color_amber">Ambra</string>
+    <string name="card_color_orange">Arancione</string>
+    <string name="card_color_mint">Menta</string>
+    <string name="card_color_green">Verde</string>
+    <string name="card_color_sky">Cielo</string>
+    <string name="card_color_blue">Blu</string>
+    <string name="card_color_lavender">Lavanda</string>
+    <string name="card_color_custom">Personalizzato</string>
 </resources>

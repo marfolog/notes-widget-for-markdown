@@ -22,14 +22,13 @@ data class CardAppearances(
 
 enum class NoteCardSize(
     val storageValue: String,
-    val label: String,
     val heightDp: Int,
     val previewMaxLines: Int
 ) {
-    Compact("compact", "Compact", 96, 4),
-    Medium("medium", "Medium", 156, 9),
-    Large("large", "Large", 260, 18),
-    ExtraLarge("extra_large", "XL", 340, 24);
+    Compact("compact", 96, 4),
+    Medium("medium", 156, 9),
+    Large("large", 260, 18),
+    ExtraLarge("extra_large", 340, 24);
 
     companion object {
         fun fromStorage(value: String?): NoteCardSize {
@@ -38,21 +37,18 @@ enum class NoteCardSize(
     }
 }
 
-enum class NoteCardColor(
-    val storageValue: String,
-    val label: String
-) {
-    Default("default", "Default"),
-    Rose("rose", "Rose"),
-    Red("red", "Red"),
-    Amber("amber", "Amber"),
-    Orange("orange", "Orange"),
-    Mint("mint", "Mint"),
-    Green("green", "Green"),
-    Sky("sky", "Sky"),
-    Blue("blue", "Blue"),
-    Lavender("lavender", "Lavender"),
-    Custom("custom", "Custom");
+enum class NoteCardColor(val storageValue: String) {
+    Default("default"),
+    Rose("rose"),
+    Red("red"),
+    Amber("amber"),
+    Orange("orange"),
+    Mint("mint"),
+    Green("green"),
+    Sky("sky"),
+    Blue("blue"),
+    Lavender("lavender"),
+    Custom("custom");
 
     companion object {
         fun fromStorage(value: String?): NoteCardColor {
@@ -63,13 +59,12 @@ enum class NoteCardColor(
 
 enum class NoteCardTextSize(
     val storageValue: String,
-    val label: String,
     val titleSp: Int,
     val previewSp: Int
 ) {
-    Default("default", "Default", 14, 12),
-    Large("large", "Large", 16, 14),
-    ExtraLarge("extra_large", "Extra", 18, 16);
+    Default("default", 14, 12),
+    Large("large", 16, 14),
+    ExtraLarge("extra_large", 18, 16);
 
     companion object {
         fun fromStorage(value: String?): NoteCardTextSize {
