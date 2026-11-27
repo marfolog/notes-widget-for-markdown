@@ -42,7 +42,9 @@
     <string name="fast_note_failed">Schnellnotiz konnte nicht gespeichert werden.</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="action_open_settings_button">Einstellungen öffnen</string>
-    <string name="no_app_opens_notes">Auf diesem Handy gibt es keine App, die Markdown-Notizen öffnet. Installiere einen Editor, zum Beispiel Markor oder Obsidian.</string>
+    <string name="no_app_opens_notes">Keine App öffnet hier Markdown-Notizen. Installiere z. B. Markor.</string>
+    <string name="widget_label_cards">Notizkarten</string>
+    <string name="widget_label_list">Notizliste</string>
     <string name="settings_title">Widget-Einstellungen</string>
     <string name="notes_folder_title">Notizordner</string>
     <string name="notes_folder_title_first">Hier starten — Notizordner</string>
@@ -150,10 +152,10 @@
     <string name="open_with_hint_logseq">Öffnet die Seite in Logseq OG. Funktioniert, wenn der Notizordner der journals- oder pages-Ordner eines Graphen ist.</string>
     <string name="notes_app_not_installed">%1$s ist auf diesem Telefon nicht installiert. Notizen öffnen sich in einer anderen Markdown-App, falls vorhanden.</string>
     <string name="notes_app_logseq_database">Das ist Logseq 2, das Notizen in einer eigenen Datenbank statt in Dateien speichert, daher kann das Widget sie nicht lesen. Das Widget funktioniert mit Logseq OG.</string>
-    <string name="onboarding_app_question">Wo schreibst du deine Notizen?</string>
+    <string name="onboarding_app_question">In welcher App schreibst du deine Notizen?</string>
     <string name="onboarding_app_other">Andere App</string>
     <string name="onboarding_app_hint_obsidian">Wähle deinen Vault oder den Ordner darin, der deine Notizen enthält.</string>
-    <string name="onboarding_app_hint_markor">Wähle Documents/markor oder den Ordner, den du in Markor als Notizbuch eingestellt hast.</string>
+    <string name="onboarding_app_hint_markor">Wähle Documents/markor (Markor legt den Ordner beim ersten Öffnen an) oder den Ordner, den du in Markor als Notizbuch eingestellt hast.</string>
     <string name="onboarding_app_hint_logseq">Wähle den journals-Ordner in deinem Logseq-Graphen für Tagesseiten oder den pages-Ordner für den Rest.</string>
     <string name="onboarding_app_hint_other">Wähle den Ordner mit deinen Markdown-Dateien (.md). Ein Tippen auf eine Notiz öffnet sie in deiner Markdown-App.</string>
     <string name="open_note_with">Notiz öffnen mit</string>

@@ -44,7 +44,9 @@
     <string name="fast_note_failed">Rychlou poznámku se nepodařilo uložit.</string>
     <string name="action_cancel">Zrušit</string>
     <string name="action_open_settings_button">Otevřít nastavení</string>
-    <string name="no_app_opens_notes">V telefonu není aplikace, která otevře poznámky v Markdownu. Nainstalujte si editor, třeba Markor nebo Obsidian.</string>
+    <string name="no_app_opens_notes">Žádná appka tu neotevře poznámky v Markdownu. Nainstalujte třeba Markor.</string>
+    <string name="widget_label_cards">Karty poznámek</string>
+    <string name="widget_label_list">Seznam poznámek</string>
     <string name="settings_title">Nastavení widgetu</string>
     <string name="notes_folder_title">Složka s poznámkami</string>
     <string name="notes_folder_title_first">Začněte tady — složka s poznámkami</string>
@@ -152,10 +154,10 @@
     <string name="open_with_hint_logseq">Otevře stránku v Logseq OG. Funguje, když je složka s poznámkami složka journals nebo pages v grafu.</string>
     <string name="notes_app_not_installed">%1$s v tomhle telefonu není. Poznámky se otevřou v jiné appce na Markdown, pokud nějaká je.</string>
     <string name="notes_app_logseq_database">Tohle je Logseq 2, který si poznámky drží ve vlastní databázi, ne v souborech, takže je widget nepřečte. Widget funguje s Logseq OG.</string>
-    <string name="onboarding_app_question">Kde si píšete poznámky?</string>
+    <string name="onboarding_app_question">V jaké appce si píšete poznámky?</string>
     <string name="onboarding_app_other">Jiná appka</string>
     <string name="onboarding_app_hint_obsidian">Vyberte svůj vault nebo složku v něm, kde máte poznámky.</string>
-    <string name="onboarding_app_hint_markor">Vyberte Documents/markor nebo složku, kterou máte v Markoru nastavenou jako notebook.</string>
+    <string name="onboarding_app_hint_markor">Vyberte Documents/markor (Markor ji vytvoří při prvním otevření) nebo složku, kterou máte v Markoru nastavenou jako notebook.</string>
     <string name="onboarding_app_hint_logseq">Vyberte složku journals ve svém grafu Logseq pro denní stránky, nebo pages pro ostatní.</string>
     <string name="onboarding_app_hint_other">Vyberte složku se soubory Markdown (.md). Ťuknutí na poznámku ji otevře ve vaší appce na Markdown.</string>
     <string name="open_note_with">Otevřít poznámku v</string>

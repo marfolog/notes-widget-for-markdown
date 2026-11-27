@@ -44,7 +44,9 @@
     <string name="fast_note_failed">Не вдалося зберегти швидку нотатку.</string>
     <string name="action_cancel">Скасувати</string>
     <string name="action_open_settings_button">Відкрити налаштування</string>
-    <string name="no_app_opens_notes">На цьому телефоні немає застосунку, який відкриває нотатки Markdown. Встановіть редактор, наприклад Markor або Obsidian.</string>
+    <string name="no_app_opens_notes">Немає застосунку для нотаток Markdown. Встановіть, наприклад, Markor.</string>
+    <string name="widget_label_cards">Картки нотаток</string>
+    <string name="widget_label_list">Список нотаток</string>
     <string name="settings_title">Налаштування Notes Widget</string>
     <string name="notes_folder_title">Тека з нотатками</string>
     <string name="notes_folder_title_first">Почни тут — тека з нотатками</string>
@@ -152,10 +154,10 @@
     <string name="open_with_hint_logseq">Відкриває сторінку в Logseq OG. Працює, якщо папка з нотатками — це папка journals або pages графа.</string>
     <string name="notes_app_not_installed">%1$s не встановлено на цьому телефоні. Нотатки відкриються в іншому застосунку для Markdown, якщо він є.</string>
     <string name="notes_app_logseq_database">Це Logseq 2: він зберігає нотатки у власній базі даних, а не у файлах, тому віджет не може їх прочитати. Віджет працює з Logseq OG.</string>
-    <string name="onboarding_app_question">Де ви пишете нотатки?</string>
+    <string name="onboarding_app_question">У якому застосунку ви пишете нотатки?</string>
     <string name="onboarding_app_other">Інший застосунок</string>
     <string name="onboarding_app_hint_obsidian">Виберіть сховище або папку в ньому, де лежать нотатки.</string>
-    <string name="onboarding_app_hint_markor">Виберіть Documents/markor або папку, задану в Markor як блокнот.</string>
+    <string name="onboarding_app_hint_markor">Виберіть Documents/markor (Markor створює її під час першого запуску) або папку, задану в Markor як блокнот.</string>
     <string name="onboarding_app_hint_logseq">Виберіть папку journals у графі Logseq для щоденних сторінок або папку pages для решти.</string>
     <string name="onboarding_app_hint_other">Виберіть папку з файлами Markdown (.md). Дотик до нотатки відкриє її у вашому застосунку для Markdown.</string>
     <string name="open_note_with">Відкрити нотатку в</string>

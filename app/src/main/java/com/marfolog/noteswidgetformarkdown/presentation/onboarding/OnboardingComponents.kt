@@ -6,10 +6,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -81,7 +83,11 @@ internal fun OnboardingHeader(position: Int, count: Int) {
     }
 }
 
-/** Scrollable body above buttons that stay at the bottom, so a small screen never hides them. */
+/**
+ * Scrollable body above buttons that stay at the bottom, so a small screen never hides them. Below
+ * [SHORT_SCREEN_DP] (landscape) the buttons scroll with the body instead, because a pinned button
+ * column would leave the body only a sliver.
+ */
 @Composable
 internal fun ColumnScope.StepLayout(
     @StringRes titleRes: Int,
@@ -89,28 +95,43 @@ internal fun ColumnScope.StepLayout(
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable ColumnScope.() -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .weight(1f)
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-    ) {
-        Text(
-            text = stringResource(titleRes),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-        Text(
-            text = stringResource(bodyRes),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        content()
+    BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
+        if (maxHeight < SHORT_SCREEN_DP.dp) {
+            Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                StepHeader(titleRes, bodyRes)
+                content()
+                Spacer(modifier = Modifier.height(16.dp))
+                buttons()
+            }
+        } else {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+                    StepHeader(titleRes, bodyRes)
+                    content()
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                buttons()
+            }
+        }
     }
-    Spacer(modifier = Modifier.height(16.dp))
-    buttons()
+}
+
+private const val SHORT_SCREEN_DP = 480
+
+@Composable
+private fun StepHeader(@StringRes titleRes: Int, @StringRes bodyRes: Int) {
+    Text(
+        text = stringResource(titleRes),
+        style = MaterialTheme.typography.headlineMedium,
+        color = MaterialTheme.colorScheme.onSurface
+    )
+    Spacer(modifier = Modifier.height(12.dp))
+    Text(
+        text = stringResource(bodyRes),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    Spacer(modifier = Modifier.height(24.dp))
 }
 
 @Composable

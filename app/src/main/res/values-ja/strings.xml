@@ -41,7 +41,9 @@
     <string name="fast_note_failed">クイックノートを保存できませんでした。</string>
     <string name="action_cancel">キャンセル</string>
     <string name="action_open_settings_button">設定を開く</string>
-    <string name="no_app_opens_notes">この端末には Markdown のノートを開けるアプリがありません。Markor や Obsidian などのエディタをインストールしてください。</string>
+    <string name="no_app_opens_notes">Markdown のノートを開けるアプリがありません。Markor などをインストールしてください。</string>
+    <string name="widget_label_cards">ノートカード</string>
+    <string name="widget_label_list">ノート一覧</string>
     <string name="settings_title">ウィジェットの設定</string>
     <string name="notes_folder_title">ノートのフォルダ</string>
     <string name="notes_folder_title_first">ここから始めます — ノートのフォルダ</string>
@@ -149,10 +151,10 @@
     <string name="open_with_hint_logseq">Logseq OG でページを開きます。ノートフォルダがグラフの journals または pages フォルダの場合に使えます。</string>
     <string name="notes_app_not_installed">%1$s はこの端末にインストールされていません。ほかに Markdown アプリがあれば、そちらでノートが開きます。</string>
     <string name="notes_app_logseq_database">これは Logseq 2 です。ノートをファイルではなく独自のデータベースに保存するため、ウィジェットでは読み取れません。ウィジェットは Logseq OG に対応しています。</string>
-    <string name="onboarding_app_question">ノートはどこで書いていますか？</string>
+    <string name="onboarding_app_question">どのアプリでノートを書いていますか？</string>
     <string name="onboarding_app_other">ほかのアプリ</string>
     <string name="onboarding_app_hint_obsidian">Vault、またはその中のノートがあるフォルダを選んでください。</string>
-    <string name="onboarding_app_hint_markor">Documents/markor、または Markor でノートブックに設定したフォルダを選んでください。</string>
+    <string name="onboarding_app_hint_markor">Documents/markor（Markor を初めて開くと作成されます）、または Markor でノートブックに設定したフォルダを選んでください。</string>
     <string name="onboarding_app_hint_logseq">日々のページには Logseq グラフ内の journals フォルダを、それ以外には pages フォルダを選んでください。</string>
     <string name="onboarding_app_hint_other">Markdown（.md）ファイルのあるフォルダを選んでください。ノートをタップすると Markdown アプリで開きます。</string>
     <string name="open_note_with">ノートを開く</string>

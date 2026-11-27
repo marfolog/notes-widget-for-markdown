@@ -43,7 +43,9 @@
     <string name="fast_note_failed">Impossibile salvare la nota veloce.</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_open_settings_button">Apri impostazioni</string>
-    <string name="no_app_opens_notes">Nessuna app su questo telefono apre le note Markdown. Installa un editor, ad esempio Markor o Obsidian.</string>
+    <string name="no_app_opens_notes">Nessuna app apre le note Markdown. Installane una, ad esempio Markor.</string>
+    <string name="widget_label_cards">Schede delle note</string>
+    <string name="widget_label_list">Elenco delle note</string>
     <string name="settings_title">Impostazioni di Notes Widget</string>
     <string name="notes_folder_title">Cartella delle note</string>
     <string name="notes_folder_title_first">Inizia da qui — cartella delle note</string>
@@ -151,10 +153,10 @@
     <string name="open_with_hint_logseq">Apre la pagina in Logseq OG. Funziona quando la cartella delle note è la cartella journals o pages di un grafo.</string>
     <string name="notes_app_not_installed">%1$s non è installata su questo telefono. Le note si aprono in un\'altra app Markdown, se c\'è.</string>
     <string name="notes_app_logseq_database">Questo è Logseq 2, che tiene le note in un proprio database invece che in file, quindi il widget non può leggerle. Il widget funziona con Logseq OG.</string>
-    <string name="onboarding_app_question">Dove scrivi le tue note?</string>
+    <string name="onboarding_app_question">In quale app scrivi le tue note?</string>
     <string name="onboarding_app_other">Altra app</string>
     <string name="onboarding_app_hint_obsidian">Scegli il tuo vault o la cartella al suo interno che contiene le note.</string>
-    <string name="onboarding_app_hint_markor">Scegli Documents/markor o la cartella impostata come quaderno in Markor.</string>
+    <string name="onboarding_app_hint_markor">Scegli Documents/markor (Markor la crea alla prima apertura) o la cartella impostata come quaderno in Markor.</string>
     <string name="onboarding_app_hint_logseq">Scegli la cartella journals del tuo grafo Logseq per le pagine giornaliere, o la cartella pages per il resto.</string>
     <string name="onboarding_app_hint_other">Scegli la cartella con i tuoi file Markdown (.md). Toccando una nota si apre nella tua app Markdown.</string>
     <string name="open_note_with">Apri nota con</string>

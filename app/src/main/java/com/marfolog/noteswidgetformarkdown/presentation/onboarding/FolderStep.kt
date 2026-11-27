@@ -78,7 +78,7 @@ internal fun ColumnScope.FolderStep(
                             pluralStringResource(R.plurals.onboarding_folder_notes_found, diagnosis.count, diagnosis.count)
                         else -> stringResource(R.string.onboarding_folder_counting)
                     },
-                    warning = problem != null
+                    warning = problem != null && diagnosis != FolderDiagnosis.EmptyFolder
                 )
             }
         },

@@ -74,7 +74,8 @@
 
         <receiver
             android:name=".presentation.widget.NotesListWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/widget_label_list">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -86,7 +87,8 @@
 
         <receiver
             android:name=".presentation.widget.NotesWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/widget_label_cards">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

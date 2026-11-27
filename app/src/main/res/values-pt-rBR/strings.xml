@@ -43,7 +43,9 @@
     <string name="fast_note_failed">Não foi possível salvar a nota rápida.</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_open_settings_button">Abrir configurações</string>
-    <string name="no_app_opens_notes">Nenhum app neste celular abre notas em Markdown. Instale um editor, como o Markor ou o Obsidian.</string>
+    <string name="no_app_opens_notes">Nenhum app abre notas Markdown aqui. Instale um, como o Markor.</string>
+    <string name="widget_label_cards">Cartões de notas</string>
+    <string name="widget_label_list">Lista de notas</string>
     <string name="settings_title">Configurações do Notes Widget</string>
     <string name="notes_folder_title">Pasta de notas</string>
     <string name="notes_folder_title_first">Comece aqui — pasta de notas</string>
@@ -151,10 +153,10 @@
     <string name="open_with_hint_logseq">Abre a página no Logseq OG. Funciona quando a pasta de notas é a pasta journals ou pages de um grafo.</string>
     <string name="notes_app_not_installed">%1$s não está instalado neste celular. As notas abrem em outro app de Markdown, se houver.</string>
     <string name="notes_app_logseq_database">Este é o Logseq 2, que guarda as notas no próprio banco de dados em vez de arquivos, então o widget não consegue lê-las. O widget funciona com o Logseq OG.</string>
-    <string name="onboarding_app_question">Onde você escreve suas notas?</string>
+    <string name="onboarding_app_question">Em qual app você escreve suas notas?</string>
     <string name="onboarding_app_other">Outro app</string>
     <string name="onboarding_app_hint_obsidian">Escolha seu cofre ou a pasta dentro dele com suas notas.</string>
-    <string name="onboarding_app_hint_markor">Escolha Documents/markor ou a pasta definida como caderno no Markor.</string>
+    <string name="onboarding_app_hint_markor">Escolha Documents/markor (o Markor cria a pasta na primeira vez que é aberto) ou a pasta definida como caderno no Markor.</string>
     <string name="onboarding_app_hint_logseq">Escolha a pasta journals do seu grafo do Logseq para as páginas diárias, ou a pasta pages para o resto.</string>
     <string name="onboarding_app_hint_other">Escolha a pasta com seus arquivos Markdown (.md). Tocar numa nota a abre no seu app de Markdown.</string>
     <string name="open_note_with">Abrir nota com</string>

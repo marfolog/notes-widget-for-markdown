@@ -44,7 +44,9 @@
     <string name="fast_note_failed">Не удалось сохранить быструю заметку.</string>
     <string name="action_cancel">Отмена</string>
     <string name="action_open_settings_button">Открыть настройки</string>
-    <string name="no_app_opens_notes">На этом телефоне нет приложения, которое открывает заметки Markdown. Установи редактор, например Markor или Obsidian.</string>
+    <string name="no_app_opens_notes">Нет приложения для заметок Markdown. Установите, например, Markor.</string>
+    <string name="widget_label_cards">Карточки заметок</string>
+    <string name="widget_label_list">Список заметок</string>
     <string name="settings_title">Настройки Notes Widget</string>
     <string name="notes_folder_title">Папка с заметками</string>
     <string name="notes_folder_title_first">Начни здесь — папка с заметками</string>
@@ -152,10 +154,10 @@
     <string name="open_with_hint_logseq">Открывает страницу в Logseq OG. Работает, если папка с заметками — это папка journals или pages графа.</string>
     <string name="notes_app_not_installed">%1$s не установлено на этом телефоне. Заметки откроются в другом приложении для Markdown, если оно есть.</string>
     <string name="notes_app_logseq_database">Это Logseq 2: он хранит заметки в своей базе данных, а не в файлах, поэтому виджет не может их прочитать. Виджет работает с Logseq OG.</string>
-    <string name="onboarding_app_question">Где вы пишете заметки?</string>
+    <string name="onboarding_app_question">В каком приложении вы пишете заметки?</string>
     <string name="onboarding_app_other">Другое приложение</string>
     <string name="onboarding_app_hint_obsidian">Выберите хранилище или папку в нём, где лежат заметки.</string>
-    <string name="onboarding_app_hint_markor">Выберите Documents/markor или папку, заданную в Markor как блокнот.</string>
+    <string name="onboarding_app_hint_markor">Выберите Documents/markor (Markor создаёт её при первом запуске) или папку, заданную в Markor как блокнот.</string>
     <string name="onboarding_app_hint_logseq">Выберите папку journals в графе Logseq для ежедневных страниц или папку pages для остальных.</string>
     <string name="onboarding_app_hint_other">Выберите папку с файлами Markdown (.md). Нажатие на заметку откроет её в приложении для Markdown.</string>
     <string name="open_note_with">Открыть заметку в</string>

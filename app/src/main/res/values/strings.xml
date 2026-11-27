@@ -53,7 +53,9 @@
 
     <string name="action_cancel">Cancel</string>
     <string name="action_open_settings_button">Open settings</string>
-    <string name="no_app_opens_notes">No app on this phone opens Markdown notes. Install an editor such as Markor or Obsidian.</string>
+    <string name="no_app_opens_notes">No app here opens Markdown notes. Install one, such as Markor.</string>
+    <string name="widget_label_cards">Note cards</string>
+    <string name="widget_label_list">Note list</string>
 
     <!-- Settings screen -->
     <string name="settings_title">Notes Widget Settings</string>
@@ -163,10 +165,10 @@
     <string name="open_with_hint_logseq">Opens the page in Logseq OG. Works when the notes folder is the journals or pages folder of a graph.</string>
     <string name="notes_app_not_installed">%1$s isn\'t installed on this phone. Notes open in another Markdown app if there is one.</string>
     <string name="notes_app_logseq_database">This is Logseq 2, which keeps notes in its own database instead of files, so the widget can\'t read them. The widget works with Logseq OG.</string>
-    <string name="onboarding_app_question">Where do you write your notes?</string>
+    <string name="onboarding_app_question">Which app do you write your notes in?</string>
     <string name="onboarding_app_other">Another app</string>
     <string name="onboarding_app_hint_obsidian">Pick your vault, or the folder inside it that holds your notes.</string>
-    <string name="onboarding_app_hint_markor">Pick Documents/markor, or the folder you set as your notebook in Markor.</string>
+    <string name="onboarding_app_hint_markor">Pick Documents/markor (Markor creates it the first time you open it), or the folder you set as your notebook in Markor.</string>
     <string name="onboarding_app_hint_logseq">Pick the journals folder inside your Logseq graph for daily pages, or the pages folder for the rest.</string>
     <string name="onboarding_app_hint_other">Pick the folder with your Markdown (.md) files. Tapping a note opens it in your Markdown app.</string>
     <string name="open_note_with">Open note with</string>
