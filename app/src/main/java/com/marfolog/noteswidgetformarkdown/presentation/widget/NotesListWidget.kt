@@ -19,6 +19,7 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.CircularProgressIndicator
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
@@ -51,6 +52,8 @@ import com.marfolog.noteswidgetformarkdown.domain.model.NoteSummary
  */
 class NotesListWidget : GlanceAppWidget() {
 
+    override val sizeMode: SizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val startedAt = System.currentTimeMillis()
         val backgroundPercent = WidgetBackground.percent(context)
@@ -69,7 +72,9 @@ class NotesListWidget : GlanceAppWidget() {
             }
             WidgetColorTheme(widgetColors) {
                 val current = data
-                if (current == null) {
+                if (current == null && currentDensity().isCompact) {
+                    CompactRoot(backgroundPercent) { CompactLoading() }
+                } else if (current == null) {
                     Box(
                         modifier = GlanceModifier
                             .fillMaxSize()
@@ -78,6 +83,20 @@ class NotesListWidget : GlanceAppWidget() {
                         contentAlignment = Alignment.Center
                     ) {
                         CircularProgressIndicator(color = ChromeColors.progress)
+                    }
+                } else if (currentDensity().isCompact) {
+                    CompactRoot(backgroundPercent) {
+                        val first = (current.state as? WidgetState.Success)?.notes?.firstOrNull()
+                        if (first == null) {
+                            CompactStatus(current.state, backgroundPercent)
+                        } else {
+                            CompactNoteName(
+                                first,
+                                current.vaultName,
+                                noteFolderPathFor(first, current.noteFolderPath, current.extraNoteFolders),
+                                current.cardAppearances.of(first.fileUri)
+                            )
+                        }
                     }
                 } else {
                     Box(
@@ -179,14 +198,6 @@ private fun NoteNameRow(
 
 @Composable
 private fun StatusMessage(state: WidgetState, backgroundPercent: Int) {
-    val message = when (state) {
-        is WidgetState.Uninitialized -> LocalContext.current.getString(R.string.widget_pick_folder_hint)
-        is WidgetState.PermissionLost -> LocalContext.current.getString(R.string.widget_permission_lost_short)
-        is WidgetState.Empty -> LocalContext.current.getString(emptyMessageRes(state.hint))
-        is WidgetState.Error -> state.message
-        is WidgetState.Success -> ""
-    }
-
     val context = LocalContext.current
     val opensSettings = (state as? WidgetState.Empty)?.hint?.opensSettings == true
     val tap = if (opensSettings) {
@@ -201,7 +212,7 @@ private fun StatusMessage(state: WidgetState, backgroundPercent: Int) {
     ) {
         WidgetSurface(backgroundPercent, cornerRadius = 12.dp, horizontalPadding = 12.dp, verticalPadding = 8.dp) {
             Text(
-                text = message,
+                text = widgetStatusMessage(context, state),
                 style = TextStyle(fontSize = 13.sp, color = ChromeColors.content)
             )
         }

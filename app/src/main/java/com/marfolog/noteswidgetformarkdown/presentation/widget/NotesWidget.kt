@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.glance.appwidget.CircularProgressIndicator
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
@@ -63,6 +64,8 @@ import kotlinx.coroutines.flow.firstOrNull
 import org.koin.java.KoinJavaComponent.get
 
 class NotesWidget : GlanceAppWidget() {
+
+    override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val startedAt = System.currentTimeMillis()
@@ -149,6 +152,18 @@ private fun WidgetRoot(
     backgroundPercent: Int = WidgetBackground.DEFAULT_PERCENT,
     showAddButtons: Boolean = true
 ) {
+    val density = currentDensity()
+    if (density.isCompact) {
+        CompactRoot(backgroundPercent) {
+            val first = (state as? WidgetState.Success)?.notes?.firstOrNull()
+            if (first == null) {
+                CompactStatus(state, backgroundPercent)
+            } else {
+                CompactNoteCard(first, vaultName, noteFolderPathFor(first, noteFolderPath, extraNoteFolders), cardAppearances.of(first.fileUri), density)
+            }
+        }
+        return
+    }
     Box(
         modifier = GlanceModifier
             .fillMaxSize()
@@ -176,6 +191,10 @@ private fun WidgetRoot(
  */
 @Composable
 private fun LoadingRoot(backgroundPercent: Int) {
+    if (currentDensity().isCompact) {
+        CompactRoot(backgroundPercent) { CompactLoading() }
+        return
+    }
     Box(
         modifier = GlanceModifier
             .fillMaxSize()
