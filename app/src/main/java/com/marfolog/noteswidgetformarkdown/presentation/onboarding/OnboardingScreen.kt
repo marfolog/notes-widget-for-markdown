@@ -69,6 +69,9 @@ internal fun OnboardingScreen(session: OnboardingSession, onLeave: () -> Unit) {
             *UsageEvent.folderPickerClosed(pickerKind, UsageEvent.FROM_ONBOARDING, picked = uri != null)
         )
         if (uri != null) {
+            // Whatever app is shown as picked is the one the widget opens notes in, whichever way
+            // the folder was reached (picked, a subfolder, the starter folder), chip touched or not.
+            NotesAppChoice.store(context, notesApp)
             NotesFolderSelection.select(context, uri, scope)
             refresh()
         }
@@ -144,8 +147,6 @@ internal fun OnboardingScreen(session: OnboardingSession, onLeave: () -> Unit) {
                         Telemetry.event(UsageEvent.SETTING_CHANGED, *UsageEvent.notesAppChosen(app.storageValue, UsageEvent.FROM_ONBOARDING))
                     },
                     onPick = {
-                        // Whatever is shown as picked is what the widget will use, chosen or not.
-                        NotesAppChoice.store(context, notesApp)
                         openPicker(UsageEvent.PICKER_KIND_PICK, NotesAppChoice.pickerStart(notesApp))
                     },
                     // The same picker, opened inside the subfolder: confirming it makes it the folder.
