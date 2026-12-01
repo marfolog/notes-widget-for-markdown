@@ -24,6 +24,45 @@ class FeedbackPayloadTest {
     }
 
     @Test
+    fun `reasons are sent as their codes, in the order they are offered`() {
+        val form = FeedbackForm(
+            thumbs = FeedbackThumbs.Down,
+            text = "More please",
+            reasons = setOf(FeedbackReason.MissingFeature, FeedbackReason.HardSetup)
+        )
+
+        val payload = FeedbackPayload.of(form, "1.6.0", 7)
+
+        assertEquals(listOf("hard_setup", "missing_feature"), payload["reasons"])
+        assertEquals(setOf("appVersion", "versionCode", "thumbs", "text", "reasons"), payload.keys)
+    }
+
+    @Test
+    fun `without reasons the document has exactly the old keys`() {
+        val payload = FeedbackPayload.of(FeedbackForm(thumbs = FeedbackThumbs.Up, text = "Nice"), "1.6.0", 7)
+
+        assertEquals(setOf("appVersion", "versionCode", "thumbs", "text"), payload.keys)
+    }
+
+    @Test
+    fun `at most five reasons are sent`() {
+        val form = FeedbackForm(thumbs = FeedbackThumbs.Up, reasons = FeedbackReason.entries.toSet())
+
+        assertEquals(5, (FeedbackPayload.of(form, "1.6.0", 7)["reasons"] as List<*>).size)
+    }
+
+    @Test
+    fun `reason codes are stable`() {
+        assertEquals(
+            listOf(
+                "easy_setup", "looks_good", "opens_right", "quick_notes", "works_with_app",
+                "hard_setup", "notes_missing", "opens_wrong", "layout", "missing_feature"
+            ),
+            FeedbackReason.entries.map { it.code }
+        )
+    }
+
+    @Test
     fun `no thumb is sent as null`() {
         val payload = FeedbackPayload.of(FeedbackForm(text = "Works"), "1.3.0", 6)
 

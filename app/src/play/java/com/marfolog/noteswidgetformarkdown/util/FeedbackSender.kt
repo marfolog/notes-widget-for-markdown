@@ -37,7 +37,7 @@ object FeedbackSender {
         if (FeedbackReminder.isPending(context, now)) return FeedbackSendResult.Pending
         // A debug build only looks like it sent: the answers of real people are not the place to test.
         if (!FirestoreGuard.mayWrite(BuildConfig.DEBUG)) {
-            AppLog.i(AREA, "Debug build, would send feedback to Firestore (thumbs=${form.thumbs?.value}, ${form.trimmedText.length} characters)")
+            AppLog.i(AREA, "Debug build, would send feedback to Firestore (thumbs=${form.thumbs?.value}, ${form.orderedReasons.size} reasons, ${form.trimmedText.length} characters)")
             return FeedbackSendResult.Sent
         }
         // Firestore would queue the write and wait for a network; offline is a plain failure here.

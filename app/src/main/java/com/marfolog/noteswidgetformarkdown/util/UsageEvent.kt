@@ -47,6 +47,7 @@ object UsageEvent {
     const val FEEDBACK_DIALOG_SHOWN = "feedback_dialog_shown"
     const val FEEDBACK_DIALOG_CHOICE = "feedback_dialog_choice"
     const val FEEDBACK_THUMBS = "feedback_thumbs"
+    const val FEEDBACK_REASONS = "feedback_reasons"
 
     const val FEEDBACK_PROMPT_SHOWN = "feedback_prompt_shown"
     const val FEEDBACK_PROMPT = "feedback_prompt"
@@ -249,12 +250,17 @@ object UsageEvent {
     }
 
     /**
-     * What a submitted feedback form is counted as: the choice and the
-     * thumb. The text never leaves through here.
+     * What a submitted feedback form is counted as: the choice, the thumb and the fixed reason
+     * codes (at most 59 characters joined, under the 100 of an event parameter). The text never
+     * leaves through here.
      */
     fun feedbackSent(form: FeedbackForm): List<Pair<String, Pair<String, String>>> =
         listOf(FEEDBACK_DIALOG_CHOICE to (PARAM_CHOICE to CHOICE_SENT)) +
-            listOfNotNull(form.thumbs?.let { FEEDBACK_THUMBS to (PARAM_VALUE to it.value) })
+            listOfNotNull(
+                form.thumbs?.let { FEEDBACK_THUMBS to (PARAM_VALUE to it.value) },
+                form.orderedReasons.takeIf { it.isNotEmpty() }
+                    ?.let { FEEDBACK_REASONS to (PARAM_VALUE to it.joinToString(",") { reason -> reason.code }) }
+            )
 
     /** No extra means the launcher; anything unknown is folded into it rather than sent as is. */
     fun openedFrom(extra: String?): String = extra?.takeIf { it in KNOWN_OPENED_FROM } ?: FROM_LAUNCHER

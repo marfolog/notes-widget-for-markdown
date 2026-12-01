@@ -21,7 +21,8 @@ object FeedbackSender {
     suspend fun send(context: Context, form: FeedbackForm): FeedbackSendResult {
         val url = FeedbackDiscussion.url(
             thumbs = form.thumbs,
-            text = form.trimmedText
+            text = form.trimmedText,
+            reasons = form.orderedReasons
         )
         val opened = runCatching {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

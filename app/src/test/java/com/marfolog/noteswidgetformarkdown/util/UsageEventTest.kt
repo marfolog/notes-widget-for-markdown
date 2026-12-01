@@ -194,6 +194,28 @@ class UsageEventTest {
     }
 
     @Test
+    fun `the reasons of a sent feedback are counted as their codes in one parameter`() {
+        val form = FeedbackForm(
+            thumbs = FeedbackThumbs.Down,
+            reasons = setOf(FeedbackReason.Layout, FeedbackReason.MissingFeature)
+        )
+
+        val events = UsageEvent.feedbackSent(form)
+
+        assertEquals("feedback_reasons" to ("value" to "layout,missing_feature"), events.last())
+    }
+
+    @Test
+    fun `the longest reasons parameter fits the hundred characters of an analytics value`() {
+        FeedbackThumbs.entries.forEach { thumbs ->
+            val form = FeedbackForm(thumbs = thumbs, reasons = FeedbackReason.entries.toSet())
+            val value = UsageEvent.feedbackSent(form).last().second.second
+
+            assertTrue(value, value.length <= 100)
+        }
+    }
+
+    @Test
     fun `a text only feedback is counted as sent and nothing else`() {
         assertEquals(
             listOf("feedback_dialog_choice" to ("choice" to "sent")),

@@ -19,13 +19,21 @@ service cloud.firestore {
     }
 
     function isFeedback(data) {
-      return data.keys().hasOnly(['appVersion', 'versionCode', 'createdAt', 'thumbs', 'text'])
+      return data.keys().hasOnly(['appVersion', 'versionCode', 'createdAt', 'thumbs', 'text', 'reasons'])
         && data.keys().hasAll(['appVersion', 'versionCode', 'createdAt', 'thumbs', 'text'])
         && data.appVersion is string && data.appVersion.size() <= 40
         && data.versionCode is int
         && data.createdAt == request.time
         && (data.thumbs == null || data.thumbs in ['up', 'down'])
-        && data.text is string && data.text.size() <= 1000;
+        && data.text is string && data.text.size() <= 1000
+        && (!('reasons' in data.keys()) || isFeedbackReasons(data.reasons));
+    }
+
+    // Optional, so the app versions from before the quick reasons keep working. Codes only, never text.
+    function isFeedbackReasons(reasons) {
+      return reasons is list && reasons.size() <= 5
+        && reasons.hasOnly(['easy_setup', 'looks_good', 'opens_right', 'quick_notes', 'works_with_app',
+                            'hard_setup', 'notes_missing', 'opens_wrong', 'layout', 'missing_feature']);
     }
 
     function isInterest(data) {

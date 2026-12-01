@@ -245,6 +245,21 @@
     <string name="feedback_thumbs_up">Working well</string>
     <string name="feedback_thumbs_down">Not working well</string>
     <string name="feedback_text">What would make it better?</string>
+    <string name="feedback_reasons_title">What stands out? (optional)</string>
+    <string name="feedback_need_reason">Pick a reason or write a few words to send.</string>
+    <string name="feedback_text_up">Anything else you like?</string>
+    <string name="feedback_text_down">What went wrong?</string>
+    <string name="feedback_text_feature">Which feature would you like?</string>
+    <string name="feedback_reason_easy_setup">Easy to set up</string>
+    <string name="feedback_reason_looks_good">Looks good on my home screen</string>
+    <string name="feedback_reason_opens_right">Opens the right note</string>
+    <string name="feedback_reason_quick_notes">Quick notes are handy</string>
+    <string name="feedback_reason_works_with_app">Works with my notes app</string>
+    <string name="feedback_reason_hard_setup">Hard to set up</string>
+    <string name="feedback_reason_notes_missing">My notes don\'t show up</string>
+    <string name="feedback_reason_opens_wrong">Opens the wrong note or nothing</string>
+    <string name="feedback_reason_layout">Doesn\'t fit my home screen</string>
+    <string name="feedback_reason_missing_feature">Missing a feature</string>
     <string name="feedback_text_counter" translatable="false">%1$d / %2$d</string>
     <string name="feedback_send">Send</string>
     <string name="feedback_later">Not now</string>

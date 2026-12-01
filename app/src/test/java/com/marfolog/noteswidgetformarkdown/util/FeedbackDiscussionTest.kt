@@ -35,6 +35,17 @@ class FeedbackDiscussionTest {
     }
 
     @Test
+    fun `reasons are named in the body between the thumb and the text`() {
+        val body = FeedbackDiscussion.body(
+            FeedbackThumbs.Down,
+            "More",
+            listOf(FeedbackReason.HardSetup, FeedbackReason.Layout)
+        )
+
+        assertEquals("How is it working: 👎\n\nReasons: hard_setup, layout\n\nMore", body)
+    }
+
+    @Test
     fun `spaces are encoded as percent twenty, never as plus`() {
         val url = FeedbackDiscussion.url(thumbs = null, text = "1+1 is two")
 

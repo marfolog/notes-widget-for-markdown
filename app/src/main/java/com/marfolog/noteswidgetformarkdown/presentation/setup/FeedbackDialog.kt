@@ -4,6 +4,8 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,7 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.marfolog.noteswidgetformarkdown.R
+import com.marfolog.noteswidgetformarkdown.util.FeedbackCommentHint
 import com.marfolog.noteswidgetformarkdown.util.FeedbackForm
+import com.marfolog.noteswidgetformarkdown.util.FeedbackReason
 import com.marfolog.noteswidgetformarkdown.util.FeedbackSendResult
 import com.marfolog.noteswidgetformarkdown.util.FeedbackSender
 import com.marfolog.noteswidgetformarkdown.util.FeedbackThumbs
@@ -41,11 +45,12 @@ import com.marfolog.noteswidgetformarkdown.util.Telemetry
 import com.marfolog.noteswidgetformarkdown.util.UsageEvent
 
 private val FeedbackFormSaver = listSaver<FeedbackForm, Any?>(
-    save = { listOf(it.thumbs?.value, it.text) },
+    save = { listOf(it.thumbs?.value, it.text, ArrayList(it.reasons.map { reason -> reason.code })) },
     restore = { saved ->
         FeedbackForm(
             thumbs = FeedbackThumbs.from(saved[0] as String?),
-            text = saved[1] as String
+            text = saved[1] as String,
+            reasons = (saved[2] as List<*>).mapNotNull { FeedbackReason.from(it as String?) }.toSet()
         )
     }
 )
@@ -96,6 +101,7 @@ internal fun FeedbackDialogHost(initialThumbs: FeedbackThumbs? = null, onClose: 
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FeedbackDialog(
     form: FeedbackForm,
@@ -125,10 +131,33 @@ private fun FeedbackDialog(
                 }
                 Spacer(modifier = Modifier.height(12.dp))
 
+                val offered = form.thumbs?.let { FeedbackReason.forThumbs(it) }.orEmpty()
+                if (offered.isNotEmpty()) {
+                    Text(stringResource(R.string.feedback_reasons_title), style = MaterialTheme.typography.titleSmall)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        offered.forEach { reason ->
+                            FilterChip(
+                                selected = reason in form.reasons,
+                                onClick = { onFormChanged(form.withReason(reason)) },
+                                label = { Text(stringResource(reason.labelRes)) }
+                            )
+                        }
+                    }
+                    if (!form.canSend) {
+                        Text(
+                            text = stringResource(R.string.feedback_need_reason),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+
                 OutlinedTextField(
                     value = form.text,
                     onValueChange = { onFormChanged(form.withText(it)) },
-                    label = { Text(stringResource(R.string.feedback_text)) },
+                    label = { Text(stringResource(form.commentHint.labelRes)) },
                     supportingText = {
                         Text(
                             stringResource(R.string.feedback_text_counter, form.text.length, FeedbackForm.MAX_TEXT_LENGTH)
@@ -185,3 +214,25 @@ private fun ThumbChip(
         modifier = Modifier.semantics { contentDescription = description }
     )
 }
+
+private val FeedbackReason.labelRes: Int
+    @StringRes get() = when (this) {
+        FeedbackReason.EasySetup -> R.string.feedback_reason_easy_setup
+        FeedbackReason.LooksGood -> R.string.feedback_reason_looks_good
+        FeedbackReason.OpensRight -> R.string.feedback_reason_opens_right
+        FeedbackReason.QuickNotes -> R.string.feedback_reason_quick_notes
+        FeedbackReason.WorksWithApp -> R.string.feedback_reason_works_with_app
+        FeedbackReason.HardSetup -> R.string.feedback_reason_hard_setup
+        FeedbackReason.NotesMissing -> R.string.feedback_reason_notes_missing
+        FeedbackReason.OpensWrong -> R.string.feedback_reason_opens_wrong
+        FeedbackReason.Layout -> R.string.feedback_reason_layout
+        FeedbackReason.MissingFeature -> R.string.feedback_reason_missing_feature
+    }
+
+private val FeedbackCommentHint.labelRes: Int
+    @StringRes get() = when (this) {
+        FeedbackCommentHint.Default -> R.string.feedback_text
+        FeedbackCommentHint.Up -> R.string.feedback_text_up
+        FeedbackCommentHint.Down -> R.string.feedback_text_down
+        FeedbackCommentHint.MissingFeature -> R.string.feedback_text_feature
+    }

@@ -19,9 +19,103 @@ class FeedbackFormTest {
     }
 
     @Test
-    fun `any one answer is enough to send`() {
-        assertTrue(FeedbackForm(thumbs = FeedbackThumbs.Down).canSend)
+    fun `a thumb alone is not enough to send`() {
+        assertFalse(FeedbackForm(thumbs = FeedbackThumbs.Down).canSend)
+        assertFalse(FeedbackForm(thumbs = FeedbackThumbs.Up, text = "  ").canSend)
+    }
+
+    @Test
+    fun `a text alone, with or without a thumb, is enough to send`() {
         assertTrue(FeedbackForm(text = "Love it").canSend)
+        assertTrue(FeedbackForm(thumbs = FeedbackThumbs.Up, text = "Love it").canSend)
+    }
+
+    @Test
+    fun `a thumb with one reason is enough to send`() {
+        val form = FeedbackForm().withThumbs(FeedbackThumbs.Down).withReason(FeedbackReason.Layout)
+
+        assertTrue(form.canSend)
+    }
+
+    @Test
+    fun `each thumb offers five reasons with the stable codes`() {
+        assertEquals(
+            listOf("easy_setup", "looks_good", "opens_right", "quick_notes", "works_with_app"),
+            FeedbackReason.forThumbs(FeedbackThumbs.Up).map { it.code }
+        )
+        assertEquals(
+            listOf("hard_setup", "notes_missing", "opens_wrong", "layout", "missing_feature"),
+            FeedbackReason.forThumbs(FeedbackThumbs.Down).map { it.code }
+        )
+    }
+
+    @Test
+    fun `reasons are picked and taken back by tapping, and read back from their code`() {
+        val picked = FeedbackForm(thumbs = FeedbackThumbs.Up)
+            .withReason(FeedbackReason.LooksGood)
+            .withReason(FeedbackReason.EasySetup)
+        assertEquals(listOf(FeedbackReason.EasySetup, FeedbackReason.LooksGood), picked.orderedReasons)
+
+        assertEquals(listOf(FeedbackReason.EasySetup), picked.withReason(FeedbackReason.LooksGood).orderedReasons)
+        assertEquals(FeedbackReason.OpensWrong, FeedbackReason.from("opens_wrong"))
+        assertNull(FeedbackReason.from("nope"))
+    }
+
+    @Test
+    fun `a reason of the other thumb is ignored, and no reason is taken without a thumb`() {
+        val up = FeedbackForm(thumbs = FeedbackThumbs.Up)
+        assertTrue(up.withReason(FeedbackReason.HardSetup).reasons.isEmpty())
+        assertTrue(FeedbackForm().withReason(FeedbackReason.EasySetup).reasons.isEmpty())
+    }
+
+    @Test
+    fun `switching the thumb drops the reasons that no longer belong`() {
+        val up = FeedbackForm(thumbs = FeedbackThumbs.Up, text = "keep me")
+            .withReason(FeedbackReason.EasySetup)
+            .withReason(FeedbackReason.QuickNotes)
+
+        val down = up.withThumbs(FeedbackThumbs.Down)
+
+        assertEquals(FeedbackThumbs.Down, down.thumbs)
+        assertTrue(down.reasons.isEmpty())
+        assertEquals("keep me", down.text)
+    }
+
+    @Test
+    fun `taking the thumb back takes its reasons back too`() {
+        val form = FeedbackForm(thumbs = FeedbackThumbs.Down).withReason(FeedbackReason.Layout)
+
+        val cleared = form.withThumbs(FeedbackThumbs.Down)
+
+        assertNull(cleared.thumbs)
+        assertTrue(cleared.reasons.isEmpty())
+    }
+
+    @Test
+    fun `reasons that do not match the thumb never count, even if they are in the set`() {
+        val form = FeedbackForm(thumbs = FeedbackThumbs.Up, reasons = setOf(FeedbackReason.HardSetup))
+
+        assertTrue(form.orderedReasons.isEmpty())
+        assertFalse(form.canSend)
+    }
+
+    @Test
+    fun `no more than five reasons are ever kept`() {
+        val form = FeedbackForm(thumbs = FeedbackThumbs.Down, reasons = FeedbackReason.entries.toSet())
+
+        assertEquals(5, form.orderedReasons.size)
+        assertEquals(FeedbackReason.forThumbs(FeedbackThumbs.Down), form.orderedReasons)
+    }
+
+    @Test
+    fun `the comment hint follows the thumb and a missing feature`() {
+        assertEquals(FeedbackCommentHint.Default, FeedbackForm().commentHint)
+        assertEquals(FeedbackCommentHint.Up, FeedbackForm(thumbs = FeedbackThumbs.Up).commentHint)
+        assertEquals(FeedbackCommentHint.Down, FeedbackForm(thumbs = FeedbackThumbs.Down).commentHint)
+        assertEquals(
+            FeedbackCommentHint.MissingFeature,
+            FeedbackForm(thumbs = FeedbackThumbs.Down).withReason(FeedbackReason.MissingFeature).commentHint
+        )
     }
 
     @Test

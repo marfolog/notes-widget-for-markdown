@@ -10,8 +10,8 @@ internal object FeedbackDiscussion {
 
     const val TITLE = "Feedback from the app"
 
-    fun url(thumbs: FeedbackThumbs?, text: String): String {
-        val body = body(thumbs, text)
+    fun url(thumbs: FeedbackThumbs?, text: String, reasons: List<FeedbackReason> = emptyList()): String {
+        val body = body(thumbs, text, reasons)
         return buildString {
             append(ProjectLinks.NEW_IDEA_URL)
             append("&title=").append(encode(TITLE))
@@ -19,8 +19,9 @@ internal object FeedbackDiscussion {
         }
     }
 
-    fun body(thumbs: FeedbackThumbs?, text: String): String = listOfNotNull(
+    fun body(thumbs: FeedbackThumbs?, text: String, reasons: List<FeedbackReason> = emptyList()): String = listOfNotNull(
         thumbs?.let { "How is it working: ${if (it == FeedbackThumbs.Up) "👍" else "👎"}" },
+        reasons.takeIf { it.isNotEmpty() }?.let { "Reasons: ${it.joinToString(", ") { reason -> reason.code }}" },
         text.trim().takeIf { it.isNotEmpty() }
     ).joinToString("\n\n")
 
