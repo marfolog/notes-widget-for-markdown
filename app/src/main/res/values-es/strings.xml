@@ -363,4 +363,9 @@
     <string name="widgets_same_as_app">Igual que la app</string>
     <string name="widget_kind_cards">Tarjetas de notas</string>
     <string name="widget_kind_list">Lista de notas</string>
+    <string name="widget_folder_missing">Carpeta no encontrada</string>
+    <string name="widget_folder_missing_hint">Toca para elegir otra carpeta</string>
+    <string name="widget_folder_missing_short">Carpeta no encontrada — toca para elegir otra</string>
+    <string name="widgets_folder_missing">carpeta no encontrada</string>
+    <string name="widgets_folder_no_access">acceso perdido</string>
 </resources>

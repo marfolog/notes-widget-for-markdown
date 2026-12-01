@@ -365,4 +365,9 @@
     <string name="widgets_same_as_app">Как в приложении</string>
     <string name="widget_kind_cards">Карточки заметок</string>
     <string name="widget_kind_list">Список заметок</string>
+    <string name="widget_folder_missing">Папка не найдена</string>
+    <string name="widget_folder_missing_hint">Нажмите, чтобы выбрать другую папку</string>
+    <string name="widget_folder_missing_short">Папка не найдена — нажмите, чтобы выбрать другую</string>
+    <string name="widgets_folder_missing">папка не найдена</string>
+    <string name="widgets_folder_no_access">доступ утрачен</string>
 </resources>

@@ -13,6 +13,7 @@ import com.marfolog.noteswidgetformarkdown.data.repository.FolderDiagnoser
 import com.marfolog.noteswidgetformarkdown.data.repository.GitSyncStatusReader
 import com.marfolog.noteswidgetformarkdown.data.repository.ObsidianVaultLocator
 import com.marfolog.noteswidgetformarkdown.domain.model.FolderDiagnosis
+import com.marfolog.noteswidgetformarkdown.domain.model.FolderNotFoundException
 import com.marfolog.noteswidgetformarkdown.domain.model.GitSyncStatus
 import com.marfolog.noteswidgetformarkdown.domain.model.CardAppearances
 import com.marfolog.noteswidgetformarkdown.domain.model.NoteSummary
@@ -28,6 +29,8 @@ import org.koin.java.KoinJavaComponent.get
 internal sealed interface WidgetState {
     data object Uninitialized : WidgetState
     data object PermissionLost : WidgetState
+    /** The folder is gone (deleted, renamed, storage removed), as opposed to merely unreadable. */
+    data object FolderMissing : WidgetState
     /** [moreCount] notes did not fit under [MAX_WIDGET_NOTES] and are left out. */
     data class Success(val notes: List<NoteSummary>, val moreCount: Int = 0) : WidgetState
     data class Empty(val hint: EmptyHint = EmptyHint.None) : WidgetState
@@ -166,14 +169,7 @@ internal suspend fun loadWidgetData(context: Context, appWidgetId: Int): WidgetD
             } else {
                 cappedForWidget(notes)
             }
-        }.getOrElse { e ->
-            val message = e.message ?: "Unknown error"
-            if (message.contains("permission", ignoreCase = true) || e is SecurityException) {
-                WidgetState.PermissionLost
-            } else {
-                WidgetState.Error(message)
-            }
-        }
+        }.getOrElse { e -> widgetStateForFailure(e) }
     }
 
     // Mimo git nemame co cist, tak vezmeme cas nejnovejsi poznamky. Az po nacteni seznamu,
@@ -252,6 +248,42 @@ internal fun vaultLinkFor(
     }
 }
 
+/**
+ * What a failed read means for the widget: a folder that is gone and access that was taken back each
+ * lead a tap to where the folder is chosen, any other failure is shown as it is.
+ */
+internal fun widgetStateForFailure(e: Throwable): WidgetState {
+    val message = e.message ?: "Unknown error"
+    return when {
+        e is FolderNotFoundException -> WidgetState.FolderMissing
+        message.contains("permission", ignoreCase = true) || e is SecurityException -> WidgetState.PermissionLost
+        else -> WidgetState.Error(message)
+    }
+}
+
+/** Whether tapping what the widget says leads to where its folder can be chosen again. */
+internal fun WidgetState.opensFolderFix(): Boolean = when (this) {
+    is WidgetState.Uninitialized, is WidgetState.PermissionLost, is WidgetState.FolderMissing -> true
+    is WidgetState.Empty -> hint.opensSettings
+    is WidgetState.Error, is WidgetState.Success -> false
+}
+
+/** Why a widget's own folder cannot be read, for the list in settings; null when it can. */
+internal enum class OwnFolderProblem { NoAccess, Missing }
+
+/**
+ * The check [loadWidgetData] makes for a widget's own folder: its read access, then whether the
+ * folder still exists. The second one asks the storage provider, so call it off the main thread.
+ * A check that itself fails says nothing, rather than claim a problem.
+ */
+internal fun ownFolderProblem(context: Context, folderUri: String): OwnFolderProblem? {
+    if (!hasReadGrant(context, folderUri)) return OwnFolderProblem.NoAccess
+    val exists = runCatching {
+        androidx.documentfile.provider.DocumentFile.fromTreeUri(context, android.net.Uri.parse(folderUri))?.exists() ?: false
+    }.getOrNull()
+    return if (exists == false) OwnFolderProblem.Missing else null
+}
+
 private fun hasReadGrant(context: Context, folderUri: String?): Boolean {
     if (folderUri == null) return false
     return runCatching {
@@ -260,4 +292,4 @@ private fun hasReadGrant(context: Context, folderUri: String?): Boolean {
 }
 
 private fun WidgetState.isUsable(): Boolean =
-    this !is WidgetState.Uninitialized && this !is WidgetState.PermissionLost
+    this !is WidgetState.Uninitialized && this !is WidgetState.PermissionLost && this !is WidgetState.FolderMissing

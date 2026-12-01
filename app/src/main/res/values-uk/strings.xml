@@ -365,4 +365,9 @@
     <string name="widgets_same_as_app">Як у застосунку</string>
     <string name="widget_kind_cards">Картки нотаток</string>
     <string name="widget_kind_list">Список нотаток</string>
+    <string name="widget_folder_missing">Теку не знайдено</string>
+    <string name="widget_folder_missing_hint">Торкніться, щоб вибрати іншу теку</string>
+    <string name="widget_folder_missing_short">Теку не знайдено — торкніться, щоб вибрати іншу</string>
+    <string name="widgets_folder_missing">теку не знайдено</string>
+    <string name="widgets_folder_no_access">доступ втрачено</string>
 </resources>

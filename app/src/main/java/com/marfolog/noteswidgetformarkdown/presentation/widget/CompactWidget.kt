@@ -34,15 +34,10 @@ internal fun currentDensity(): WidgetDensity = WidgetDensity.of(LocalSize.curren
 internal fun widgetStatusMessage(context: Context, state: WidgetState): String = when (state) {
     is WidgetState.Uninitialized -> context.getString(R.string.widget_pick_folder_hint)
     is WidgetState.PermissionLost -> context.getString(R.string.widget_permission_lost_short)
+    is WidgetState.FolderMissing -> context.getString(R.string.widget_folder_missing_short)
     is WidgetState.Empty -> context.getString(emptyMessageRes(state.hint))
     is WidgetState.Error -> state.message
     is WidgetState.Success -> ""
-}
-
-private fun WidgetState.opensSettings(): Boolean = when (this) {
-    is WidgetState.Uninitialized, is WidgetState.PermissionLost -> true
-    is WidgetState.Empty -> hint.opensSettings
-    is WidgetState.Error, is WidgetState.Success -> false
 }
 
 @Composable
@@ -66,7 +61,7 @@ internal fun CompactLoading() {
 @Composable
 internal fun CompactStatus(state: WidgetState, backgroundPercent: Int) {
     val context = LocalContext.current
-    val tap = if (state.opensSettings()) {
+    val tap = if (state.opensFolderFix()) {
         GlanceModifier.clickable(actionStartActivity(fixFolderIntent()))
     } else {
         GlanceModifier

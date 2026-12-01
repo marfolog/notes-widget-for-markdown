@@ -33,10 +33,22 @@ internal fun backKeepsWidget(isNewWidget: Boolean): Boolean = isNewWidget
 internal fun folderEventValue(ownFolder: String?): String = if (ownFolder != null) "own" else "shared"
 
 /**
- * One row of the widget list in settings: "Note cards · Work". Two widgets of one kind are told apart
- * by a number, since two rows reading alike would leave no way to know which one "Change" belongs to.
+ * What a widget is called in the list and on its own folder screen: "Note cards", or "Note cards 2"
+ * when there are several of the kind. A number tells two widgets of one kind apart, since two
+ * rows reading alike would leave no way to know which one "Change" belongs to.
  */
-internal fun widgetRowText(kindName: String, indexOfKind: Int, countOfKind: Int, folderName: String?, sameAsApp: String): String {
-    val title = if (countOfKind > 1) "$kindName ${indexOfKind + 1}" else kindName
-    return "$title · ${folderName ?: sameAsApp}"
-}
+internal fun widgetTitle(kindName: String, indexOfKind: Int, countOfKind: Int): String =
+    if (countOfKind > 1) "$kindName ${indexOfKind + 1}" else kindName
+
+/**
+ * One row of the widget list in settings: "Note cards · Work", with [problem] ("folder not found")
+ * added when the widget's own folder cannot be read, so the list says so before the widget does.
+ */
+internal fun widgetRowText(
+    kindName: String,
+    indexOfKind: Int,
+    countOfKind: Int,
+    folderName: String?,
+    sameAsApp: String,
+    problem: String? = null
+): String = listOfNotNull(widgetTitle(kindName, indexOfKind, countOfKind), folderName ?: sameAsApp, problem).joinToString(" · ")

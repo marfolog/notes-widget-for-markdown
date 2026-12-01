@@ -203,8 +203,7 @@ private fun NoteNameRow(
 @Composable
 private fun StatusMessage(state: WidgetState, backgroundPercent: Int) {
     val context = LocalContext.current
-    val opensSettings = (state as? WidgetState.Empty)?.hint?.opensSettings == true
-    val tap = if (opensSettings) {
+    val tap = if (state.opensFolderFix()) {
         GlanceModifier.clickable(actionStartActivity(fixFolderIntent()))
     } else {
         GlanceModifier

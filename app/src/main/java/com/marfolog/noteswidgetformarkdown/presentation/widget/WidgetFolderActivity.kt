@@ -57,6 +57,7 @@ import com.marfolog.noteswidgetformarkdown.presentation.setup.SetupActivity
 import com.marfolog.noteswidgetformarkdown.presentation.setup.SubfolderPickerDialog
 import com.marfolog.noteswidgetformarkdown.presentation.setup.launchSafely
 import com.marfolog.noteswidgetformarkdown.presentation.setup.subfolderPickerStart
+import com.marfolog.noteswidgetformarkdown.presentation.setup.widgetTitleOf
 import com.marfolog.noteswidgetformarkdown.ui.theme.NotesWidgetForMarkdownTheme
 import com.marfolog.noteswidgetformarkdown.ui.theme.ThemePreference
 import com.marfolog.noteswidgetformarkdown.util.AppLog
@@ -192,6 +193,8 @@ private fun WidgetFolderScreen(appWidgetId: Int, onDone: (FolderChoice, String?,
     }
     val appFolderName = remember(appFolder) { appFolder?.let { folderName(context, it) } }
     val ownNow = remember { folders.folderOf(appWidgetId) }
+    // Which of the widgets this is, named as in Settings → Widgets, since two of them look alike here.
+    val widgetTitle = remember { widgetTitleOf(context, appWidgetId) }
 
     // All of it saved, so a turn of the screen in the middle of a pick loses nothing.
     var choice by rememberSaveable { mutableStateOf(initialChoice(ownNow)) }
@@ -236,6 +239,7 @@ private fun WidgetFolderScreen(appWidgetId: Int, onDone: (FolderChoice, String?,
             StepLayout(
                 titleRes = R.string.widget_folder_title,
                 bodyRes = R.string.widget_folder_body,
+                subtitle = widgetTitle,
                 content = {
                     Column(
                         modifier = Modifier.selectableGroup(),

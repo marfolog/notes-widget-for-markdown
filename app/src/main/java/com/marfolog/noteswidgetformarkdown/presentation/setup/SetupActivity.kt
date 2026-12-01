@@ -108,6 +108,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -185,6 +186,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import java.text.SimpleDateFormat
 import java.util.Locale
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.java.KoinJavaComponent.get
 
 class SetupActivity : ComponentActivity() {
@@ -705,7 +707,17 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         WhatsNewDialogHost(onButtonsChosen = { showAddButtons = it }, onClose = { showWhatsNew = false })
     }
     if (showFeedback) {
-        FeedbackDialogHost(initialThumbs = FeedbackThumbs.from(feedbackThumb), onClose = { showFeedback = false })
+        val fromBanner = FeedbackThumbs.from(feedbackThumb)
+        FeedbackDialogHost(
+            initialThumbs = fromBanner,
+            // Only a sent form answers the banner's question; closing it unsent leaves the banner its showings.
+            onSent = { sent ->
+                if (fromBanner != null) {
+                    FeedbackPrompt.answerBy(context, FeedbackPrompt.Exit.FormSent, FeedbackPrompt.answerOf(sent ?: fromBanner))
+                }
+            },
+            onClose = { showFeedback = false }
+        )
     }
 
     if (askAboutReporting && Telemetry.ENABLED && shownPromptId == PromptIds.CONSENT) {
@@ -715,12 +727,15 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         }
     }
 
+    // The rows show at once; whether each own folder still exists is asked of the storage provider, off the main thread.
+    var checkedWidgetRows by remember(resumes) { mutableStateOf<List<WidgetRowUi>?>(null) }
+    LaunchedEffect(resumes) { checkedWidgetRows = withContext(Dispatchers.IO) { widgetRows(context) } }
+
     SetupScreenContent(
         vaultName = vaultDisplayName,
         feedbackBanner = feedbackBanner,
         onFeedbackThumb = { thumbs ->
-            // The thumb is the answer; the form that opens has it chosen and the text is optional.
-            FeedbackPrompt.answer(context, FeedbackPrompt.answerOf(thumbs))
+            // The thumb only opens the form with it chosen; sending the form is the answer (see onSent).
             feedbackBanner = false
             feedbackThumb = thumbs.value
             showFeedback = true
@@ -728,7 +743,7 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         },
         onFeedbackDismiss = {
             // The corner button ends the question like any answer, and is counted as its own.
-            FeedbackPrompt.answer(context, UsageEvent.ANSWER_DISMISSED)
+            FeedbackPrompt.answerBy(context, FeedbackPrompt.Exit.CloseButton, UsageEvent.ANSWER_DISMISSED)
             feedbackBanner = false
         },
         onSelectVault = { vaultPicker.launch(null) },
@@ -738,7 +753,7 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         folderDiagnosis = folderDiagnosis,
         onPickSubfolder = { showSubfolders = true },
         // Read again on every return, so a folder changed in the widget's own screen shows at once.
-        widgets = remember(resumes) { widgetRows(context) },
+        widgets = checkedWidgetRows ?: remember(resumes) { widgetRows(context, checkFolders = false) },
         onChangeWidget = { id -> context.startActivity(WidgetFolderActivity.intent(context, id)) },
         extraNotes = extraNoteEntries,
         onAddExtraNote = { extraNotePicker.launch(EXTRA_NOTE_MIME_TYPES) },

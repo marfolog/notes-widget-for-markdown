@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -173,7 +174,8 @@ private fun WidgetRoot(
     ) {
         when (state) {
             is WidgetState.Uninitialized -> UninitializedContent()
-            is WidgetState.PermissionLost -> PermissionLostContent()
+            is WidgetState.PermissionLost -> FolderProblemContent(R.string.widget_permission_lost, R.string.widget_permission_hint)
+            is WidgetState.FolderMissing -> FolderProblemContent(R.string.widget_folder_missing, R.string.widget_folder_missing_hint)
             is WidgetState.Success -> ConfiguredContent(state.notes, state.moreCount, vaultName, noteFolderPath, cardAppearances, bottomBarChip, isLoading, extraNoteFolders, backgroundPercent, showAddButtons)
             is WidgetState.Empty -> ConfiguredContentEmpty(state.hint, vaultName, noteFolderPath, bottomBarChip, isLoading, backgroundPercent, showAddButtons)
             is WidgetState.Error -> ConfiguredContentError(state.message, vaultName, noteFolderPath, bottomBarChip, isLoading, backgroundPercent, showAddButtons)
@@ -253,10 +255,10 @@ private fun UninitializedContent() {
 
 // endregion
 
-// region Permission Lost State
+// region Folder Problem State (access lost, folder gone)
 
 @Composable
-private fun PermissionLostContent() {
+private fun FolderProblemContent(@StringRes titleRes: Int, @StringRes hintRes: Int) {
     val setupIntent = fixFolderIntent()
 
     Column(
@@ -277,7 +279,7 @@ private fun PermissionLostContent() {
         )
         Spacer(modifier = GlanceModifier.height(16.dp))
         Text(
-            text = LocalContext.current.getString(R.string.widget_permission_lost),
+            text = LocalContext.current.getString(titleRes),
             style = TextStyle(
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
@@ -286,7 +288,7 @@ private fun PermissionLostContent() {
         )
         Spacer(modifier = GlanceModifier.height(8.dp))
         Text(
-            text = LocalContext.current.getString(R.string.widget_permission_hint),
+            text = LocalContext.current.getString(hintRes),
             style = TextStyle(
                 fontSize = 14.sp,
                 color = GlanceTheme.colors.onSurfaceVariant

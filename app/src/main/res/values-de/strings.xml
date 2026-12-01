@@ -361,4 +361,9 @@
     <string name="widgets_same_as_app">Wie in der App</string>
     <string name="widget_kind_cards">Notizkarten</string>
     <string name="widget_kind_list">Notizliste</string>
+    <string name="widget_folder_missing">Ordner nicht gefunden</string>
+    <string name="widget_folder_missing_hint">Tippen, um einen anderen Ordner zu wählen</string>
+    <string name="widget_folder_missing_short">Ordner nicht gefunden — tippen, um einen anderen zu wählen</string>
+    <string name="widgets_folder_missing">Ordner nicht gefunden</string>
+    <string name="widgets_folder_no_access">Zugriff verloren</string>
 </resources>

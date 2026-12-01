@@ -70,4 +70,23 @@ class WidgetFolderChoiceTest {
         assertEquals("Note cards 1 · Work", widgetRowText("Note cards", 0, 2, "Work", "Same as the app"))
         assertEquals("Note cards 2 · Same as the app", widgetRowText("Note cards", 1, 2, null, "Same as the app"))
     }
+
+    @Test
+    fun `a row says why an own folder cannot be read`() {
+        assertEquals(
+            "Note list · Work · folder not found",
+            widgetRowText("Note list", 0, 1, "Work", "Same as the app", problem = "folder not found")
+        )
+        assertEquals(
+            "Note cards 2 · Work · access lost",
+            widgetRowText("Note cards", 1, 2, "Work", "Same as the app", problem = "access lost")
+        )
+        assertEquals("Note list · Work", widgetRowText("Note list", 0, 1, "Work", "Same as the app", problem = null))
+    }
+
+    @Test
+    fun `a widget is titled with its number only when there are several of its kind`() {
+        assertEquals("Note cards", widgetTitle("Note cards", 0, 1))
+        assertEquals("Note cards 2", widgetTitle("Note cards", 1, 2))
+    }
 }

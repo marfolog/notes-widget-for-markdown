@@ -397,4 +397,9 @@
     <string name="widgets_same_as_app">Same as the app</string>
     <string name="widget_kind_cards">Note cards</string>
     <string name="widget_kind_list">Note list</string>
+    <string name="widget_folder_missing">Folder not found</string>
+    <string name="widget_folder_missing_hint">Tap to choose another folder</string>
+    <string name="widget_folder_missing_short">Folder not found — tap to choose another</string>
+    <string name="widgets_folder_missing">folder not found</string>
+    <string name="widgets_folder_no_access">access lost</string>
 </resources>

@@ -7,6 +7,7 @@ import android.provider.OpenableColumns
 import android.util.Log
 import androidx.documentfile.provider.DocumentFile
 import com.marfolog.noteswidgetformarkdown.data.parser.MarkdownFastNoteInserter
+import com.marfolog.noteswidgetformarkdown.domain.model.FolderNotFoundException
 import com.marfolog.noteswidgetformarkdown.domain.model.CreatedFile
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteTarget
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteStyle
@@ -45,7 +46,7 @@ class FileRepositoryImpl(
 
         val folder = DocumentFile.fromTreeUri(context, treeUri)
         if (folder == null || !folder.exists()) {
-            throw IllegalStateException("Folder not found. Please re-select your notes folder.")
+            throw FolderNotFoundException("Folder not found. Please re-select your notes folder.")
         }
 
         // Obsidian folder note: a file named exactly like its parent folder

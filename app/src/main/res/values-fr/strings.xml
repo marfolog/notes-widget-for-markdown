@@ -363,4 +363,9 @@
     <string name="widgets_same_as_app">Comme l\'appli</string>
     <string name="widget_kind_cards">Cartes de notes</string>
     <string name="widget_kind_list">Liste de notes</string>
+    <string name="widget_folder_missing">Dossier introuvable</string>
+    <string name="widget_folder_missing_hint">Touchez pour choisir un autre dossier</string>
+    <string name="widget_folder_missing_short">Dossier introuvable — touchez pour en choisir un autre</string>
+    <string name="widgets_folder_missing">dossier introuvable</string>
+    <string name="widgets_folder_no_access">accès perdu</string>
 </resources>

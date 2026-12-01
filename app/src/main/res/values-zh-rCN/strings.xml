@@ -359,4 +359,9 @@
     <string name="widgets_same_as_app">与应用相同</string>
     <string name="widget_kind_cards">笔记卡片</string>
     <string name="widget_kind_list">笔记列表</string>
+    <string name="widget_folder_missing">未找到文件夹</string>
+    <string name="widget_folder_missing_hint">点按以选择其他文件夹</string>
+    <string name="widget_folder_missing_short">未找到文件夹 — 点按以选择其他文件夹</string>
+    <string name="widgets_folder_missing">未找到文件夹</string>
+    <string name="widgets_folder_no_access">已失去访问权限</string>
 </resources>

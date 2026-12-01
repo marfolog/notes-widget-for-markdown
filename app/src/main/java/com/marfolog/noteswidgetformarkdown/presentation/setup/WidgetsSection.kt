@@ -1,6 +1,7 @@
 package com.marfolog.noteswidgetformarkdown.presentation.setup
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,29 +19,53 @@ import com.marfolog.noteswidgetformarkdown.R
 import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
 import com.marfolog.noteswidgetformarkdown.presentation.onboarding.folderName
 import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetInventory
+import com.marfolog.noteswidgetformarkdown.presentation.widget.OwnFolderProblem
+import com.marfolog.noteswidgetformarkdown.presentation.widget.ownFolderProblem
 import com.marfolog.noteswidgetformarkdown.presentation.widget.widgetRowText
+import com.marfolog.noteswidgetformarkdown.presentation.widget.widgetTitle
+
+@StringRes
+private fun folderProblemRes(problem: OwnFolderProblem): Int = when (problem) {
+    OwnFolderProblem.NoAccess -> R.string.widgets_folder_no_access
+    OwnFolderProblem.Missing -> R.string.widgets_folder_missing
+}
 
 /** One placed widget in the list: [text] reads "Note cards · Work". */
 internal data class WidgetRowUi(val appWidgetId: Int, val text: String)
 
-/** The rows for the widgets on the home screen, cards first; empty when there are none. */
-internal fun widgetRows(context: Context): List<WidgetRowUi> {
+private fun kindNameOf(context: Context, kind: WidgetInventory.Kind): String =
+    context.getString(if (kind == WidgetInventory.Kind.Cards) R.string.widget_kind_cards else R.string.widget_kind_list)
+
+/** "Note cards" or "Note cards 2", as in the list in settings; null for a widget that is not placed. */
+internal fun widgetTitleOf(context: Context, appWidgetId: Int): String? {
+    val placed = WidgetInventory.placed(context)
+    val widget = placed.firstOrNull { it.appWidgetId == appWidgetId } ?: return null
+    val ofKind = placed.filter { it.kind == widget.kind }
+    return widgetTitle(kindNameOf(context, widget.kind), ofKind.indexOf(widget), ofKind.size)
+}
+
+/**
+ * The rows for the widgets on the home screen, cards first; empty when there are none. With
+ * [checkFolders] each own folder is also looked at for a problem, which asks the storage provider:
+ * off the main thread only.
+ */
+internal fun widgetRows(context: Context, checkFolders: Boolean = true): List<WidgetRowUi> {
     val placed = WidgetInventory.placed(context)
     val folders = WidgetFolders(context)
     val sameAsApp = context.getString(R.string.widgets_same_as_app)
     return placed.map { widget ->
         val ofKind = placed.filter { it.kind == widget.kind }
         val own = folders.folderOf(widget.appWidgetId)
+        val problem = if (checkFolders && own != null) ownFolderProblem(context, own) else null
         WidgetRowUi(
             appWidgetId = widget.appWidgetId,
             text = widgetRowText(
-                kindName = context.getString(
-                    if (widget.kind == WidgetInventory.Kind.Cards) R.string.widget_kind_cards else R.string.widget_kind_list
-                ),
+                kindName = kindNameOf(context, widget.kind),
                 indexOfKind = ofKind.indexOf(widget),
                 countOfKind = ofKind.size,
                 folderName = own?.let { folderName(context, it) },
-                sameAsApp = sameAsApp
+                sameAsApp = sameAsApp,
+                problem = problem?.let { context.getString(folderProblemRes(it)) }
             )
         )
     }

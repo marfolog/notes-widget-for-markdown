@@ -93,12 +93,13 @@ internal fun ColumnScope.StepLayout(
     @StringRes titleRes: Int,
     @StringRes bodyRes: Int,
     content: @Composable ColumnScope.() -> Unit,
-    buttons: @Composable ColumnScope.() -> Unit
+    buttons: @Composable ColumnScope.() -> Unit,
+    subtitle: String? = null
 ) {
     BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
         if (maxHeight < SHORT_SCREEN_DP.dp) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                StepHeader(titleRes, bodyRes)
+                StepHeader(titleRes, bodyRes, subtitle)
                 content()
                 Spacer(modifier = Modifier.height(16.dp))
                 buttons()
@@ -106,7 +107,7 @@ internal fun ColumnScope.StepLayout(
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
                 Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
-                    StepHeader(titleRes, bodyRes)
+                    StepHeader(titleRes, bodyRes, subtitle)
                     content()
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -119,12 +120,20 @@ internal fun ColumnScope.StepLayout(
 private const val SHORT_SCREEN_DP = 480
 
 @Composable
-private fun StepHeader(@StringRes titleRes: Int, @StringRes bodyRes: Int) {
+private fun StepHeader(@StringRes titleRes: Int, @StringRes bodyRes: Int, subtitle: String? = null) {
     Text(
         text = stringResource(titleRes),
         style = MaterialTheme.typography.headlineMedium,
         color = MaterialTheme.colorScheme.onSurface
     )
+    if (subtitle != null) {
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+    }
     Spacer(modifier = Modifier.height(12.dp))
     Text(
         text = stringResource(bodyRes),
