@@ -215,6 +215,7 @@
     <string name="feedback_thumbs_down">Nefunguje dobře</string>
     <string name="feedback_text">Co by to zlepšilo?</string>
     <string name="feedback_reasons_title">Co vás zaujalo? (nepovinné)</string>
+    <string name="feedback_reasons_title_down">Co by šlo zlepšit? (nepovinné)</string>
     <string name="feedback_need_reason">Pro odeslání vyberte důvod nebo napište pár slov.</string>
     <string name="feedback_text_up">Líbí se vám ještě něco?</string>
     <string name="feedback_text_down">Co nefungovalo?</string>

@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.ui.platform.LocalConfiguration
+import com.marfolog.noteswidgetformarkdown.presentation.widget.OneLineLabel
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -118,13 +121,32 @@ private fun FeedbackDialog(
     onLater: () -> Unit,
     onNever: () -> Unit
 ) {
+    // On a short screen (landscape, large font) a pinned title and button row leave the form no room
+    // at all, so there they scroll with it instead.
+    val short = LocalConfiguration.current.screenHeightDp < SHORT_DIALOG_SCREEN_DP
+    val title: @Composable () -> Unit = { Text(stringResource(R.string.feedback_title)) }
+    val send: @Composable () -> Unit = {
+        Button(onClick = onSend, enabled = form.canSend && !sending) {
+            OneLineLabel(stringResource(R.string.feedback_send))
+        }
+    }
+    val dismiss: @Composable () -> Unit = {
+        Row {
+            TextButton(onClick = onNever, enabled = !sending) { OneLineLabel(stringResource(R.string.feedback_never)) }
+            TextButton(onClick = onLater, enabled = !sending) { OneLineLabel(stringResource(R.string.feedback_later)) }
+        }
+    }
     AlertDialog(
         // Only back closes it: a stray tap beside the dialog would throw away what was typed.
         onDismissRequest = { if (!sending) onLater() },
         properties = DialogProperties(dismissOnClickOutside = false),
-        title = { Text(stringResource(R.string.feedback_title)) },
+        title = if (short) null else title,
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                if (short) {
+                    ProvideTextStyle(MaterialTheme.typography.headlineSmall) { title() }
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
                 Text(stringResource(R.string.feedback_body))
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -138,7 +160,12 @@ private fun FeedbackDialog(
 
                 val offered = form.thumbs?.let { FeedbackReason.forThumbs(it) }.orEmpty()
                 if (offered.isNotEmpty()) {
-                    Text(stringResource(R.string.feedback_reasons_title), style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(
+                            if (form.thumbs == FeedbackThumbs.Down) R.string.feedback_reasons_title_down else R.string.feedback_reasons_title
+                        ),
+                        style = MaterialTheme.typography.titleSmall
+                    )
                     Spacer(modifier = Modifier.height(4.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         offered.forEach { reason ->
@@ -187,21 +214,19 @@ private fun FeedbackDialog(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (short) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) { dismiss() }
+                    Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) { send() }
+                }
             }
         },
-        confirmButton = {
-            Button(onClick = onSend, enabled = form.canSend && !sending) {
-                Text(stringResource(R.string.feedback_send))
-            }
-        },
-        dismissButton = {
-            Row {
-                TextButton(onClick = onNever, enabled = !sending) { Text(stringResource(R.string.feedback_never)) }
-                TextButton(onClick = onLater, enabled = !sending) { Text(stringResource(R.string.feedback_later)) }
-            }
-        }
+        confirmButton = { if (!short) send() },
+        dismissButton = if (short) null else dismiss
     )
 }
+
+private const val SHORT_DIALOG_SCREEN_DP = 480
 
 @Composable
 private fun ThumbChip(

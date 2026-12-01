@@ -213,6 +213,7 @@
     <string name="feedback_thumbs_down">Läuft nicht gut</string>
     <string name="feedback_text">Was würde sie verbessern?</string>
     <string name="feedback_reasons_title">Was fällt dir auf? (optional)</string>
+    <string name="feedback_reasons_title_down">Was könnte besser sein? (optional)</string>
     <string name="feedback_need_reason">Wähle einen Grund oder schreib ein paar Worte, um zu senden.</string>
     <string name="feedback_text_up">Gefällt dir noch etwas?</string>
     <string name="feedback_text_down">Was ist schiefgelaufen?</string>

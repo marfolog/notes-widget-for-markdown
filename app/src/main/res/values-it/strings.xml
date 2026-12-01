@@ -214,6 +214,7 @@
     <string name="feedback_thumbs_down">Non funziona bene</string>
     <string name="feedback_text">Cosa lo migliorerebbe?</string>
     <string name="feedback_reasons_title">Cosa ti colpisce? (facoltativo)</string>
+    <string name="feedback_reasons_title_down">Cosa si potrebbe migliorare? (facoltativo)</string>
     <string name="feedback_need_reason">Scegli un motivo o scrivi qualche parola per inviare.</string>
     <string name="feedback_text_up">Ti piace altro?</string>
     <string name="feedback_text_down">Cosa non ha funzionato?</string>

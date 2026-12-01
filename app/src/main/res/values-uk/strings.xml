@@ -215,6 +215,7 @@
     <string name="feedback_thumbs_down">Працює погано</string>
     <string name="feedback_text">Що зробило б його кращим?</string>
     <string name="feedback_reasons_title">Що впадає в око? (необов\'язково)</string>
+    <string name="feedback_reasons_title_down">Що можна покращити? (необов’язково)</string>
     <string name="feedback_need_reason">Обери причину або напиши кілька слів, щоб надіслати.</string>
     <string name="feedback_text_up">Подобається ще щось?</string>
     <string name="feedback_text_down">Що пішло не так?</string>

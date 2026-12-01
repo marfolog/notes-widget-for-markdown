@@ -214,6 +214,7 @@
     <string name="feedback_thumbs_down">No funciona bien</string>
     <string name="feedback_text">¿Qué lo mejoraría?</string>
     <string name="feedback_reasons_title">¿Qué destaca? (opcional)</string>
+    <string name="feedback_reasons_title_down">¿Qué podría mejorar? (opcional)</string>
     <string name="feedback_need_reason">Elige un motivo o escribe unas palabras para enviar.</string>
     <string name="feedback_text_up">¿Te gusta algo más?</string>
     <string name="feedback_text_down">¿Qué salió mal?</string>

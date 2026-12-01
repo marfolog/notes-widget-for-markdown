@@ -212,6 +212,7 @@
     <string name="feedback_thumbs_down">うまく使えていない</string>
     <string name="feedback_text">どうすれば良くなりますか？</string>
     <string name="feedback_reasons_title">気に入った点は？（任意）</string>
+    <string name="feedback_reasons_title_down">改善してほしい点は？（任意）</string>
     <string name="feedback_need_reason">送信するには、理由を選ぶか、ひとことご記入ください。</string>
     <string name="feedback_text_up">ほかに気に入っている点はありますか？</string>
     <string name="feedback_text_down">うまくいかなかった点は？</string>

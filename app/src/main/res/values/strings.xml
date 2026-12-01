@@ -246,6 +246,7 @@
     <string name="feedback_thumbs_down">Not working well</string>
     <string name="feedback_text">What would make it better?</string>
     <string name="feedback_reasons_title">What stands out? (optional)</string>
+    <string name="feedback_reasons_title_down">What could be better? (optional)</string>
     <string name="feedback_need_reason">Pick a reason or write a few words to send.</string>
     <string name="feedback_text_up">Anything else you like?</string>
     <string name="feedback_text_down">What went wrong?</string>

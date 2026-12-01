@@ -214,6 +214,7 @@
     <string name="feedback_thumbs_down">Não está funcionando bem</string>
     <string name="feedback_text">O que tornaria o app melhor?</string>
     <string name="feedback_reasons_title">O que se destaca? (opcional)</string>
+    <string name="feedback_reasons_title_down">O que poderia melhorar? (opcional)</string>
     <string name="feedback_need_reason">Escolha um motivo ou escreva algumas palavras para enviar.</string>
     <string name="feedback_text_up">Gosta de mais alguma coisa?</string>
     <string name="feedback_text_down">O que deu errado?</string>

@@ -212,6 +212,7 @@
     <string name="feedback_thumbs_down">使用不太好</string>
     <string name="feedback_text">怎样才能做得更好？</string>
     <string name="feedback_reasons_title">哪些方面最突出？（选填）</string>
+    <string name="feedback_reasons_title_down">哪些地方可以改进？（可选）</string>
     <string name="feedback_need_reason">选择一个原因或写几个字即可发送。</string>
     <string name="feedback_text_up">还有其他喜欢的地方吗？</string>
     <string name="feedback_text_down">哪里出了问题？</string>
