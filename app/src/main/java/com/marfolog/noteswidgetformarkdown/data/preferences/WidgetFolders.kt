@@ -117,7 +117,15 @@ internal fun isFolderStillInUse(uri: String, inUse: Collection<String?>): Boolea
  * app's folder keeps the global one exactly as before.
  */
 internal fun fastTargetFor(appWidgetId: Int, folders: WidgetFolders, globalTarget: String?): String? =
-    if (folders.folderOf(appWidgetId) != null) folders.fastTargetOf(appWidgetId) else globalTarget
+    fastTargetForLaunch(appWidgetId, folders.folderOf(appWidgetId) != null, folders.fastTargetOf(appWidgetId), globalTarget)
+
+/**
+ * The same decision for a launch that may come without a widget at all. A widget with its own folder
+ * and no target of its own yields null, so the screen asks inside that folder: falling back to
+ * [globalTarget] would write the line into the app's file, in another folder, without a word.
+ */
+internal fun fastTargetForLaunch(widgetId: Int?, hasOwnFolder: Boolean, widgetTarget: String?, globalTarget: String?): String? =
+    if (widgetId != null && hasOwnFolder) widgetTarget else globalTarget
 
 /**
  * The folders the watcher looks at: the app's first, then the widgets', each once and at most

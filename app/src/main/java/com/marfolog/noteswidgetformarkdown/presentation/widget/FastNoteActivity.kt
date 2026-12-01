@@ -58,7 +58,7 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import com.marfolog.noteswidgetformarkdown.R
 import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
-import com.marfolog.noteswidgetformarkdown.data.preferences.fastTargetFor
+import com.marfolog.noteswidgetformarkdown.data.preferences.fastTargetForLaunch
 import com.marfolog.noteswidgetformarkdown.data.preferences.validWidgetId
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteStyle
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteTarget
@@ -127,8 +127,13 @@ class FastNoteActivity : ComponentActivity() {
         val widgetFolders = WidgetFolders(this)
         ownFolder = widgetId?.let { widgetFolders.folderOf(it) }
         val notesFolderUri = ownFolder ?: prefs.getString(SetupActivity.KEY_NOTES_URI, null)
-        targetUri = widgetId?.let { fastTargetFor(it, widgetFolders, prefs.getString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, null)) }
-            ?: prefs.getString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, null)
+        // A widget with its own folder and no target of its own yet gets null and so is asked, never the app's target.
+        targetUri = fastTargetForLaunch(
+            widgetId,
+            hasOwnFolder = ownFolder != null,
+            widgetTarget = widgetId?.let { widgetFolders.fastTargetOf(it) },
+            globalTarget = prefs.getString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, null)
+        )
         style = FastNoteStyle.from(prefs.getString(SetupActivity.KEY_FAST_NOTE_STYLE, null))
         lifecycleScope.launch {
             val target = targetUri

@@ -150,6 +150,22 @@ class WidgetFoldersTest {
     }
 
     @Test
+    fun `a launch picks its fast target by widget and folder, never crossing into the app's`() {
+        // No widget id: the app's target.
+        assertEquals("global", fastTargetForLaunch(null, hasOwnFolder = false, widgetTarget = null, globalTarget = "global"))
+        // A widget on the app's folder: the app's target, whatever stale value a widget key might hold.
+        assertEquals("global", fastTargetForLaunch(11, hasOwnFolder = false, widgetTarget = null, globalTarget = "global"))
+        assertEquals("global", fastTargetForLaunch(11, hasOwnFolder = false, widgetTarget = "stale", globalTarget = "global"))
+        // Its own folder with a target of its own: that one.
+        assertEquals("own", fastTargetForLaunch(11, hasOwnFolder = true, widgetTarget = "own", globalTarget = "global"))
+        // Its own folder and none yet: null so the screen asks, never the global one.
+        assertNull(fastTargetForLaunch(11, hasOwnFolder = true, widgetTarget = null, globalTarget = "global"))
+        assertNull(fastTargetForLaunch(11, hasOwnFolder = true, widgetTarget = null, globalTarget = null))
+        // Nothing anywhere stays nothing.
+        assertNull(fastTargetForLaunch(null, hasOwnFolder = false, widgetTarget = null, globalTarget = null))
+    }
+
+    @Test
     fun `an unreadable id is no widget`() {
         assertNull(validWidgetId(0))
         assertNull(validWidgetId(-1))
