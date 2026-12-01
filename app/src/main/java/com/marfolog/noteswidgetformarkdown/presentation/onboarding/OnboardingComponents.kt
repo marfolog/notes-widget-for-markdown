@@ -161,6 +161,24 @@ internal fun ChoiceCard(
     @StringRes descRes: Int? = null,
     compact: Boolean = false,
     preview: (@Composable () -> Unit)? = null
+) = ChoiceCard(
+    selected = selected,
+    title = stringResource(titleRes),
+    onSelect = onSelect,
+    description = descRes?.let { stringResource(it) },
+    compact = compact,
+    preview = preview
+)
+
+/** The same card for an answer whose words are only known at runtime, such as a folder's name. */
+@Composable
+internal fun ChoiceCard(
+    selected: Boolean,
+    title: String,
+    onSelect: () -> Unit,
+    description: String? = null,
+    compact: Boolean = false,
+    preview: (@Composable () -> Unit)? = null
 ) {
     Surface(
         modifier = Modifier
@@ -182,14 +200,14 @@ internal fun ChoiceCard(
             preview?.invoke()
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(titleRes),
+                    text = title,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                if (descRes != null) {
+                if (description != null) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = stringResource(descRes),
+                        text = description,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

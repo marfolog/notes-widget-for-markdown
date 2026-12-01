@@ -332,4 +332,22 @@
     <string name="feedback_prompt_up">Працює добре</string>
     <string name="feedback_prompt_down">Працює погано</string>
     <string name="feedback_prompt_close">Закрити</string>
+
+    <string name="widget_folder_title">Яку папку має показувати цей віджет?</string>
+    <string name="widget_folder_body">Це можна змінити пізніше: натисніть і втримуйте віджет та виберіть «Налаштувати знову» або відкрийте Налаштування → Віджети.</string>
+    <string name="widget_folder_shared">Та сама папка, що й у застосунку</string>
+    <string name="widget_folder_shared_none">У застосунку папку ще не вибрано</string>
+    <string name="widget_folder_own">Власна папка</string>
+    <string name="widget_folder_own_hint">Виберіть папку, яку показуватиме лише цей віджет</string>
+    <string name="widget_folder_choose">Вибрати папку</string>
+    <string name="widget_folder_change">Вибрати іншу папку</string>
+    <string name="widget_folder_done">Готово</string>
+    <string name="widget_folder_access_failed">Не вдалося отримати доступ до цієї папки. Виберіть іншу.</string>
+    <string name="widget_folder_same_note">Цю папку застосунок уже використовує, тож віджет слідуватиме за застосунком.</string>
+    <string name="widgets_title">Віджети</string>
+    <string name="widgets_desc">Кожен віджет може показувати свою папку.</string>
+    <string name="widgets_change">Змінити</string>
+    <string name="widgets_same_as_app">Як у застосунку</string>
+    <string name="widget_kind_cards">Картки нотаток</string>
+    <string name="widget_kind_list">Список нотаток</string>
 </resources>

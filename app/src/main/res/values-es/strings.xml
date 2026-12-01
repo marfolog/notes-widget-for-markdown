@@ -330,4 +330,22 @@
     <string name="feedback_prompt_up">Funciona bien</string>
     <string name="feedback_prompt_down">No funciona bien</string>
     <string name="feedback_prompt_close">Cerrar</string>
+
+    <string name="widget_folder_title">¿Qué carpeta debe mostrar este widget?</string>
+    <string name="widget_folder_body">Puedes cambiarlo más tarde: mantén pulsado el widget y elige Reconfigurar, o abre Ajustes → Widgets.</string>
+    <string name="widget_folder_shared">La misma carpeta que la app</string>
+    <string name="widget_folder_shared_none">Aún no hay carpeta elegida en la app</string>
+    <string name="widget_folder_own">Su propia carpeta</string>
+    <string name="widget_folder_own_hint">Elige una carpeta que solo mostrará este widget</string>
+    <string name="widget_folder_choose">Elegir carpeta</string>
+    <string name="widget_folder_change">Elegir otra carpeta</string>
+    <string name="widget_folder_done">Listo</string>
+    <string name="widget_folder_access_failed">No se pudo acceder a esa carpeta. Elige otra, por favor.</string>
+    <string name="widget_folder_same_note">Es la carpeta que la app ya usa, así que este widget seguirá a la app.</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_desc">Cada widget puede mostrar su propia carpeta.</string>
+    <string name="widgets_change">Cambiar</string>
+    <string name="widgets_same_as_app">Igual que la app</string>
+    <string name="widget_kind_cards">Tarjetas de notas</string>
+    <string name="widget_kind_list">Lista de notas</string>
 </resources>

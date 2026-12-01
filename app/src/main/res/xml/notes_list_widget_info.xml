@@ -11,4 +11,6 @@
     android:targetCellHeight="3"
     android:updatePeriodMillis="900000"
     android:widgetCategory="home_screen"
+    android:configure="com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetFolderActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:description="@string/list_widget_description" />

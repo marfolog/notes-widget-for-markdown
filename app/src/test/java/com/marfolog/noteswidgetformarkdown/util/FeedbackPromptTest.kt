@@ -111,8 +111,9 @@ class FeedbackPromptTest {
 
     @Test
     fun `event names stay within the 40 characters Firebase allows`() {
-        listOf(UsageEvent.FEEDBACK_PROMPT, UsageEvent.FEEDBACK_PROMPT_SHOWN)
+        listOf(UsageEvent.FEEDBACK_PROMPT, UsageEvent.FEEDBACK_PROMPT_SHOWN, UsageEvent.WIDGET_FOLDER_SET)
             .forEach { assertTrue(it, it.length <= 40) }
+        assertEquals("widget_folder_set", UsageEvent.WIDGET_FOLDER_SET)
     }
 
     @Test

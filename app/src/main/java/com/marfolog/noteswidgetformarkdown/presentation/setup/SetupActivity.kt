@@ -116,6 +116,7 @@ import androidx.compose.ui.unit.dp
 import androidx.documentfile.provider.DocumentFile
 import com.marfolog.noteswidgetformarkdown.BuildConfig
 import com.marfolog.noteswidgetformarkdown.R
+import com.marfolog.noteswidgetformarkdown.data.preferences.FolderGrants
 import com.marfolog.noteswidgetformarkdown.data.preferences.ExtraNotesStore
 import com.marfolog.noteswidgetformarkdown.data.preferences.NoteCardSettingsStore
 import com.marfolog.noteswidgetformarkdown.data.repository.GitSyncStatusReader
@@ -149,6 +150,7 @@ import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesWidget
 import com.marfolog.noteswidgetformarkdown.presentation.widget.OpenWith
 import com.marfolog.noteswidgetformarkdown.presentation.widget.notesAppName
 import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetBackground
+import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetFolderActivity
 import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetInventory
 import com.marfolog.noteswidgetformarkdown.debug.DebugTools
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteTarget
@@ -463,15 +465,6 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
     ) { uri ->
         if (uri != null) {
             val oldUriString = prefs.getString(SetupActivity.KEY_VAULT_URI, null)
-            if (oldUriString != null) {
-                runCatching {
-                    context.contentResolver.releasePersistableUriPermission(
-                        Uri.parse(oldUriString),
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    )
-                }
-            }
-
             context.contentResolver.takePersistableUriPermission(
                 uri,
                 Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
@@ -485,6 +478,9 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
                 .putString(SetupActivity.KEY_VAULT_URI, uriStr)
                 .putString(SetupActivity.KEY_VAULT_NAME, name)
                 .apply()
+
+            // Only now that the new vault is saved, and not while the notes folder or a widget reads the old one.
+            if (oldUriString != null && oldUriString != uriStr) FolderGrants.releaseIfUnused(context, oldUriString)
 
             vaultUri = uriStr
             vaultName = name
@@ -741,6 +737,9 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         onSelectNotesFolder = { openNotesPicker(UsageEvent.PICKER_KIND_PICK, null) },
         folderDiagnosis = folderDiagnosis,
         onPickSubfolder = { showSubfolders = true },
+        // Read again on every return, so a folder changed in the widget's own screen shows at once.
+        widgets = remember(resumes) { widgetRows(context) },
+        onChangeWidget = { id -> context.startActivity(WidgetFolderActivity.intent(context, id)) },
         extraNotes = extraNoteEntries,
         onAddExtraNote = { extraNotePicker.launch(EXTRA_NOTE_MIME_TYPES) },
         onRemoveExtraNote = { entry -> extraNoteToRemove = entry },
@@ -1150,6 +1149,8 @@ internal fun SetupScreenContent(
     onSelectNotesFolder: () -> Unit,
     folderDiagnosis: FolderDiagnosis? = null,
     onPickSubfolder: () -> Unit = {},
+    widgets: List<WidgetRowUi> = emptyList(),
+    onChangeWidget: (Int) -> Unit = {},
     feedbackBanner: Boolean = false,
     onFeedbackThumb: (FeedbackThumbs) -> Unit = {},
     onFeedbackDismiss: () -> Unit = {},
@@ -1291,6 +1292,13 @@ internal fun SetupScreenContent(
         // Vsechno dalsi ma smysl az nad vybranou slozkou. Dokud neni, byla by to jen rada
         // zasedlych tlacitek a odstavcu o necem, co jeste neexistuje.
         if (notesFolderName != null) {
+
+        if (widgets.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(24.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(24.dp))
+            WidgetsSection(rows = widgets, onChange = onChangeWidget)
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()

@@ -1,6 +1,7 @@
 package com.marfolog.noteswidgetformarkdown.presentation.widget
 
 import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -289,6 +290,7 @@ internal fun QuickActions(vaultName: String?, noteFolderPath: String?) {
             .clickable(
                 actionStartActivity(
                     Intent(androidx.glance.LocalContext.current, AddNoteActivity::class.java)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, LocalWidgetFolder.current.appWidgetId)
                 )
             ),
         contentAlignment = Alignment.Center
@@ -311,7 +313,7 @@ internal fun QuickActions(vaultName: String?, noteFolderPath: String?) {
                     Intent(
                         androidx.glance.LocalContext.current,
                         FastNoteActivity::class.java
-                    )
+                    ).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, LocalWidgetFolder.current.appWidgetId)
                 )
             ),
         contentAlignment = Alignment.Center
@@ -363,9 +365,17 @@ private val LocalWidgetColors = staticCompositionLocalOf<WidgetColors?> { null }
 
 /** The app's widget theme, plus the user's widget colour for everything in [ChromeColors]. */
 @Composable
-internal fun WidgetColorTheme(colors: WidgetColors?, content: @Composable () -> Unit) {
+internal fun WidgetColorTheme(
+    colors: WidgetColors?,
+    widget: WidgetFolderContext = WidgetFolderContext.None,
+    content: @Composable () -> Unit
+) {
     WidgetTheme {
-        CompositionLocalProvider(LocalWidgetColors provides colors, content = content)
+        CompositionLocalProvider(
+            LocalWidgetColors provides colors,
+            LocalWidgetFolder provides widget,
+            content = content
+        )
     }
 }
 

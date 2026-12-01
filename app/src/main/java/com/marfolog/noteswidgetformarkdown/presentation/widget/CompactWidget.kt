@@ -67,7 +67,7 @@ internal fun CompactLoading() {
 internal fun CompactStatus(state: WidgetState, backgroundPercent: Int) {
     val context = LocalContext.current
     val tap = if (state.opensSettings()) {
-        GlanceModifier.clickable(actionStartActivity(SetupActivity.intent(context, UsageEvent.FROM_WIDGET)))
+        GlanceModifier.clickable(actionStartActivity(fixFolderIntent()))
     } else {
         GlanceModifier
     }

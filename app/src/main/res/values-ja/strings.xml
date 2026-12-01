@@ -326,4 +326,22 @@
     <string name="feedback_prompt_up">良い</string>
     <string name="feedback_prompt_down">良くない</string>
     <string name="feedback_prompt_close">閉じる</string>
+
+    <string name="widget_folder_title">このウィジェットに表示するフォルダはどれですか？</string>
+    <string name="widget_folder_body">あとで変更できます。ウィジェットを長押しして「再設定」を選ぶか、設定 → ウィジェットを開いてください。</string>
+    <string name="widget_folder_shared">アプリと同じフォルダ</string>
+    <string name="widget_folder_shared_none">アプリでまだフォルダが選ばれていません</string>
+    <string name="widget_folder_own">このウィジェット専用のフォルダ</string>
+    <string name="widget_folder_own_hint">このウィジェットだけが表示するフォルダを選びます</string>
+    <string name="widget_folder_choose">フォルダを選ぶ</string>
+    <string name="widget_folder_change">別のフォルダを選ぶ</string>
+    <string name="widget_folder_done">完了</string>
+    <string name="widget_folder_access_failed">そのフォルダにアクセスできませんでした。別のフォルダを選んでください。</string>
+    <string name="widget_folder_same_note">アプリがすでに使っているフォルダなので、このウィジェットはアプリに合わせます。</string>
+    <string name="widgets_title">ウィジェット</string>
+    <string name="widgets_desc">ウィジェットごとに別のフォルダを表示できます。</string>
+    <string name="widgets_change">変更</string>
+    <string name="widgets_same_as_app">アプリと同じ</string>
+    <string name="widget_kind_cards">ノートカード</string>
+    <string name="widget_kind_list">ノート一覧</string>
 </resources>

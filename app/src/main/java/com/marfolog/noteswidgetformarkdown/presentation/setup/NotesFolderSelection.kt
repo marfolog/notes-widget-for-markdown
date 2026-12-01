@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
+import com.marfolog.noteswidgetformarkdown.data.preferences.FolderGrants
 import com.marfolog.noteswidgetformarkdown.data.repository.FolderDiagnoser
 import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesWidget
 import com.marfolog.noteswidgetformarkdown.util.AppLog
@@ -25,13 +26,14 @@ internal object NotesFolderSelection {
      */
     fun select(context: Context, uri: Uri, scope: CoroutineScope): String? {
         val prefs = context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.getString(SetupActivity.KEY_NOTES_URI, null)?.let { old ->
-            runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(old), READ_WRITE) }
-        }
+        val oldFolder = prefs.getString(SetupActivity.KEY_NOTES_URI, null)
         context.contentResolver.takePersistableUriPermission(uri, READ_WRITE)
 
         val uriStr = uri.toString()
         prefs.edit().putString(SetupActivity.KEY_NOTES_URI, uriStr).apply()
+        // After the new folder is saved, and only if no widget still reads the old one: a widget with
+        // its own folder may sit on exactly the folder the app just moved away from.
+        if (oldFolder != null && oldFolder != uriStr) FolderGrants.releaseIfUnused(context, oldFolder)
         AppLog.i(SetupActivity.AREA, "Notes folder granted: $uriStr")
         // The watcher is bound to one specific tree uri.
         NotesFolderObserverJob.schedule(context)

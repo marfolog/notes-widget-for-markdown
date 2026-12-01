@@ -330,4 +330,22 @@
     <string name="feedback_prompt_up">Funciona bem</string>
     <string name="feedback_prompt_down">Não funciona bem</string>
     <string name="feedback_prompt_close">Fechar</string>
+
+    <string name="widget_folder_title">Qual pasta este widget deve mostrar?</string>
+    <string name="widget_folder_body">Você pode mudar depois: toque e segure o widget e escolha Reconfigurar, ou abra Configurações → Widgets.</string>
+    <string name="widget_folder_shared">A mesma pasta do app</string>
+    <string name="widget_folder_shared_none">Nenhuma pasta escolhida no app ainda</string>
+    <string name="widget_folder_own">Uma pasta própria</string>
+    <string name="widget_folder_own_hint">Escolha uma pasta que só este widget vai mostrar</string>
+    <string name="widget_folder_choose">Escolher pasta</string>
+    <string name="widget_folder_change">Escolher outra pasta</string>
+    <string name="widget_folder_done">Concluir</string>
+    <string name="widget_folder_access_failed">Não foi possível acessar essa pasta. Escolha outra, por favor.</string>
+    <string name="widget_folder_same_note">Essa é a pasta que o app já usa, então este widget acompanha o app.</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_desc">Cada widget pode mostrar a sua própria pasta.</string>
+    <string name="widgets_change">Alterar</string>
+    <string name="widgets_same_as_app">Igual ao app</string>
+    <string name="widget_kind_cards">Cartões de notas</string>
+    <string name="widget_kind_list">Lista de notas</string>
 </resources>

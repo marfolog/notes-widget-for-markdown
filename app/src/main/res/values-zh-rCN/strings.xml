@@ -326,4 +326,22 @@
     <string name="feedback_prompt_up">好用</string>
     <string name="feedback_prompt_down">不好用</string>
     <string name="feedback_prompt_close">关闭</string>
+
+    <string name="widget_folder_title">这个小部件要显示哪个文件夹？</string>
+    <string name="widget_folder_body">之后也可以更改：长按小部件并选择“重新配置”，或打开 设置 → 小部件。</string>
+    <string name="widget_folder_shared">与应用相同的文件夹</string>
+    <string name="widget_folder_shared_none">应用中还没有选择文件夹</string>
+    <string name="widget_folder_own">单独的文件夹</string>
+    <string name="widget_folder_own_hint">选择一个只有此小部件显示的文件夹</string>
+    <string name="widget_folder_choose">选择文件夹</string>
+    <string name="widget_folder_change">选择其他文件夹</string>
+    <string name="widget_folder_done">完成</string>
+    <string name="widget_folder_access_failed">无法访问该文件夹，请选择其他文件夹。</string>
+    <string name="widget_folder_same_note">这是应用已在使用的文件夹，所以此小部件会跟随应用。</string>
+    <string name="widgets_title">小部件</string>
+    <string name="widgets_desc">每个小部件都可以显示自己的文件夹。</string>
+    <string name="widgets_change">更改</string>
+    <string name="widgets_same_as_app">与应用相同</string>
+    <string name="widget_kind_cards">笔记卡片</string>
+    <string name="widget_kind_list">笔记列表</string>
 </resources>

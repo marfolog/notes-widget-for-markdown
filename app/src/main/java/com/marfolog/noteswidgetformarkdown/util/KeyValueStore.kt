@@ -14,6 +14,9 @@ internal interface KeyValueStore {
     fun getBoolean(key: String, default: Boolean): Boolean
     fun putBoolean(key: String, value: Boolean)
     fun remove(key: String)
+
+    /** Every key held, for the few stores whose keys carry an id and have to be found again. */
+    fun keys(): Set<String>
 }
 
 internal class SharedPreferencesStore(private val prefs: SharedPreferences) : KeyValueStore {
@@ -27,4 +30,5 @@ internal class SharedPreferencesStore(private val prefs: SharedPreferences) : Ke
     override fun getBoolean(key: String, default: Boolean) = prefs.getBoolean(key, default)
     override fun putBoolean(key: String, value: Boolean) = prefs.edit().putBoolean(key, value).apply()
     override fun remove(key: String) = prefs.edit().remove(key).apply()
+    override fun keys(): Set<String> = prefs.all.keys.toSet()
 }

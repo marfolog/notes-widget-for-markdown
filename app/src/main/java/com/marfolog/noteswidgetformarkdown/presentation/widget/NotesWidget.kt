@@ -80,17 +80,18 @@ class NotesWidget : GlanceAppWidget() {
         // for that window instead. Seeding from WidgetDataCache means that spinner only ever
         // covers the whole widget on the very first render this process has ever done — every
         // refresh after that keeps showing the last known content while it reloads quietly.
+        val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
-            var data by remember { mutableStateOf(WidgetDataCache.last) }
+            var data by remember { mutableStateOf(WidgetDataCache.last(appWidgetId)) }
             var isLoading by remember { mutableStateOf(true) }
             LaunchedEffect(Unit) {
-                val fresh = loadWidgetData(context)
-                WidgetDataCache.last = fresh
+                val fresh = loadWidgetData(context, appWidgetId)
+                WidgetDataCache.put(appWidgetId, fresh)
                 data = fresh
                 isLoading = false
                 AppLog.d("Render", "loadWidgetData done in ${System.currentTimeMillis() - startedAt}ms")
             }
-            WidgetColorTheme(widgetColors) {
+            WidgetColorTheme(widgetColors, data?.widgetFolder ?: WidgetFolderContext(appWidgetId, false)) {
                 val current = data
                 if (current == null) {
                     LoadingRoot(backgroundPercent)
@@ -256,7 +257,7 @@ private fun UninitializedContent() {
 
 @Composable
 private fun PermissionLostContent() {
-    val setupIntent = SetupActivity.intent(LocalContext.current, UsageEvent.FROM_WIDGET)
+    val setupIntent = fixFolderIntent()
 
     Column(
         modifier = GlanceModifier
@@ -431,7 +432,7 @@ private fun EmptyContent(hint: EmptyHint, backgroundPercent: Int, modifier: Glan
     val context = LocalContext.current
     // Says where the notes are, and a tap goes to the Notes Folder in settings to fix it.
     val tap = if (hint.opensSettings) {
-        GlanceModifier.clickable(actionStartActivity(SetupActivity.intent(context, UsageEvent.FROM_WIDGET)))
+        GlanceModifier.clickable(actionStartActivity(fixFolderIntent()))
     } else {
         GlanceModifier
     }

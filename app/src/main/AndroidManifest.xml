@@ -38,6 +38,19 @@
             </intent-filter>
         </activity>
 
+        <!-- Exported because the launcher starts it as the widgets' configure screen. -->
+        <activity
+            android:name=".presentation.widget.WidgetFolderActivity"
+            android:exported="true"
+            android:label="@string/widget_folder_title"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.NotesWidgetForMarkdown">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".presentation.widget.TrampolineActivity"
             android:excludeFromRecents="true"

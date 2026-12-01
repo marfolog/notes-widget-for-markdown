@@ -332,4 +332,22 @@
     <string name="feedback_prompt_up">Работает хорошо</string>
     <string name="feedback_prompt_down">Работает плохо</string>
     <string name="feedback_prompt_close">Закрыть</string>
+
+    <string name="widget_folder_title">Какую папку должен показывать этот виджет?</string>
+    <string name="widget_folder_body">Это можно изменить позже: нажмите на виджет и удерживайте, затем выберите «Настроить заново», или откройте Настройки → Виджеты.</string>
+    <string name="widget_folder_shared">Та же папка, что и в приложении</string>
+    <string name="widget_folder_shared_none">В приложении папка пока не выбрана</string>
+    <string name="widget_folder_own">Своя папка</string>
+    <string name="widget_folder_own_hint">Выберите папку, которую будет показывать только этот виджет</string>
+    <string name="widget_folder_choose">Выбрать папку</string>
+    <string name="widget_folder_change">Выбрать другую папку</string>
+    <string name="widget_folder_done">Готово</string>
+    <string name="widget_folder_access_failed">Не удалось получить доступ к этой папке. Выберите другую.</string>
+    <string name="widget_folder_same_note">Эту папку приложение уже использует, поэтому виджет будет следовать за приложением.</string>
+    <string name="widgets_title">Виджеты</string>
+    <string name="widgets_desc">Каждый виджет может показывать свою папку.</string>
+    <string name="widgets_change">Изменить</string>
+    <string name="widgets_same_as_app">Как в приложении</string>
+    <string name="widget_kind_cards">Карточки заметок</string>
+    <string name="widget_kind_list">Список заметок</string>
 </resources>

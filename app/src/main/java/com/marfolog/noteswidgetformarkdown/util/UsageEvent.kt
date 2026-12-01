@@ -27,6 +27,7 @@ object UsageEvent {
     const val EXTRA_FILE_ADDED = "extra_file_added"
     const val EXTRA_FILE_REMOVED = "extra_file_removed"
     const val FAST_TARGET_SET = "fast_target_set"
+    const val WIDGET_FOLDER_SET = "widget_folder_set"
     const val VAULT_ROOT_SET = "vault_root_set"
     const val GIT_ROOT_SET = "git_root_set"
     const val CARD_COLOR_CHANGED = "card_color_changed"

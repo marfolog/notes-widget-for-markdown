@@ -6,11 +6,15 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import android.content.SharedPreferences
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import androidx.documentfile.provider.DocumentFile
 import com.marfolog.noteswidgetformarkdown.data.preferences.ExtraNotesStore
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
+import com.marfolog.noteswidgetformarkdown.data.preferences.combineFingerprints
+import com.marfolog.noteswidgetformarkdown.data.preferences.foldersToWatch
 import com.marfolog.noteswidgetformarkdown.presentation.setup.SetupActivity
 import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesWidget
 import com.marfolog.noteswidgetformarkdown.util.AppLog
@@ -79,25 +83,42 @@ class NotesFolderObserverJob : JobService() {
                 SetupActivity.PREFS_NAME,
                 Context.MODE_PRIVATE
             )
-            val folderUri = prefs.getString(SetupActivity.KEY_NOTES_URI, null)
-                ?: prefs.getString(SetupActivity.KEY_VAULT_URI, null)
-                ?: return false
+            val folders = watchedFolders(context, prefs)
+            if (folders.isEmpty()) return false
 
             val fingerprint = runCatching {
-                val folder = DocumentFile.fromTreeUri(context, Uri.parse(folderUri))
-                    ?: return@runCatching null
-                val markdown = folder.listFiles()
-                    .filter { it.isFile && it.name?.endsWith(".md", ignoreCase = true) == true }
-                val newest = markdown.maxOfOrNull { it.lastModified() } ?: 0L
-                // Extra notes sit outside the folder, so the listing above never sees them
-                // change. The MediaStore trigger does fire for them; without their own times in
-                // the fingerprint that event would be thrown away as "nothing new".
-                val extras = ExtraNotesStore(context).getAll().joinToString(",") { fileUri ->
-                    runCatching {
-                        DocumentFile.fromSingleUri(context, Uri.parse(fileUri))?.lastModified() ?: 0L
-                    }.getOrDefault(0L).toString()
+                val listings = folders.mapIndexed { index, folderUri ->
+                    // A widget's folder can have lost its access; that must not make every file change
+                    // on the device refresh the widgets, so it only counts as unreadable.
+                    val folder = (if (index == 0) {
+                        DocumentFile.fromTreeUri(context, Uri.parse(folderUri)) ?: return@runCatching null
+                    } else {
+                        runCatching { DocumentFile.fromTreeUri(context, Uri.parse(folderUri)) }.getOrNull()
+                    }) ?: return@mapIndexed "unreadable"
+                    val files = if (index == 0) {
+                        folder.listFiles()
+                    } else {
+                        runCatching { folder.listFiles() }.getOrNull() ?: return@mapIndexed "unreadable"
+                    }
+                    val markdown = files
+                        .filter { it.isFile && it.name?.endsWith(".md", ignoreCase = true) == true }
+                    val newest = markdown.maxOfOrNull { it.lastModified() } ?: 0L
+                    // Extra notes sit outside the folder, so the listing never sees them change. The
+                    // MediaStore trigger does fire for them; without their own times in the
+                    // fingerprint that event would be thrown away as "nothing new". They belong to
+                    // the app's folder, the first one.
+                    val extras = if (index == 0) {
+                        ExtraNotesStore(context).getAll().joinToString(",") { fileUri ->
+                            runCatching {
+                                DocumentFile.fromSingleUri(context, Uri.parse(fileUri))?.lastModified() ?: 0L
+                            }.getOrDefault(0L).toString()
+                        }
+                    } else {
+                        ""
+                    }
+                    "${markdown.size}:$newest|$extras"
                 }
-                "${markdown.size}:$newest|$extras"
+                combineFingerprints(listings)
             }.getOrNull() ?: run {
                 AppLog.d(AREA, "Fingerprint check failed, assuming changed")
                 return true
@@ -112,36 +133,45 @@ class NotesFolderObserverJob : JobService() {
             return true
         }
 
+        /** The app's folder and every widget's own, see [foldersToWatch]. */
+        private fun watchedFolders(context: Context, prefs: SharedPreferences): List<String> = foldersToWatch(
+            prefs.getString(SetupActivity.KEY_NOTES_URI, null)
+                ?: prefs.getString(SetupActivity.KEY_VAULT_URI, null),
+            WidgetFolders(context).all().values
+        )
+
         fun schedule(context: Context) {
             val prefs = context.getSharedPreferences(
                 SetupActivity.PREFS_NAME,
                 Context.MODE_PRIVATE
             )
-            val folderUri = prefs.getString(SetupActivity.KEY_NOTES_URI, null)
-                ?: prefs.getString(SetupActivity.KEY_VAULT_URI, null)
-                ?: return
+            val folders = watchedFolders(context, prefs)
+            if (folders.isEmpty()) return
 
-            val childrenUri = runCatching {
-                val treeUri = Uri.parse(folderUri)
-                DocumentsContract.buildChildDocumentsUriUsingTree(
-                    treeUri,
-                    DocumentsContract.getTreeDocumentId(treeUri)
-                )
-            }.getOrElse {
-                AppLog.w(AREA, "Could not build observation URI for $folderUri", it)
-                return
+            val childrenUris = folders.mapNotNull { folderUri ->
+                runCatching {
+                    val treeUri = Uri.parse(folderUri)
+                    DocumentsContract.buildChildDocumentsUriUsingTree(
+                        treeUri,
+                        DocumentsContract.getTreeDocumentId(treeUri)
+                    )
+                }.onFailure { AppLog.w(AREA, "Could not build observation URI for a watched folder", it) }.getOrNull()
             }
+            if (childrenUris.isEmpty()) return
 
-            val job = JobInfo.Builder(
+            val builder = JobInfo.Builder(
                 JOB_ID,
                 ComponentName(context, NotesFolderObserverJob::class.java)
             )
-                .addTriggerContentUri(
+            childrenUris.forEach { childrenUri ->
+                builder.addTriggerContentUri(
                     JobInfo.TriggerContentUri(
                         childrenUri,
                         JobInfo.TriggerContentUri.FLAG_NOTIFY_FOR_DESCENDANTS
                     )
                 )
+            }
+            val job = builder
                 // Apps with all-files access (Obsidian, sync clients) write straight to the
                 // filesystem, which the documents provider does not report. MediaStore does
                 // see those writes, so it is the trigger that actually fires in practice.

@@ -3,6 +3,7 @@ package com.marfolog.noteswidgetformarkdown.presentation.widget
 import android.provider.DocumentsContract
 import java.time.LocalDate
 
+import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
@@ -15,6 +16,10 @@ import androidx.compose.runtime.setValue
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import com.marfolog.noteswidgetformarkdown.R
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolder
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
+import com.marfolog.noteswidgetformarkdown.data.preferences.resolveWidgetFolder
+import com.marfolog.noteswidgetformarkdown.data.preferences.validWidgetId
 import com.marfolog.noteswidgetformarkdown.data.repository.ObsidianVaultLocator
 import com.marfolog.noteswidgetformarkdown.domain.model.NoteSummary
 import com.marfolog.noteswidgetformarkdown.domain.usecase.CreateNoteUseCase
@@ -53,6 +58,7 @@ class AddNoteActivity : ComponentActivity() {
     private var pendingNoteUri: String? = null
     private lateinit var afterNote: AfterNoteAsk
     private var creating = false
+    private var widgetFolder = WidgetFolder(null, isOwn = false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,6 +79,16 @@ class AddNoteActivity : ComponentActivity() {
             }
         }
 
+        // The intent survives a turn, so the choice is made again before anything is restored.
+        val prefs = getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
+        // The widget the tap came from decides the folder: its own, or the app's as ever.
+        widgetFolder = resolveWidgetFolder(
+            validWidgetId(intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID))
+                ?.let { WidgetFolders(this).folderOf(it) },
+            prefs.getString(SetupActivity.KEY_NOTES_URI, null),
+            prefs.getString(SetupActivity.KEY_VAULT_URI, null)
+        )
+
         // Turned or recreated with the note already made: carry on with that one, never make another.
         if (savedInstanceState?.getString(STATE_NOTE_URI) != null) {
             pendingFolderUri = savedInstanceState.getString(STATE_FOLDER_URI)
@@ -89,9 +105,7 @@ class AddNoteActivity : ComponentActivity() {
             return
         }
 
-        val prefs = getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
-        val folderUri = prefs.getString(SetupActivity.KEY_NOTES_URI, null)
-            ?: prefs.getString(SetupActivity.KEY_VAULT_URI, null)
+        val folderUri = widgetFolder.uri
         if (folderUri == null) {
             AppLog.w(AREA, "No folder configured, nothing to create the note in")
             finish()
@@ -186,8 +200,11 @@ class AddNoteActivity : ComponentActivity() {
      * here costs nothing worse than a gap in the numbering.
      */
     private fun uniqueTitle(folderUri: String): String {
-        val folder = DocumentFile.fromTreeUri(this, Uri.parse(folderUri))
-        val existingNames = folder?.listFiles()?.mapNotNull { it.name }.orEmpty().toSet()
+        // A widget's own folder can have lost its access; the create call that follows then fails
+        // with a message, which is better than a crash here.
+        val existingNames = runCatching {
+            DocumentFile.fromTreeUri(this, Uri.parse(folderUri))?.listFiles()?.mapNotNull { it.name }.orEmpty().toSet()
+        }.getOrDefault(emptySet())
         return nextAvailableTitle(getString(R.string.widget_new_note_name), existingNames)
     }
 
@@ -214,11 +231,11 @@ class AddNoteActivity : ComponentActivity() {
         // ways this can open — the file itself is already in the right place regardless of
         // whether this lookup succeeds.
         val prefs = getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
-        val detectedVault = ObsidianVaultLocator(this).locate()
-        val vaultName = detectedVault?.name ?: prefs.getString(SetupActivity.KEY_VAULT_NAME, null)
-        val noteFolderPath = detectedVault
-            ?.let { ObsidianVaultLocator.relativePath(it.documentId, folderUri) }
-            ?: prefs.getString(SetupActivity.KEY_NOTE_FOLDER_PATH, null)
+        val (vaultName, noteFolderPath) = vaultLinkFor(
+            prefs,
+            WidgetFolder(folderUri, widgetFolder.isOwn),
+            ObsidianVaultLocator(this).locate()
+        )
 
         val intent = openableNoteIntent(this, summary, vaultName, noteFolderPath)
             ?: noteOpenIntent(this, summary, vaultName, noteFolderPath)

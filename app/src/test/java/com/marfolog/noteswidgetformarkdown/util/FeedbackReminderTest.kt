@@ -20,6 +20,7 @@ class FeedbackReminderTest {
         override fun getBoolean(key: String, default: Boolean) = values[key] as Boolean? ?: default
         override fun putBoolean(key: String, value: Boolean) { values[key] = value }
         override fun remove(key: String) { values.remove(key) }
+        override fun keys(): Set<String> = values.keys.toSet()
     }
 
     private val day = TimeUnit.DAYS.toMillis(1)

@@ -3,6 +3,8 @@ package com.marfolog.noteswidgetformarkdown.presentation.widget
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import com.marfolog.noteswidgetformarkdown.data.preferences.FolderGrants
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
 import com.marfolog.noteswidgetformarkdown.presentation.setup.SetupActivity
 import com.marfolog.noteswidgetformarkdown.util.Telemetry
 import com.marfolog.noteswidgetformarkdown.util.UsageEvent
@@ -21,6 +23,16 @@ internal object WidgetInventory {
     }
 
     fun count(context: Context, kind: Kind): Int = currentIds(context, kind).size
+
+    /** A widget placed on the home screen, for the list in settings. */
+    data class Placed(val kind: Kind, val appWidgetId: Int)
+
+    fun placed(context: Context): List<Placed> =
+        Kind.entries.flatMap { kind -> currentIds(context, kind).sorted().map { Placed(kind, it) } }
+
+    /** Whether the widget was already on the home screen before this run: the one being added now is not. */
+    fun isKnown(context: Context, appWidgetId: Int): Boolean =
+        Kind.entries.any { appWidgetId in known(context, it) }
 
     /** First start after an update: widgets already on the home screen were not just added. */
     fun adoptExisting(context: Context) {
@@ -42,6 +54,10 @@ internal object WidgetInventory {
     @Synchronized
     fun onDeleted(context: Context, kind: Kind, appWidgetIds: IntArray) {
         save(context, kind, known(context, kind) - appWidgetIds.toSet())
+        // The entries go first, so the access check below no longer counts these widgets as readers.
+        val dropped = WidgetFolders(context).clearAll(appWidgetIds.toList())
+        dropped.forEach { FolderGrants.releaseIfUnused(context, it) }
+        appWidgetIds.forEach { WidgetDataCache.forget(it) }
         UsageProperties.publish(context)
     }
 

@@ -1,5 +1,6 @@
 package com.marfolog.noteswidgetformarkdown.presentation.widget
 
+import android.appwidget.AppWidgetManager
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
@@ -56,6 +57,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import com.marfolog.noteswidgetformarkdown.R
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
+import com.marfolog.noteswidgetformarkdown.data.preferences.fastTargetFor
+import com.marfolog.noteswidgetformarkdown.data.preferences.validWidgetId
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteStyle
 import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteTarget
 import com.marfolog.noteswidgetformarkdown.domain.model.NoteSummary
@@ -96,6 +100,8 @@ class FastNoteActivity : ComponentActivity() {
     private var pickError by mutableStateOf<String?>(null)
     private var saving by mutableStateOf(false)
     private var style by mutableStateOf(FastNoteStyle.Bullet)
+    private var widgetId: Int? = null
+    private var ownFolder: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,8 +119,16 @@ class FastNoteActivity : ComponentActivity() {
         }
 
         val prefs = getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
-        val notesFolderUri = prefs.getString(SetupActivity.KEY_NOTES_URI, null)
-        targetUri = prefs.getString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, null)
+        // A widget with a folder of its own keeps its quick-note file in that folder; every other
+        // widget uses the app's folder and the one global target, exactly as before.
+        widgetId = validWidgetId(
+            intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+        )
+        val widgetFolders = WidgetFolders(this)
+        ownFolder = widgetId?.let { widgetFolders.folderOf(it) }
+        val notesFolderUri = ownFolder ?: prefs.getString(SetupActivity.KEY_NOTES_URI, null)
+        targetUri = widgetId?.let { fastTargetFor(it, widgetFolders, prefs.getString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, null)) }
+            ?: prefs.getString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, null)
         style = FastNoteStyle.from(prefs.getString(SetupActivity.KEY_FAST_NOTE_STYLE, null))
         lifecycleScope.launch {
             val target = targetUri
@@ -219,10 +233,15 @@ class FastNoteActivity : ComponentActivity() {
     }
 
     private fun acceptTarget(note: NoteSummary, kind: String) {
-        getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
-            .edit()
-            .putString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, note.fileUri)
-            .apply()
+        val id = widgetId
+        if (ownFolder != null && id != null) {
+            WidgetFolders(this).setFastTarget(id, note.fileUri)
+        } else {
+            getSharedPreferences(SetupActivity.PREFS_NAME, MODE_PRIVATE)
+                .edit()
+                .putString(SetupActivity.KEY_FAST_NOTE_TARGET_URI, note.fileUri)
+                .apply()
+        }
         Telemetry.event(UsageEvent.FAST_TARGET_SET, *UsageEvent.fastTargetSet(kind))
         confirming = null
         targetName = note.fileName
@@ -262,7 +281,12 @@ class FastNoteActivity : ComponentActivity() {
     }
 
     private fun openSettings() {
-        startActivity(SetupActivity.intent(this, UsageEvent.FROM_FAST_NOTE_ERROR))
+        val id = widgetId
+        // The app's settings change the app's folder; a widget with its own is fixed in its own choice.
+        startActivity(
+            if (ownFolder != null && id != null) WidgetFolderActivity.intent(this, id)
+            else SetupActivity.intent(this, UsageEvent.FROM_FAST_NOTE_ERROR)
+        )
         finish()
     }
 

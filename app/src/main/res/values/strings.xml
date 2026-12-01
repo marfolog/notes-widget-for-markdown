@@ -364,4 +364,22 @@
     <string name="feedback_prompt_up">Works well</string>
     <string name="feedback_prompt_down">Doesn\'t work well</string>
     <string name="feedback_prompt_close">Close</string>
+
+    <string name="widget_folder_title">Which folder should this widget show?</string>
+    <string name="widget_folder_body">You can change this later: long-press the widget and choose Reconfigure, or open Settings → Widgets.</string>
+    <string name="widget_folder_shared">Same folder as the app</string>
+    <string name="widget_folder_shared_none">No folder chosen in the app yet</string>
+    <string name="widget_folder_own">Its own folder</string>
+    <string name="widget_folder_own_hint">Pick a folder that only this widget shows</string>
+    <string name="widget_folder_choose">Choose folder</string>
+    <string name="widget_folder_change">Choose another folder</string>
+    <string name="widget_folder_done">Done</string>
+    <string name="widget_folder_access_failed">Couldn\'t get access to that folder. Please pick another one.</string>
+    <string name="widget_folder_same_note">That is the folder the app already uses, so this widget follows the app.</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_desc">Each widget can show its own folder.</string>
+    <string name="widgets_change">Change</string>
+    <string name="widgets_same_as_app">Same as the app</string>
+    <string name="widget_kind_cards">Note cards</string>
+    <string name="widget_kind_list">Note list</string>
 </resources>

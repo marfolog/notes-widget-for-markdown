@@ -61,16 +61,17 @@ class NotesListWidget : GlanceAppWidget() {
 
         // Same cache both flavours share — see WidgetDataCache. Seeding from it means a refresh
         // shows what was already there while it reloads, instead of going blank every time.
+        val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
-            var data by remember { mutableStateOf(WidgetDataCache.last) }
+            var data by remember { mutableStateOf(WidgetDataCache.last(appWidgetId)) }
             var isLoading by remember { mutableStateOf(true) }
             LaunchedEffect(Unit) {
-                val fresh = loadWidgetData(context)
-                WidgetDataCache.last = fresh
+                val fresh = loadWidgetData(context, appWidgetId)
+                WidgetDataCache.put(appWidgetId, fresh)
                 data = fresh
                 isLoading = false
             }
-            WidgetColorTheme(widgetColors) {
+            WidgetColorTheme(widgetColors, data?.widgetFolder ?: WidgetFolderContext(appWidgetId, false)) {
                 val current = data
                 if (current == null && currentDensity().isCompact) {
                     CompactRoot(backgroundPercent) { CompactLoading() }
@@ -204,7 +205,7 @@ private fun StatusMessage(state: WidgetState, backgroundPercent: Int) {
     val context = LocalContext.current
     val opensSettings = (state as? WidgetState.Empty)?.hint?.opensSettings == true
     val tap = if (opensSettings) {
-        GlanceModifier.clickable(actionStartActivity(SetupActivity.intent(context, UsageEvent.FROM_WIDGET)))
+        GlanceModifier.clickable(actionStartActivity(fixFolderIntent()))
     } else {
         GlanceModifier
     }

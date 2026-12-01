@@ -330,4 +330,22 @@
     <string name="feedback_prompt_up">Ça marche bien</string>
     <string name="feedback_prompt_down">Ça ne marche pas bien</string>
     <string name="feedback_prompt_close">Fermer</string>
+
+    <string name="widget_folder_title">Quel dossier ce widget doit-il afficher ?</string>
+    <string name="widget_folder_body">Vous pourrez le changer plus tard : appuyez longuement sur le widget et choisissez Reconfigurer, ou ouvrez Réglages → Widgets.</string>
+    <string name="widget_folder_shared">Le même dossier que l\'appli</string>
+    <string name="widget_folder_shared_none">Aucun dossier choisi dans l\'appli pour le moment</string>
+    <string name="widget_folder_own">Son propre dossier</string>
+    <string name="widget_folder_own_hint">Choisissez un dossier que seul ce widget affichera</string>
+    <string name="widget_folder_choose">Choisir un dossier</string>
+    <string name="widget_folder_change">Choisir un autre dossier</string>
+    <string name="widget_folder_done">Terminé</string>
+    <string name="widget_folder_access_failed">Impossible d\'accéder à ce dossier. Choisissez-en un autre.</string>
+    <string name="widget_folder_same_note">C\'est le dossier que l\'appli utilise déjà : ce widget suivra donc l\'appli.</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_desc">Chaque widget peut afficher son propre dossier.</string>
+    <string name="widgets_change">Modifier</string>
+    <string name="widgets_same_as_app">Comme l\'appli</string>
+    <string name="widget_kind_cards">Cartes de notes</string>
+    <string name="widget_kind_list">Liste de notes</string>
 </resources>

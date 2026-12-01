@@ -332,4 +332,22 @@
     <string name="feedback_prompt_up">Funguje dobře</string>
     <string name="feedback_prompt_down">Nefunguje dobře</string>
     <string name="feedback_prompt_close">Zavřít</string>
+
+    <string name="widget_folder_title">Kterou složku má tento widget zobrazovat?</string>
+    <string name="widget_folder_body">Později to můžete změnit: podržte widget a zvolte Přenastavit, nebo otevřete Nastavení → Widgety.</string>
+    <string name="widget_folder_shared">Stejná složka jako v aplikaci</string>
+    <string name="widget_folder_shared_none">V aplikaci zatím není vybraná žádná složka</string>
+    <string name="widget_folder_own">Vlastní složka</string>
+    <string name="widget_folder_own_hint">Vyberte složku, kterou bude zobrazovat jen tento widget</string>
+    <string name="widget_folder_choose">Vybrat složku</string>
+    <string name="widget_folder_change">Vybrat jinou složku</string>
+    <string name="widget_folder_done">Hotovo</string>
+    <string name="widget_folder_access_failed">K té složce se nepodařilo získat přístup. Vyberte prosím jinou.</string>
+    <string name="widget_folder_same_note">To je složka, kterou už používá aplikace, takže tento widget bude sledovat aplikaci.</string>
+    <string name="widgets_title">Widgety</string>
+    <string name="widgets_desc">Každý widget může zobrazovat vlastní složku.</string>
+    <string name="widgets_change">Změnit</string>
+    <string name="widgets_same_as_app">Stejná jako v aplikaci</string>
+    <string name="widget_kind_cards">Karty poznámek</string>
+    <string name="widget_kind_list">Seznam poznámek</string>
 </resources>

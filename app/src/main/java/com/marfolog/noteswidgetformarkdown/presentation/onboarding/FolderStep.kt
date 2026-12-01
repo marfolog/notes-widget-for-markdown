@@ -45,6 +45,23 @@ internal fun rememberFolderSummary(notesUri: String?): FolderSummary? {
     return name?.let { FolderSummary(it, diagnosis) }
 }
 
+/** The picked folder's name and what is in it, worded the same wherever a folder is picked. */
+@Composable
+internal fun FolderStatusCard(folder: FolderSummary) {
+    val diagnosis = folder.diagnosis
+    val problem = diagnosis?.let { folderProblemText(folder.name, it, R.string.onboarding_folder_empty) }
+    StatusCard(
+        icon = Icons.Outlined.Folder,
+        title = folder.name,
+        text = problem ?: when (diagnosis) {
+            is FolderDiagnosis.HasNotes ->
+                pluralStringResource(R.plurals.onboarding_folder_notes_found, diagnosis.count, diagnosis.count)
+            else -> stringResource(R.string.onboarding_folder_counting)
+        },
+        warning = problem != null && diagnosis != FolderDiagnosis.EmptyFolder
+    )
+}
+
 @Composable
 internal fun ColumnScope.FolderStep(
     folder: FolderSummary?,
@@ -76,19 +93,7 @@ internal fun ColumnScope.FolderStep(
                 offerEditor = offerEditor,
                 onGetEditor = onGetEditor
             )
-            if (folder != null) {
-                val problem = diagnosis?.let { folderProblemText(folder.name, it, R.string.onboarding_folder_empty) }
-                StatusCard(
-                    icon = Icons.Outlined.Folder,
-                    title = folder.name,
-                    text = problem ?: when (diagnosis) {
-                        is FolderDiagnosis.HasNotes ->
-                            pluralStringResource(R.plurals.onboarding_folder_notes_found, diagnosis.count, diagnosis.count)
-                        else -> stringResource(R.string.onboarding_folder_counting)
-                    },
-                    warning = problem != null && diagnosis != FolderDiagnosis.EmptyFolder
-                )
-            }
+            if (folder != null) FolderStatusCard(folder)
         },
         buttons = {
             if (folder == null) {
@@ -173,6 +178,6 @@ internal fun ColumnScope.FolderStep(
 }
 
 /** The provider's name for the folder, or the last part of its path when it cannot say. */
-private fun folderName(context: Context, uri: String): String =
+internal fun folderName(context: Context, uri: String): String =
     runCatching { DocumentFile.fromTreeUri(context, Uri.parse(uri))?.name }.getOrNull()
         ?: Uri.decode(uri.substringAfterLast('/')).substringAfterLast('/').substringAfterLast(':')

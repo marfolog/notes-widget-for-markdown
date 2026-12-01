@@ -5,6 +5,10 @@ import androidx.annotation.StringRes
 import com.marfolog.noteswidgetformarkdown.R
 import com.marfolog.noteswidgetformarkdown.data.preferences.ExtraNotesStore
 import com.marfolog.noteswidgetformarkdown.data.preferences.NoteCardSettingsStore
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolder
+import com.marfolog.noteswidgetformarkdown.data.preferences.WidgetFolders
+import com.marfolog.noteswidgetformarkdown.data.preferences.resolveWidgetFolder
+import com.marfolog.noteswidgetformarkdown.data.preferences.sameFolder
 import com.marfolog.noteswidgetformarkdown.data.repository.FolderDiagnoser
 import com.marfolog.noteswidgetformarkdown.data.repository.GitSyncStatusReader
 import com.marfolog.noteswidgetformarkdown.data.repository.ObsidianVaultLocator
@@ -85,7 +89,9 @@ internal data class WidgetData(
     /** Vault-relative folder of each extra note inside the vault, keyed by its uri. */
     val extraNoteFolders: Map<String, String> = emptyMap(),
     val bottomBarChip: BottomBarChip = BottomBarChip.None,
-    val showAddButtons: Boolean = true
+    val showAddButtons: Boolean = true,
+    /** Which widget this is for, and whether it reads a folder of its own; taps on its problems lead by that. */
+    val widgetFolder: WidgetFolderContext = WidgetFolderContext.None
 )
 
 /**
@@ -98,22 +104,34 @@ internal data class WidgetData(
  * composition start from what was already on screen and reload quietly in the background instead.
  */
 internal object WidgetDataCache {
-    @Volatile
-    var last: WidgetData? = null
+    private val byWidget = java.util.concurrent.ConcurrentHashMap<Int, WidgetData>()
+
+    /** Per widget, so one that reads another folder never flashes its neighbour's notes while it loads. */
+    fun last(appWidgetId: Int): WidgetData? = byWidget[appWidgetId]
+
+    fun put(appWidgetId: Int, data: WidgetData) {
+        byWidget[appWidgetId] = data
+    }
+
+    fun forget(appWidgetId: Int) {
+        byWidget.remove(appWidgetId)
+    }
 }
 
-internal suspend fun loadWidgetData(context: Context): WidgetData {
+internal suspend fun loadWidgetData(context: Context, appWidgetId: Int): WidgetData {
     val prefs = context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE)
-    val folderUri = prefs.getString(SetupActivity.KEY_NOTES_URI, null)
-        ?: prefs.getString(SetupActivity.KEY_VAULT_URI, null)
+    val folder = resolveWidgetFolder(
+        WidgetFolders(context).folderOf(appWidgetId),
+        prefs.getString(SetupActivity.KEY_NOTES_URI, null),
+        prefs.getString(SetupActivity.KEY_VAULT_URI, null)
+    )
+    val folderUri = folder.uri
+    val ownFolderLost = folder.isOwn && !hasReadGrant(context, folderUri)
 
     // Obsidian resolves notes by vault name + path relative to the vault root. The picked
     // folder is often a subfolder, so prefer the detected vault over the stored names.
     val detectedVault = ObsidianVaultLocator(context).locate()
-    val vaultName = detectedVault?.name ?: prefs.getString(SetupActivity.KEY_VAULT_NAME, null)
-    val noteFolderPath = detectedVault
-        ?.let { ObsidianVaultLocator.relativePath(it.documentId, folderUri) }
-        ?: prefs.getString(SetupActivity.KEY_NOTE_FOLDER_PATH, null)
+    val (vaultName, noteFolderPath) = vaultLinkFor(prefs, folder, detectedVault)
 
     val cardSettingsStore = NoteCardSettingsStore(context)
     // Jak uzivatel synchronizuje. Stara volba "zobrazovat cip" se prevede na rezim, at se
@@ -125,16 +143,26 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
     var allNotes: List<NoteSummary> = emptyList()
     val state: WidgetState = if (folderUri.isNullOrEmpty()) {
         WidgetState.Uninitialized
+    } else if (ownFolderLost) {
+        // Its own folder is gone or its access was taken back: say so rather than show the app's notes.
+        WidgetState.PermissionLost
     } else {
         runCatching {
             val getNotesUseCase = get<GetNotesUseCase>(GetNotesUseCase::class.java)
+            // Extra notes belong to the app's folder; a widget with a folder of its own shows only that folder.
+            val extras = if (folder.isOwn) emptyList() else ExtraNotesStore(context).getAll()
             val notes = cardSettingsStore.applyOrder(
-                getNotesUseCase(folderUri, ExtraNotesStore(context).getAll()).firstOrNull() ?: emptyList()
+                getNotesUseCase(folderUri, extras).firstOrNull() ?: emptyList()
             )
             allNotes = notes
             if (notes.isEmpty()) {
                 // Looked into only now, when there is nothing to show: a widget with notes never pays for it.
-                WidgetState.Empty(emptyHintFor(FolderDiagnoser(context).diagnose(folderUri)))
+                val diagnosis = FolderDiagnoser(context).diagnose(folderUri)
+                if (folder.isOwn && diagnosis == FolderDiagnosis.NoAccess) {
+                    WidgetState.PermissionLost
+                } else {
+                    WidgetState.Empty(emptyHintFor(diagnosis))
+                }
             } else {
                 cappedForWidget(notes)
             }
@@ -188,7 +216,7 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
 
     AppLog.d(
         "WidgetData",
-        "vault=${vaultName ?: "?"} folder=${noteFolderPath ?: "?"} " +
+        "vault=${vaultName ?: "?"} folder=${noteFolderPath ?: "?"} own=${folder.isOwn} " +
             "state=${state::class.simpleName} git=${gitSyncStatus?.let { it::class.simpleName } ?: "off"}"
     )
     return WidgetData(
@@ -199,8 +227,36 @@ internal suspend fun loadWidgetData(context: Context): WidgetData {
         gitSyncStatus = gitSyncStatus,
         extraNoteFolders = extraNoteFolders,
         bottomBarChip = bottomBarChip,
-        showAddButtons = AddButtons.isShown(context)
+        showAddButtons = AddButtons.isShown(context),
+        widgetFolder = WidgetFolderContext(appWidgetId, folder.isOwn)
     )
+}
+
+/**
+ * Vault name and folder path an Obsidian link is built from. A folder of its own is not the one the
+ * stored names and path were worked out for: it gets a vault link only when it sits inside the
+ * vault found, and is opened as a plain file otherwise. Never the app's stored path for an own folder.
+ */
+internal fun vaultLinkFor(
+    prefs: android.content.SharedPreferences,
+    folder: WidgetFolder,
+    detectedVault: ObsidianVaultLocator.Vault?
+): Pair<String?, String?> {
+    val relative = detectedVault?.let { ObsidianVaultLocator.relativePath(it.documentId, folder.uri) }
+    return if (folder.isOwn) {
+        // A folder outside the vault has no vault-relative path, so no vault name either.
+        if (relative == null) null to null else detectedVault.name to relative
+    } else {
+        (detectedVault?.name ?: prefs.getString(SetupActivity.KEY_VAULT_NAME, null)) to
+            (relative ?: prefs.getString(SetupActivity.KEY_NOTE_FOLDER_PATH, null))
+    }
+}
+
+private fun hasReadGrant(context: Context, folderUri: String?): Boolean {
+    if (folderUri == null) return false
+    return runCatching {
+        context.contentResolver.persistedUriPermissions.any { it.isReadPermission && sameFolder(it.uri.toString(), folderUri) }
+    }.getOrDefault(true)
 }
 
 private fun WidgetState.isUsable(): Boolean =

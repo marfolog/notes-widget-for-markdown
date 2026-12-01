@@ -328,4 +328,22 @@
     <string name="feedback_prompt_up">Gefällt mir</string>
     <string name="feedback_prompt_down">Gefällt mir nicht</string>
     <string name="feedback_prompt_close">Schließen</string>
+
+    <string name="widget_folder_title">Welchen Ordner soll dieses Widget anzeigen?</string>
+    <string name="widget_folder_body">Das lässt sich später ändern: Widget lange drücken und „Neu konfigurieren“ wählen oder Einstellungen → Widgets öffnen.</string>
+    <string name="widget_folder_shared">Derselbe Ordner wie in der App</string>
+    <string name="widget_folder_shared_none">In der App ist noch kein Ordner gewählt</string>
+    <string name="widget_folder_own">Eigener Ordner</string>
+    <string name="widget_folder_own_hint">Einen Ordner wählen, den nur dieses Widget anzeigt</string>
+    <string name="widget_folder_choose">Ordner wählen</string>
+    <string name="widget_folder_change">Anderen Ordner wählen</string>
+    <string name="widget_folder_done">Fertig</string>
+    <string name="widget_folder_access_failed">Auf diesen Ordner konnte nicht zugegriffen werden. Bitte wähle einen anderen.</string>
+    <string name="widget_folder_same_note">Das ist der Ordner, den die App schon nutzt – das Widget folgt also der App.</string>
+    <string name="widgets_title">Widgets</string>
+    <string name="widgets_desc">Jedes Widget kann einen eigenen Ordner anzeigen.</string>
+    <string name="widgets_change">Ändern</string>
+    <string name="widgets_same_as_app">Wie in der App</string>
+    <string name="widget_kind_cards">Notizkarten</string>
+    <string name="widget_kind_list">Notizliste</string>
 </resources>
