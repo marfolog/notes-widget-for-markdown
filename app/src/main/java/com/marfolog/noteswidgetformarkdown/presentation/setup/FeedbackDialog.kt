@@ -55,9 +55,13 @@ private val FeedbackFormSaver = listSaver<FeedbackForm, Any?>(
     }
 )
 
-/** Holds the form across rotation and carries out the three ways out of the dialog. */
+/** Holds the form across rotation and carries out the three ways out of the dialog; [onSent] only for the one that sent it. */
 @Composable
-internal fun FeedbackDialogHost(initialThumbs: FeedbackThumbs? = null, onClose: () -> Unit) {
+internal fun FeedbackDialogHost(
+    initialThumbs: FeedbackThumbs? = null,
+    onSent: (FeedbackThumbs?) -> Unit = {},
+    onClose: () -> Unit
+) {
     val context = LocalContext.current
     val sender: FeedbackSendViewModel = viewModel()
     var form by rememberSaveable(stateSaver = FeedbackFormSaver) { mutableStateOf(FeedbackForm(thumbs = initialThumbs)) }
@@ -75,6 +79,7 @@ internal fun FeedbackDialogHost(initialThumbs: FeedbackThumbs? = null, onClose: 
             FeedbackSendResult.Sent -> {
                 UsageEvent.feedbackSent(outcome.form).forEach { (name, param) -> Telemetry.event(name, param) }
                 Toast.makeText(context, R.string.feedback_thanks, Toast.LENGTH_SHORT).show()
+                onSent(outcome.form.thumbs)
                 onClose()
             }
             FeedbackSendResult.Failed -> errorRes = FeedbackSender.FAILED_RES

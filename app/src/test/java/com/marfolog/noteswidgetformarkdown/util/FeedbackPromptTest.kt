@@ -82,6 +82,24 @@ class FeedbackPromptTest {
     }
 
     @Test
+    fun `only a sent form or the close button answers the question`() {
+        assertTrue(FeedbackPrompt.endsQuestion(FeedbackPrompt.Exit.FormSent))
+        assertTrue(FeedbackPrompt.endsQuestion(FeedbackPrompt.Exit.CloseButton))
+        assertFalse(FeedbackPrompt.endsQuestion(FeedbackPrompt.Exit.ThumbThenFormClosed))
+    }
+
+    @Test
+    fun `a thumb whose form was closed unsent leaves the banner its showings`() {
+        val store = InMemoryKeyValueStore()
+        FeedbackPrompt.recordBannerShown(store)
+        // Thumb, then "Not now": nothing is marked, so the banner is due again under its normal schedule.
+        assertFalse(FeedbackPrompt.isAnswered(store))
+        assertTrue(due(answered = FeedbackPrompt.isAnswered(store), shows = store.getInt("feedback_prompt_banner_shows") ?: 0))
+        // ...and still stops after its last showing.
+        assertFalse(due(shows = FeedbackPrompt.MAX_BANNER_SHOWS))
+    }
+
+    @Test
     fun `a thumb is counted with the word the feedback form uses`() {
         assertEquals("up", FeedbackPrompt.answerOf(FeedbackThumbs.Up))
         assertEquals("down", FeedbackPrompt.answerOf(FeedbackThumbs.Down))

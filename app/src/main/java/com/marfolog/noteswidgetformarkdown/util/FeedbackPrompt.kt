@@ -9,7 +9,9 @@ import com.marfolog.noteswidgetformarkdown.util.prompt.PromptSurfaces
 /**
  * The one-tap question at the top of settings, "How is the widget working for you?". A thumb opens
  * the feedback form with that thumb already chosen, so the text stays optional; sending is the form's
- * own business, with its once-a-day limit. An answer or the close button ends the question for good.
+ * own business, with its once-a-day limit. A sent form or the close button ends the question for
+ * good; a thumb whose form was closed unsent does not, or one stray tap and "Not now" would have
+ * silenced the question for everyone who meant to answer later.
  *
  * Only the Play build lists the prompt (see `FlavorPrompts`): there the answer is counted. The foss
  * build has no network and keeps the "Send feedback" row it always had.
@@ -42,6 +44,15 @@ object FeedbackPrompt {
     internal fun isIgnored(answered: Boolean, bannerShows: Int, alreadyReported: Boolean): Boolean =
         !answered && !alreadyReported && bannerShows >= MAX_BANNER_SHOWS
 
+    /** The ways the banner's question can end, for [endsQuestion]. */
+    enum class Exit { FormSent, CloseButton, ThumbThenFormClosed }
+
+    /** Whether [exit] is an answer: only a sent form and the close button are, a form left unsent is not. */
+    internal fun endsQuestion(exit: Exit): Boolean = when (exit) {
+        Exit.FormSent, Exit.CloseButton -> true
+        Exit.ThumbThenFormClosed -> false
+    }
+
     /** The value counted for a thumb: the same word the feedback form uses for it. */
     internal fun answerOf(thumbs: FeedbackThumbs): String = thumbs.value
 
@@ -51,6 +62,11 @@ object FeedbackPrompt {
     fun isAnswered(context: Context): Boolean = isAnswered(store(context))
 
     internal fun isAnswered(store: KeyValueStore): Boolean = store.getBoolean(KEY_ANSWERED, false)
+
+    /** Records [answer] for [exit] when that exit is an answer, and does nothing when it is not. */
+    fun answerBy(context: Context, exit: Exit, answer: String) {
+        if (endsQuestion(exit)) answer(context, answer)
+    }
 
     /** Records the answer for good and counts it. */
     fun answer(context: Context, answer: String) {
