@@ -302,7 +302,7 @@
     <string name="whats_new_160_open">Ťuknutím na poznámku ji otevřete v Markoru nebo Logsequ; průvodce se zeptá, kterou appku používáte</string>
     <string name="whats_new_160_row">Widget jde zmenšit na jediný řádek</string>
     <string name="whats_new_160_large">Obří složka už widget nerozbije: ukáže 60 poznámek a zbytek spočítá</string>
-    <string name="whats_new_160_starter">Ještě nemáte v telefonu žádné poznámky? Průvodce vám vytvoří složku Notes s ukázkovou poznámkou</string>
+    <string name="whats_new_160_folders">Každý widget může zobrazovat vlastní složku: podržte ho a zvolte Přenastavit, nebo otevřete Nastavení → Widgety</string>
     <string name="onboarding_starter_offer">Zatím nemám v telefonu žádné poznámky</string>
     <string name="onboarding_starter_title">Začněte ukázkou</string>
     <string name="onboarding_starter_body">V pořádku. Vytvoříme složku Notes v Dokumentech s ukázkovou poznámkou, abyste viděli, jak widget vypadá. Na další obrazovce klepněte na „Použít tuto složku“ a potom na „Povolit“. Jinou složku můžete kdykoli vybrat v Nastavení.</string>

@@ -296,7 +296,7 @@
     <string name="whats_new_160_open">点按笔记即可在 Markor 或 Logseq 中打开；引导会询问你使用哪个应用</string>
     <string name="whats_new_160_row">小部件可以缩小到只有一行</string>
     <string name="whats_new_160_large">超大文件夹不再让小部件出错：它显示 60 条笔记，其余只计数</string>
-    <string name="whats_new_160_starter">手机上还没有笔记？引导会创建带示例笔记的 Notes 文件夹</string>
+    <string name="whats_new_160_folders">每个小部件都可以显示自己的文件夹：长按它并选择“重新配置”，或在 设置 → 小部件 中更改</string>
     <string name="onboarding_starter_offer">我的手机上还没有笔记</string>
     <string name="onboarding_starter_title">从一个示例开始</string>
     <string name="onboarding_starter_body">没关系。我们会在“文档”中创建一个名为 Notes 的文件夹，里面放一条示例笔记，让你看看小组件的样子。在下一个界面点按“使用此文件夹”，再点按“允许”。你可以随时在设置中换成其他文件夹。</string>

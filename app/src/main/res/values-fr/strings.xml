@@ -300,7 +300,7 @@
     <string name="whats_new_160_open">Touchez une note pour l\'ouvrir dans Markor ou Logseq ; le guide demande quelle appli vous utilisez</string>
     <string name="whats_new_160_row">Les widgets peuvent se réduire à une seule ligne</string>
     <string name="whats_new_160_large">Un dossier énorme ne casse plus le widget : il affiche 60 notes et compte les autres</string>
-    <string name="whats_new_160_starter">Pas encore de notes sur le téléphone ? Le guide crée un dossier Notes avec une note d\'exemple</string>
+    <string name="whats_new_160_folders">Chaque widget peut afficher son propre dossier : appuyez longuement dessus et choisissez Reconfigurer, ou passez par Réglages → Widgets</string>
     <string name="onboarding_starter_offer">Je n\'ai pas encore de notes sur ce téléphone</string>
     <string name="onboarding_starter_title">Commencez avec un exemple</string>
     <string name="onboarding_starter_body">Pas de souci. Nous allons créer un dossier nommé Notes dans Documents, avec une note d\'exemple, pour que vous voyiez à quoi ressemble le widget. Sur l\'écran suivant, touchez « Utiliser ce dossier » puis « Autoriser ». Vous pourrez choisir un autre dossier à tout moment dans les Paramètres.</string>

@@ -300,7 +300,7 @@
     <string name="whats_new_160_open">Toque em uma nota para abri-la no Markor ou no Logseq; o guia pergunta qual app você usa</string>
     <string name="whats_new_160_row">Os widgets podem encolher até uma única linha</string>
     <string name="whats_new_160_large">Uma pasta enorme não quebra mais o widget: ele mostra 60 notas e conta o resto</string>
-    <string name="whats_new_160_starter">Ainda sem notas no celular? O guia cria uma pasta Notes com uma nota de exemplo</string>
+    <string name="whats_new_160_folders">Cada widget pode mostrar a sua própria pasta: toque e segure e escolha Reconfigurar, ou use Configurações → Widgets</string>
     <string name="onboarding_starter_offer">Ainda não tenho notas neste celular</string>
     <string name="onboarding_starter_title">Comece com um exemplo</string>
     <string name="onboarding_starter_body">Sem problema. Vamos criar uma pasta chamada Notes em Documentos com uma nota de exemplo, para você ver como o widget fica. Na próxima tela, toque em \"Usar esta pasta\" e depois em \"Permitir\". Você pode trocar de pasta a qualquer momento em Configurações.</string>

@@ -45,13 +45,13 @@ class WhatsNewTest {
     }
 
     @Test
-    fun `1_6_0 lists the notes apps, the single row, large folders and the starter folder`() {
+    fun `1_6_0 lists the notes apps, the single row, large folders and a folder per widget`() {
         assertEquals(
             listOf(
                 WhatsNewItem(WhatsNewIcon.Folder, R.string.whats_new_160_open),
                 WhatsNewItem(WhatsNewIcon.Palette, R.string.whats_new_160_row),
                 WhatsNewItem(WhatsNewIcon.Checklist, R.string.whats_new_160_large),
-                WhatsNewItem(WhatsNewIcon.Sync, R.string.whats_new_160_starter)
+                WhatsNewItem(WhatsNewIcon.Folder, R.string.whats_new_160_folders)
             ),
             WhatsNew.itemsFor("1.6.0-foss")
         )

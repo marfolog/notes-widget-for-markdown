@@ -25,7 +25,7 @@ object WhatsNew {
             WhatsNewItem(WhatsNewIcon.Folder, R.string.whats_new_160_open),
             WhatsNewItem(WhatsNewIcon.Palette, R.string.whats_new_160_row),
             WhatsNewItem(WhatsNewIcon.Checklist, R.string.whats_new_160_large),
-            WhatsNewItem(WhatsNewIcon.Sync, R.string.whats_new_160_starter)
+            WhatsNewItem(WhatsNewIcon.Folder, R.string.whats_new_160_folders)
         ),
         "1.5.0" to listOf(
             WhatsNewItem(WhatsNewIcon.Folder, R.string.whats_new_150_folder),

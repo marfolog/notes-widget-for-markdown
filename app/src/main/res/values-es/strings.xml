@@ -300,7 +300,7 @@
     <string name="whats_new_160_open">Toca una nota para abrirla en Markor o Logseq; la guía pregunta qué app usas</string>
     <string name="whats_new_160_row">Los widgets se pueden reducir a una sola fila</string>
     <string name="whats_new_160_large">Una carpeta enorme ya no rompe el widget: muestra 60 notas y cuenta el resto</string>
-    <string name="whats_new_160_starter">¿Aún no tienes notas en el móvil? La guía crea una carpeta Notes con una nota de ejemplo</string>
+    <string name="whats_new_160_folders">Cada widget puede mostrar su propia carpeta: mantenlo pulsado y elige Reconfigurar, o usa Ajustes → Widgets</string>
     <string name="onboarding_starter_offer">Aún no tengo notas en este teléfono</string>
     <string name="onboarding_starter_title">Empieza con un ejemplo</string>
     <string name="onboarding_starter_body">No hay problema. Crearemos una carpeta llamada Notes en Documentos con una nota de ejemplo, para que veas cómo queda el widget. En la siguiente pantalla toca «Usar esta carpeta» y luego «Permitir». Puedes cambiar a otra carpeta cuando quieras en Ajustes.</string>

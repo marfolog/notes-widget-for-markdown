@@ -298,7 +298,7 @@
     <string name="whats_new_160_open">Tippe auf eine Notiz, um sie in Markor oder Logseq zu öffnen; die Einrichtung fragt, welche App du nutzt</string>
     <string name="whats_new_160_row">Widgets lassen sich auf eine einzige Zeile verkleinern</string>
     <string name="whats_new_160_large">Ein riesiger Ordner bringt das Widget nicht mehr zum Absturz: Es zeigt 60 Notizen und zählt den Rest</string>
-    <string name="whats_new_160_starter">Noch keine Notizen auf dem Handy? Die Einrichtung legt einen Ordner Notes mit einer Beispielnotiz an</string>
+    <string name="whats_new_160_folders">Jedes Widget kann einen eigenen Ordner zeigen: lange drücken und „Neu konfigurieren“ wählen oder Einstellungen → Widgets nutzen</string>
     <string name="onboarding_starter_offer">Ich habe noch keine Notizen auf diesem Handy</string>
     <string name="onboarding_starter_title">Starte mit einem Beispiel</string>
     <string name="onboarding_starter_body">Kein Problem. Wir legen in Dokumente einen Ordner namens Notes mit einer Beispielnotiz an, damit du siehst, wie das Widget aussieht. Tippe auf dem nächsten Bildschirm auf „Diesen Ordner verwenden“ und dann auf „Zulassen“. Den Ordner kannst du jederzeit in den Einstellungen wechseln.</string>

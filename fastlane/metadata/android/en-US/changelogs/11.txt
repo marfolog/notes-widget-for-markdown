@@ -1,4 +1,5 @@
 - Tap a note to open it in Markor or Logseq; the guide asks which app you use
+- Each widget can show its own folder: long-press it and choose Reconfigure
 - Widgets can shrink to a single row
 - A huge folder no longer breaks the widget: it shows 60 notes and counts the rest
 - No notes on the phone yet? The guide can create a Notes folder with an example note
