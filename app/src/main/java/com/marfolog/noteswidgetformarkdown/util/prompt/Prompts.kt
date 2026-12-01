@@ -1,13 +1,13 @@
 package com.marfolog.noteswidgetformarkdown.util.prompt
 
 import com.marfolog.noteswidgetformarkdown.util.ConsentPrompt
-import com.marfolog.noteswidgetformarkdown.util.FeatureInterest
+import com.marfolog.noteswidgetformarkdown.util.FeedbackPrompt
 import com.marfolog.noteswidgetformarkdown.util.RatingAsk
 
 /**
  * Every prompt the app can show, in one list. Their rules for when they are due stay in their own
  * objects ([ConsentPrompt], [com.marfolog.noteswidgetformarkdown.util.WhatsNew],
- * [com.marfolog.noteswidgetformarkdown.util.AfterNoteRating], [FeatureInterest]…); here they are
+ * [com.marfolog.noteswidgetformarkdown.util.AfterNoteRating], [FeedbackPrompt]…); here they are
  * only given a kind, a place and a priority. The first-launch guide and the feedback form are not
  * prompts: somebody asked for them.
  *
@@ -25,7 +25,7 @@ object PromptIds {
     const val WHATS_NEW = "whats_new"
     const val RATING_NATIVE = "rating_native"
     const val RATING_DIALOG = "rating_dialog"
-    const val INTEREST_BANNER = "interest_banner"
+    const val FEEDBACK_BANNER = "feedback_banner"
     const val RATE_CHIP = "rate_chip"
     const val SYNC_CARD = "sync_card"
     const val FOLDER_CARD = "folder_card"
@@ -61,7 +61,7 @@ val CORE_PROMPTS: List<PromptDef> = listOf(
         surfaces = setOf(Surface.AfterNote),
         priority = 30,
         isDue = { it.facts.ratingAsk == RatingAsk.Native },
-        noSameDayAs = setOf(PromptIds.INTEREST_BANNER)
+        noSameDayAs = setOf(PromptIds.FEEDBACK_BANNER)
     ),
     PromptDef(
         id = PromptIds.RATING_DIALOG,
@@ -71,7 +71,7 @@ val CORE_PROMPTS: List<PromptDef> = listOf(
         isDue = { it.facts.ratingAsk == RatingAsk.Dialog },
         // The chip on the widget already asks for the same thing on its days.
         suppressedBy = setOf(PromptIds.RATE_CHIP),
-        noSameDayAs = setOf(PromptIds.INTEREST_BANNER)
+        noSameDayAs = setOf(PromptIds.FEEDBACK_BANNER)
     ),
     PromptDef(
         id = PromptIds.RATE_CHIP,
@@ -97,18 +97,18 @@ val CORE_PROMPTS: List<PromptDef> = listOf(
 )
 
 /**
- * The question whether separate widgets for separate folders would be used. Its answer can only be
- * counted by the analytics, which only the Play build has, so only that build lists it: see
- * [FlavorPrompts].
+ * The one-tap "how is the widget working" question. Its answer is counted by the analytics, which
+ * only the Play build has, so only that build lists it: see [FlavorPrompts].
  */
-val INTEREST_BANNER_PROMPT = PromptDef(
-        id = PromptIds.INTEREST_BANNER,
+val FEEDBACK_BANNER_PROMPT = PromptDef(
+        id = PromptIds.FEEDBACK_BANNER,
         kind = PromptKind.Banner,
         surfaces = setOf(Surface.Settings),
         priority = 40,
         isDue = { c ->
-            c.facts.cardsKnown && FeatureInterest.isDue(
-                c.facts.interestAnswered, c.facts.guideDone, c.facts.settingsVisits, c.facts.interestBannerShows
+            c.facts.cardsKnown && FeedbackPrompt.isDue(
+                c.facts.feedbackAnswered, c.facts.guideDone, c.facts.settingsVisits,
+                c.facts.feedbackBannerShows, c.facts.feedbackCanSend
             )
         },
         gapAfterInterruptingMillis = PromptDef.BANNER_GAP_MILLIS,

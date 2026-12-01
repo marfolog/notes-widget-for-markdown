@@ -47,8 +47,8 @@ object UsageEvent {
     const val FEEDBACK_DIALOG_CHOICE = "feedback_dialog_choice"
     const val FEEDBACK_THUMBS = "feedback_thumbs"
 
-    const val FEATURE_INTEREST_SHOWN = "feature_interest_shown"
-    const val FEATURE_INTEREST = "feature_interest"
+    const val FEEDBACK_PROMPT_SHOWN = "feedback_prompt_shown"
+    const val FEEDBACK_PROMPT = "feedback_prompt"
 
     const val FOLDER_PICKER_OPENED = "folder_picker_opened"
     const val FOLDER_PICKER_CLOSED = "folder_picker_closed"
@@ -75,7 +75,6 @@ object UsageEvent {
     const val PARAM_DURATION = "duration"
     const val PARAM_RESULT = "result"
     const val PARAM_KIND = "kind"
-    const val PARAM_FEATURE = "feature"
     const val PARAM_ANSWER = "answer"
 
     const val PICKER_KIND_PICK = "pick"
@@ -99,13 +98,10 @@ object UsageEvent {
     const val TARGET_KIND_CREATED = "created"
     const val TARGET_KIND_CLEARED = "cleared"
 
-    const val FEATURE_MULTI_FOLDER_WIDGETS = "multi_folder_widgets"
-    const val ANSWER_YES = "yes"
-    const val ANSWER_NO = "no"
+    const val ANSWER_UP = "up"
+    const val ANSWER_DOWN = "down"
     const val ANSWER_DISMISSED = "dismissed"
     const val ANSWER_IGNORED = "ignored"
-    const val FROM_SETTINGS_BANNER = "settings_banner"
-    const val FROM_SUBFOLDER_LIST = "subfolder_list"
 
     const val STEP_CONSENT = "consent"
     const val STEP_FOLDER = "folder"
@@ -231,11 +227,8 @@ object UsageEvent {
     /** `fast_target_set`: [kind] is one of the `TARGET_KIND_*` values. */
     fun fastTargetSet(kind: String): Array<Pair<String, String>> = arrayOf(PARAM_KIND to kind)
 
-    fun featureInterestShown(feature: String, from: String): Array<Pair<String, String>> =
-        arrayOf(PARAM_FEATURE to feature, PARAM_FROM to from)
-
-    fun featureInterest(feature: String, answer: String, from: String): Array<Pair<String, String>> =
-        arrayOf(PARAM_FEATURE to feature, PARAM_ANSWER to answer, PARAM_FROM to from)
+    /** `feedback_prompt`: [answer] is one of `ANSWER_UP`, `ANSWER_DOWN`, `ANSWER_DISMISSED` or `ANSWER_IGNORED`. */
+    fun feedbackPrompt(answer: String): Array<Pair<String, String>> = arrayOf(PARAM_ANSWER to answer)
 
     fun yesNo(value: Boolean): String = if (value) "yes" else "no"
 

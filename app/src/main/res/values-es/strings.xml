@@ -301,13 +301,6 @@
     <string name="whats_new_160_row">Los widgets se pueden reducir a una sola fila</string>
     <string name="whats_new_160_large">Una carpeta enorme ya no rompe el widget: muestra 60 notas y cuenta el resto</string>
     <string name="whats_new_160_starter">¿Aún no tienes notas en el móvil? La guía crea una carpeta Notes con una nota de ejemplo</string>
-    <string name="feature_interest_title">¿Un widget distinto para cada carpeta?</string>
-    <string name="feature_interest_text">¿Usarías widgets que muestren cada uno una carpeta diferente?</string>
-    <string name="feature_interest_yes">Sí, lo usaría</string>
-    <string name="feature_interest_no">No, gracias</string>
-    <string name="feature_interest_thanks">¡Gracias, anotado!</string>
-    <string name="feature_interest_close">Cerrar</string>
-    <string name="feature_interest_anonymous">Tu respuesta se envía de forma anónima.</string>
     <string name="onboarding_starter_offer">Aún no tengo notas en este teléfono</string>
     <string name="onboarding_starter_title">Empieza con un ejemplo</string>
     <string name="onboarding_starter_body">No hay problema. Crearemos una carpeta llamada Notes en Documentos con una nota de ejemplo, para que veas cómo queda el widget. En la siguiente pantalla toca «Usar esta carpeta» y luego «Permitir». Puedes cambiar a otra carpeta cuando quieras en Ajustes.</string>
@@ -332,4 +325,9 @@
     <string name="card_color_blue">Azul</string>
     <string name="card_color_lavender">Lavanda</string>
     <string name="card_color_custom">Personalizado</string>
+
+    <string name="feedback_prompt_title">¿Cómo te funciona el widget?</string>
+    <string name="feedback_prompt_up">Funciona bien</string>
+    <string name="feedback_prompt_down">No funciona bien</string>
+    <string name="feedback_prompt_close">Cerrar</string>
 </resources>

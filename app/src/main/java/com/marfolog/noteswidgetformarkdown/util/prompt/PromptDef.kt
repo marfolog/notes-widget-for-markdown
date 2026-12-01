@@ -34,8 +34,10 @@ data class PromptFacts(
     val ratingAsk: RatingAsk = RatingAsk.None,
     val rateChipOpen: Boolean = false,
     val settingsVisits: Int = 0,
-    val interestAnswered: Boolean = false,
-    val interestBannerShows: Int = 0,
+    val feedbackAnswered: Boolean = false,
+    val feedbackBannerShows: Int = 0,
+    /** The feedback form takes one submission a day; a question that leads to a refusal is not asked. */
+    val feedbackCanSend: Boolean = true,
     val syncCardVisible: Boolean = false,
     val folderCardVisible: Boolean = false,
     /**

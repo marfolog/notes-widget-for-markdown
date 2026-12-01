@@ -131,7 +131,7 @@ phone.
 | Can be switched off | nothing to switch off | yes, in settings |
 | Rating prompt | the app's own dialog after a saved note; it and the ★ Rate chip link to GitHub | Google's in-app review once, then the app's own dialog after a saved note; the dialog and the ★ Rate chip link to the store |
 | Feedback you type | opens a GitHub discussion in your browser, the app sends nothing | Firebase Firestore, only when you press Send |
-| "Would you use this?" in settings | not asked | one question, Firebase Firestore, only when you tap "Yes" or "No" |
+| "How is the widget working?" in settings | not asked | a thumb up or down that opens the feedback form, which sends only when you press Send |
 
 **The foss build declares no `INTERNET` permission.** Without it, Android does not grant the app a
 network connection of its own. That is a property of the file you download rather than an assurance
@@ -176,16 +176,13 @@ it: no account, no device identifier, nothing from your notes. This does not dep
 analytics switch, because sending is something you do on purpose. In the foss build Send only opens
 a pre-filled GitHub discussion in your browser, where you decide whether to post it.
 
-Once, after you have used settings a while, the Play build asks in a banner (and in the list of
-subfolders, if your notes are in several) whether you would use widgets that each show a different
-folder. A tap on "Yes, I'd use it" or "No thanks" stores one document in Firebase Firestore: the
-feature's name, yes or no, the app version and the server's time, nothing else, no identifier of you,
-your phone or your installation, no folder name. It goes out once per installation and does not
-depend on the analytics switch, because tapping is something you do on purpose; the closing
-button and ignoring the banner send nothing there (with your consent to statistics the
-analytics only count them as "dismissed" or "ignored"). The foss build never asks.
+Once, after you have used settings a while, the Play build asks in a banner how the widget is
+working for you. A thumb opens the feedback form above with that thumb already chosen; the text is
+optional and nothing is sent until you press Send. The closing button and ignoring the banner send
+nothing; with your consent to statistics the analytics only count the thumb, the close and the
+silence. The foss build never asks.
 
-Neither build has an account. Apart from the feedback and that one answer you choose to send from the
+Neither build has an account. Apart from the feedback you choose to send from the
 Play build, no server or database holds anything of yours. Files are read only in folders you picked.
 
 Full text: [Privacy Policy](https://folmbuild.cz/notes-widget-privacy/).

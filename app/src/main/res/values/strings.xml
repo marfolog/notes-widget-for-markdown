@@ -335,13 +335,6 @@
     <string name="whats_new_160_row">Widgets can shrink to a single row</string>
     <string name="whats_new_160_large">A huge folder no longer breaks the widget: it shows 60 notes and counts the rest</string>
     <string name="whats_new_160_starter">No notes on the phone yet? The guide can create a Notes folder with an example note</string>
-    <string name="feature_interest_title">A separate widget for each folder?</string>
-    <string name="feature_interest_text">Would you use widgets that each show a different folder?</string>
-    <string name="feature_interest_yes">Yes, I\'d use it</string>
-    <string name="feature_interest_no">No thanks</string>
-    <string name="feature_interest_thanks">Thanks, noted!</string>
-    <string name="feature_interest_close">Close</string>
-    <string name="feature_interest_anonymous">Your answer is sent anonymously.</string>
     <string name="onboarding_starter_offer">I don\'t have notes on this phone yet</string>
     <string name="onboarding_starter_title">Start with an example</string>
     <string name="onboarding_starter_body">No problem. We\'ll create a folder called Notes in Documents with an example note, so you can see how the widget looks. On the next screen tap \"Use this folder\" and then \"Allow\". You can switch to another folder any time in Settings.</string>
@@ -366,4 +359,9 @@
     <string name="card_color_blue">Blue</string>
     <string name="card_color_lavender">Lavender</string>
     <string name="card_color_custom">Custom</string>
+
+    <string name="feedback_prompt_title">How is the widget working for you?</string>
+    <string name="feedback_prompt_up">Works well</string>
+    <string name="feedback_prompt_down">Doesn\'t work well</string>
+    <string name="feedback_prompt_close">Close</string>
 </resources>

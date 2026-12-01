@@ -303,13 +303,6 @@
     <string name="whats_new_160_row">Віджет можна зменшити до одного рядка</string>
     <string name="whats_new_160_large">Величезна тека більше не ламає віджет: він показує 60 нотаток і рахує решту</string>
     <string name="whats_new_160_starter">Нотаток на телефоні ще немає? Майстер створить теку Notes із прикладом нотатки</string>
-    <string name="feature_interest_title">Окремий віджет для кожної теки?</string>
-    <string name="feature_interest_text">Чи користувався б ти віджетами, кожен з яких показує свою теку?</string>
-    <string name="feature_interest_yes">Так, користувався б</string>
-    <string name="feature_interest_no">Ні, дякую</string>
-    <string name="feature_interest_thanks">Дякуємо, записали!</string>
-    <string name="feature_interest_close">Закрити</string>
-    <string name="feature_interest_anonymous">Відповідь надсилається анонімно.</string>
     <string name="onboarding_starter_offer">У мене поки немає нотаток на цьому телефоні</string>
     <string name="onboarding_starter_title">Почни з прикладу</string>
     <string name="onboarding_starter_body">Нічого страшного. Ми створимо папку Notes у Документах із прикладом нотатки, щоб ти побачив, як виглядає віджет. На наступному екрані торкнися «Використовувати цю папку», а потім «Дозволити». Іншу папку можна вибрати будь-коли в налаштуваннях.</string>
@@ -334,4 +327,9 @@
     <string name="card_color_blue">Синій</string>
     <string name="card_color_lavender">Лавандовий</string>
     <string name="card_color_custom">Власний</string>
+
+    <string name="feedback_prompt_title">Як вам віджет?</string>
+    <string name="feedback_prompt_up">Працює добре</string>
+    <string name="feedback_prompt_down">Працює погано</string>
+    <string name="feedback_prompt_close">Закрити</string>
 </resources>

@@ -14,7 +14,7 @@ import org.junit.Test
  * Whole days of use are in [PromptTimelineTest].
  */
 /** Both builds' prompts together, so the rules are tested the same whichever build runs the tests. */
-internal val TEST_PROMPTS: List<PromptDef> = CORE_PROMPTS + INTEREST_BANNER_PROMPT
+internal val TEST_PROMPTS: List<PromptDef> = CORE_PROMPTS + FEEDBACK_BANNER_PROMPT
 
 class PromptCoordinatorTest {
 
@@ -137,7 +137,7 @@ class PromptCoordinatorTest {
         val facts = PromptFacts(guideDone = true, settingsVisits = 10)
         shown(PromptIds.WHATS_NEW, openedAt - day + 1)
         assertNull(decide(facts))
-        assertEquals(PromptIds.INTEREST_BANNER, decide(facts, now = openedAt + 1))
+        assertEquals(PromptIds.FEEDBACK_BANNER, decide(facts, now = openedAt + 1))
     }
 
     @Test
@@ -147,13 +147,13 @@ class PromptCoordinatorTest {
 
     @Test
     fun `the banner counts as an intrusive prompt of the visit`() {
-        val visit = PromptCoordinator.Visit(shown = listOf(TEST_PROMPTS.first { it.id == PromptIds.INTEREST_BANNER }))
+        val visit = PromptCoordinator.Visit(shown = listOf(TEST_PROMPTS.first { it.id == PromptIds.FEEDBACK_BANNER }))
         assertNull(decide(newsDue, visit = visit))
     }
 
     @Test
     fun `a banner shown does not start the three quiet days of the dialogs`() {
-        shown(PromptIds.INTEREST_BANNER, openedAt - 1)
+        shown(PromptIds.FEEDBACK_BANNER, openedAt - 1)
         assertEquals(PromptIds.WHATS_NEW, decide(newsDue))
     }
 
@@ -169,7 +169,7 @@ class PromptCoordinatorTest {
     fun `the banner waits until the cards are known, a dialog does not`() {
         val banner = PromptFacts(guideDone = true, settingsVisits = 10)
         assertNull(decide(banner.copy(cardsKnown = false)))
-        assertEquals(PromptIds.INTEREST_BANNER, decide(banner.copy(cardsKnown = true)))
+        assertEquals(PromptIds.FEEDBACK_BANNER, decide(banner.copy(cardsKnown = true)))
         assertEquals(PromptIds.WHATS_NEW, decide(newsDue.copy(cardsKnown = false)))
     }
 
@@ -215,17 +215,17 @@ class PromptCoordinatorTest {
 
     @Test
     fun `shown and answered are kept apart`() {
-        shown(PromptIds.INTEREST_BANNER, openedAt)
-        assertEquals(openedAt, history.shownAt(PromptIds.INTEREST_BANNER))
-        assertNull(history.answeredAt(PromptIds.INTEREST_BANNER))
-        PromptCoordinator.markAnswered(history, PromptIds.INTEREST_BANNER, openedAt + 5)
-        assertEquals(openedAt + 5, history.answeredAt(PromptIds.INTEREST_BANNER))
+        shown(PromptIds.FEEDBACK_BANNER, openedAt)
+        assertEquals(openedAt, history.shownAt(PromptIds.FEEDBACK_BANNER))
+        assertNull(history.answeredAt(PromptIds.FEEDBACK_BANNER))
+        PromptCoordinator.markAnswered(history, PromptIds.FEEDBACK_BANNER, openedAt + 5)
+        assertEquals(openedAt + 5, history.answeredAt(PromptIds.FEEDBACK_BANNER))
     }
 
     @Test
     fun `the history keeps what was shown last of each kind`() {
         shown(PromptIds.WHATS_NEW, openedAt)
-        shown(PromptIds.INTEREST_BANNER, openedAt + day)
+        shown(PromptIds.FEEDBACK_BANNER, openedAt + day)
         assertEquals(openedAt, history.lastShownOn(PromptKind.Interrupting))
         assertEquals(openedAt + day, history.lastShownOn(PromptKind.Banner))
         assertNull(history.lastShownOn(PromptKind.Passive))

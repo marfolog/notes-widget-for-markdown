@@ -1,19 +1,19 @@
 package com.marfolog.noteswidgetformarkdown.util.prompt
 
-import com.marfolog.noteswidgetformarkdown.util.FeatureInterest
-import java.time.ZoneOffset
+import com.marfolog.noteswidgetformarkdown.util.FeedbackPrompt
 import com.marfolog.noteswidgetformarkdown.util.InMemoryKeyValueStore
+import java.time.ZoneOffset
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The foss build has no way to send an answer, so it has no question: nowhere, however often settings are opened. */
-class FossNeverAsksAboutInterestTest {
+/** The foss build counts no answer, so it has no banner: nowhere, however often settings are opened. */
+class FossNeverAsksForFeedbackTest {
 
     @Test
-    fun `the registry of the foss build has no interest banner`() {
-        assertFalse(PROMPTS.any { it.id == PromptIds.INTEREST_BANNER })
-        assertFalse(FeatureInterest.isAskedHere)
+    fun `the registry of the foss build has no feedback banner`() {
+        assertFalse(PROMPTS.any { it.id == PromptIds.FEEDBACK_BANNER })
+        assertFalse(FeedbackPrompt.isAskedHere)
     }
 
     @Test
@@ -22,10 +22,5 @@ class FossNeverAsksAboutInterestTest {
         val facts = PromptFacts(guideDone = true, setupComplete = true, settingsVisits = 50)
         val chosen = PromptCoordinator.decide(PROMPTS, PromptContext(1_760_000_000_000L, Surface.Settings, facts, history))
         assertNull(chosen)
-    }
-
-    @Test
-    fun `the line under the list of subfolders is not shown in the foss build`() {
-        assertFalse(FeatureInterest.shouldShowListRow(answered = false, subfoldersWithNotes = 5))
     }
 }

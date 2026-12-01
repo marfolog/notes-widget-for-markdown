@@ -27,7 +27,8 @@ import com.marfolog.noteswidgetformarkdown.presentation.widget.NotesWidget
 import com.marfolog.noteswidgetformarkdown.presentation.widget.WidgetInventory
 import com.marfolog.noteswidgetformarkdown.util.AfterNoteRating
 import com.marfolog.noteswidgetformarkdown.util.AppClock
-import com.marfolog.noteswidgetformarkdown.util.FeatureInterest
+import com.marfolog.noteswidgetformarkdown.util.FeedbackPrompt
+import com.marfolog.noteswidgetformarkdown.util.FeedbackReminder
 import com.marfolog.noteswidgetformarkdown.util.RateReminder
 import com.marfolog.noteswidgetformarkdown.util.SettingsVisits
 import com.marfolog.noteswidgetformarkdown.util.Telemetry
@@ -58,8 +59,8 @@ object DebugTools {
         val facts = facts(context, now)
         val lines = mutableListOf(
             "clock ${DateFormat.getDateTimeInstance().format(Date(now))} (offset ${AppClock.offsetDays()} d)",
-            "settings visits ${SettingsVisits.count(context)}, interest banner shown " +
-                "${FeatureInterest.bannerShows(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS)}x"
+            "settings visits ${SettingsVisits.count(context)}, feedback banner shown " +
+                "${FeedbackPrompt.bannerShows(context)}x"
         )
         PROMPTS.forEach { def ->
             val due = Surface.entries.filter { it in def.surfaces }.joinToString("/") { surface ->
@@ -91,8 +92,9 @@ object DebugTools {
             ratingAsk = AfterNoteRating.askFor(context, saved = true, now),
             rateChipOpen = RateReminder.openWindow(context, now) != null,
             settingsVisits = SettingsVisits.count(context),
-            interestAnswered = FeatureInterest.isAnswered(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS),
-            interestBannerShows = FeatureInterest.bannerShows(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS)
+            feedbackAnswered = FeedbackPrompt.isAnswered(context),
+            feedbackBannerShows = FeedbackPrompt.bannerShows(context),
+            feedbackCanSend = FeedbackReminder.canSend(context, now)
         )
     }
 
@@ -103,7 +105,7 @@ object DebugTools {
     fun resetPrompts(context: Context) {
         val prefs = context.getSharedPreferences(SetupActivity.PREFS_NAME, Context.MODE_PRIVATE)
         val prefixes = listOf(
-            "prompt.", "after_note_rating_", "rate_chip_", "feature_interest_", "whats_new_",
+            "prompt.", "after_note_rating_", "rate_chip_", "feedback_prompt_", "whats_new_",
             "last_auto_prompt_at", "rating_last_request_at", "settings_visits", "telemetry_asked", "last_version_seen"
         )
         val editor = prefs.edit()

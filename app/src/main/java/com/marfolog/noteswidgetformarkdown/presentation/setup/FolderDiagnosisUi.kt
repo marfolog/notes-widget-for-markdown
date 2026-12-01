@@ -41,8 +41,6 @@ import com.marfolog.noteswidgetformarkdown.domain.model.FolderDiagnosis
 import com.marfolog.noteswidgetformarkdown.domain.model.SubfolderCount
 import com.marfolog.noteswidgetformarkdown.domain.model.summary
 import com.marfolog.noteswidgetformarkdown.util.AppLog
-import com.marfolog.noteswidgetformarkdown.util.FeatureInterest
-import com.marfolog.noteswidgetformarkdown.util.UsageEvent
 
 /**
  * What is inside the picked folder, null while it is being looked at. Asks again when [notesUri]
@@ -89,11 +87,9 @@ internal fun ActivityResultLauncher<Uri?>.launchSafely(startAt: Uri?) {
     }
 }
 
-private enum class InterestRow { Ask, Thanks, Hidden }
-
 /**
  * The folders that hold notes, with how many each, busiest first. Nothing is preselected: tapping a
- * row is the choice. Underneath, once, the question whether a widget per folder would be used.
+ * row is the choice.
  */
 @Composable
 internal fun SubfolderPickerDialog(
@@ -101,25 +97,6 @@ internal fun SubfolderPickerDialog(
     onPick: (SubfolderCount) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val context = LocalContext.current
-    var interest by rememberSaveable {
-        mutableStateOf(
-            if (FeatureInterest.shouldShowListRow(
-                    FeatureInterest.isAnswered(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS),
-                    diagnosis.subfolders.size
-                )
-            ) InterestRow.Ask else InterestRow.Hidden
-        )
-    }
-    // Saved, so turning the screen does not count the same showing twice.
-    var reported by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        if (interest == InterestRow.Ask && !reported) {
-            reported = true
-            FeatureInterest.reportShown(UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS, UsageEvent.FROM_SUBFOLDER_LIST)
-        }
-    }
-
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.pick_subfolder_title)) },
@@ -157,46 +134,6 @@ internal fun SubfolderPickerDialog(
                                 text = folder.count.toString(),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                }
-                if (interest != InterestRow.Hidden) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    HorizontalDivider()
-                    Spacer(modifier = Modifier.height(8.dp))
-                    when (interest) {
-                        InterestRow.Thanks -> Text(
-                            text = stringResource(R.string.feature_interest_thanks),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        else -> {
-                            Text(
-                                text = stringResource(R.string.feature_interest_text),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                TextButton(onClick = {
-                                    FeatureInterest.answer(
-                                        context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS,
-                                        UsageEvent.ANSWER_YES, UsageEvent.FROM_SUBFOLDER_LIST
-                                    )
-                                    interest = InterestRow.Thanks
-                                }) { Text(stringResource(R.string.feature_interest_yes), maxLines = 1) }
-                                TextButton(onClick = {
-                                    FeatureInterest.answer(
-                                        context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS,
-                                        UsageEvent.ANSWER_NO, UsageEvent.FROM_SUBFOLDER_LIST
-                                    )
-                                    interest = InterestRow.Hidden
-                                }) { Text(stringResource(R.string.feature_interest_no), maxLines = 1) }
-                            }
-                            Text(
-                                text = stringResource(R.string.feature_interest_anonymous),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }

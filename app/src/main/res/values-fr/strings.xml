@@ -301,13 +301,6 @@
     <string name="whats_new_160_row">Les widgets peuvent se réduire à une seule ligne</string>
     <string name="whats_new_160_large">Un dossier énorme ne casse plus le widget : il affiche 60 notes et compte les autres</string>
     <string name="whats_new_160_starter">Pas encore de notes sur le téléphone ? Le guide crée un dossier Notes avec une note d\'exemple</string>
-    <string name="feature_interest_title">Un widget distinct pour chaque dossier ?</string>
-    <string name="feature_interest_text">Utiliseriez-vous des widgets qui affichent chacun un dossier différent ?</string>
-    <string name="feature_interest_yes">Oui, je l\'utiliserais</string>
-    <string name="feature_interest_no">Non merci</string>
-    <string name="feature_interest_thanks">Merci, c\'est noté !</string>
-    <string name="feature_interest_close">Fermer</string>
-    <string name="feature_interest_anonymous">Votre réponse est envoyée anonymement.</string>
     <string name="onboarding_starter_offer">Je n\'ai pas encore de notes sur ce téléphone</string>
     <string name="onboarding_starter_title">Commencez avec un exemple</string>
     <string name="onboarding_starter_body">Pas de souci. Nous allons créer un dossier nommé Notes dans Documents, avec une note d\'exemple, pour que vous voyiez à quoi ressemble le widget. Sur l\'écran suivant, touchez « Utiliser ce dossier » puis « Autoriser ». Vous pourrez choisir un autre dossier à tout moment dans les Paramètres.</string>
@@ -332,4 +325,9 @@
     <string name="card_color_blue">Bleu</string>
     <string name="card_color_lavender">Lavande</string>
     <string name="card_color_custom">Personnalisé</string>
+
+    <string name="feedback_prompt_title">Le widget vous convient-il ?</string>
+    <string name="feedback_prompt_up">Ça marche bien</string>
+    <string name="feedback_prompt_down">Ça ne marche pas bien</string>
+    <string name="feedback_prompt_close">Fermer</string>
 </resources>

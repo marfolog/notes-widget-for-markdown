@@ -297,13 +297,6 @@
     <string name="whats_new_160_row">小部件可以缩小到只有一行</string>
     <string name="whats_new_160_large">超大文件夹不再让小部件出错：它显示 60 条笔记，其余只计数</string>
     <string name="whats_new_160_starter">手机上还没有笔记？引导会创建带示例笔记的 Notes 文件夹</string>
-    <string name="feature_interest_title">每个文件夹一个独立小部件？</string>
-    <string name="feature_interest_text">你会使用各自显示不同文件夹的小部件吗？</string>
-    <string name="feature_interest_yes">会，我会用</string>
-    <string name="feature_interest_no">不用了</string>
-    <string name="feature_interest_thanks">谢谢，已记下！</string>
-    <string name="feature_interest_close">关闭</string>
-    <string name="feature_interest_anonymous">你的回答将以匿名方式发送。</string>
     <string name="onboarding_starter_offer">我的手机上还没有笔记</string>
     <string name="onboarding_starter_title">从一个示例开始</string>
     <string name="onboarding_starter_body">没关系。我们会在“文档”中创建一个名为 Notes 的文件夹，里面放一条示例笔记，让你看看小组件的样子。在下一个界面点按“使用此文件夹”，再点按“允许”。你可以随时在设置中换成其他文件夹。</string>
@@ -328,4 +321,9 @@
     <string name="card_color_blue">蓝色</string>
     <string name="card_color_lavender">薰衣草</string>
     <string name="card_color_custom">自定义</string>
+
+    <string name="feedback_prompt_title">小部件用起来怎么样？</string>
+    <string name="feedback_prompt_up">好用</string>
+    <string name="feedback_prompt_down">不好用</string>
+    <string name="feedback_prompt_close">关闭</string>
 </resources>

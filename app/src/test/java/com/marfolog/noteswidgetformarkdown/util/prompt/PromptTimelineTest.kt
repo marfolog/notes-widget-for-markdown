@@ -45,7 +45,7 @@ class PromptTimelineTest {
 
         /** The tap on "yes", "no" or the close button. */
         fun answerBanner() {
-            facts = facts.copy(interestAnswered = true)
+            facts = facts.copy(feedbackAnswered = true)
         }
 
         private fun ask(surface: Surface, now: Long, quiet: Boolean = false): String? {
@@ -58,7 +58,7 @@ class PromptTimelineTest {
                 PromptIds.CONSENT -> facts.copy(reportingAsked = true)
                 PromptIds.WHATS_NEW -> facts.copy(whatsNewDue = false, whatsNewMandatory = false)
                 PromptIds.RATING_NATIVE, PromptIds.RATING_DIALOG -> facts.copy(ratingAsk = RatingAsk.None)
-                PromptIds.INTEREST_BANNER -> facts.copy(interestBannerShows = facts.interestBannerShows + 1)
+                PromptIds.FEEDBACK_BANNER -> facts.copy(feedbackBannerShows = facts.feedbackBannerShows + 1)
                 else -> facts
             }
             return chosen.id
@@ -83,7 +83,7 @@ class PromptTimelineTest {
         val shown = days.map { phone.settings(it) }
         // visits 1 to 9 are quiet, the tenth to twelfth show the banner, the rest never again
         assertEquals(
-            List(9) { null } + List(3) { PromptIds.INTEREST_BANNER } + List(2) { null },
+            List(9) { null } + List(3) { PromptIds.FEEDBACK_BANNER } + List(2) { null },
             shown
         )
     }
@@ -91,7 +91,7 @@ class PromptTimelineTest {
     @Test
     fun `a banner that was answered on its first showing is never shown again`() {
         val phone = Phone(newUser.copy(settingsVisits = 9))
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(0))
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(0))
         phone.answerBanner()
         assertEquals(List(3) { null }, listOf(1, 5, 30).map { phone.settings(it) })
     }
@@ -99,8 +99,8 @@ class PromptTimelineTest {
     @Test
     fun `a banner answered on its second showing is shown only twice`() {
         val phone = Phone(newUser.copy(settingsVisits = 9))
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(0))
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(1))
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(0))
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(1))
         phone.answerBanner()
         assertNull(phone.settings(2))
     }
@@ -130,7 +130,7 @@ class PromptTimelineTest {
         assertNull(phone.settings(4, hour = 22))
         // the next morning is under the day of quiet, the next evening is free
         assertNull(phone.settings(5, hour = 8))
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(5, hour = 10))
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(5, hour = 10))
     }
 
     // endregion
@@ -154,7 +154,7 @@ class PromptTimelineTest {
         val following = (1..7).map { phone.settings(it) }
         assertEquals(List(7) { null }, following)
         // the tenth visit since the update
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(8))
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(8))
     }
 
     @Test
@@ -230,14 +230,14 @@ class PromptTimelineTest {
     fun `the banner is not shown on a visit with the sync problem card, and comes when the card is gone`() {
         val phone = Phone(newUser.copy(settingsVisits = 9))
         assertNull(phone.settings(0) { it.copy(syncCardVisible = true) })
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(1) { it.copy(syncCardVisible = false) })
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(1) { it.copy(syncCardVisible = false) })
     }
 
     @Test
     fun `the banner is not shown while the folder explanation is on screen`() {
         val phone = Phone(newUser.copy(settingsVisits = 9))
         assertNull(phone.settings(0) { it.copy(folderCardVisible = true) })
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(1) { it.copy(folderCardVisible = false) })
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(1) { it.copy(folderCardVisible = false) })
     }
 
     @Test
@@ -284,7 +284,7 @@ class PromptTimelineTest {
     @Test
     fun `a question answered is not asked again however long it goes on`() {
         val phone = Phone(newUser.copy(settingsVisits = 9))
-        assertEquals(PromptIds.INTEREST_BANNER, phone.settings(0))
+        assertEquals(PromptIds.FEEDBACK_BANNER, phone.settings(0))
         phone.answerBanner()
         val later = (1..60 step 7).map { phone.settings(it) }
         assertEquals(List(later.size) { null }, later)
@@ -296,7 +296,7 @@ class PromptTimelineTest {
         phone.settings(0)
         assertEquals(phone.at(0), phone.history.shownAt(PromptIds.WHATS_NEW))
         assertEquals(phone.at(0), phone.history.lastInterruptingAt())
-        assertNull(phone.history.shownAt(PromptIds.INTEREST_BANNER))
+        assertNull(phone.history.shownAt(PromptIds.FEEDBACK_BANNER))
     }
 
     // endregion

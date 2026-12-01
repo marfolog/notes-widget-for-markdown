@@ -155,7 +155,9 @@ import com.marfolog.noteswidgetformarkdown.domain.model.FastNoteTarget
 import com.marfolog.noteswidgetformarkdown.domain.model.FolderDiagnosis
 import com.marfolog.noteswidgetformarkdown.domain.usecase.CheckFastNoteTargetUseCase
 import com.marfolog.noteswidgetformarkdown.domain.usecase.CreateFastNoteFileUseCase
-import com.marfolog.noteswidgetformarkdown.util.FeatureInterest
+import com.marfolog.noteswidgetformarkdown.util.FeedbackPrompt
+import com.marfolog.noteswidgetformarkdown.util.FeedbackThumbs
+import com.marfolog.noteswidgetformarkdown.util.FeedbackReminder
 import com.marfolog.noteswidgetformarkdown.util.SettingsVisits
 import com.marfolog.noteswidgetformarkdown.util.prompt.PromptCoordinator
 import com.marfolog.noteswidgetformarkdown.util.prompt.PromptFacts
@@ -617,7 +619,10 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
     }
 
     var showFeedback by rememberSaveable { mutableStateOf(false) }
+    // The thumb tapped on the banner, already chosen when the form opens; null for the row.
+    var feedbackThumb by rememberSaveable { mutableStateOf<String?>(null) }
     val openFeedback: () -> Unit = {
+        feedbackThumb = null
         showFeedback = true
         Telemetry.event(UsageEvent.FEEDBACK_DIALOG_SHOWN)
     }
@@ -643,7 +648,7 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
     val folderCardShown = folderDiagnosis != null && folderDiagnosis !is FolderDiagnosis.HasNotes
     val syncCardShown = syncMode == "git" && syncWarningUi(context, gitStatus, staleHours) != null
     val settingsVisits = remember { SettingsVisits.count(context) }
-    var interestBanner by rememberSaveable { mutableStateOf(InterestBannerState.Hidden) }
+    var feedbackBanner by rememberSaveable { mutableStateOf(false) }
     // The banner is weighed once per visit, the first time the cards are known; a card that goes away
     // later in the visit (a folder fixed in the picker) does not bring it in on top of the screen.
     var bannerWindowClosed by rememberSaveable { mutableStateOf(false) }
@@ -663,8 +668,9 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
             whatsNewDue = WhatsNewReminder.shouldShow(context, notesUri != null && guideDone, openedFrom),
             whatsNewMandatory = WhatsNewReminder.needsButtonsChoice(context),
             settingsVisits = settingsVisits,
-            interestAnswered = FeatureInterest.isAnswered(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS),
-            interestBannerShows = FeatureInterest.bannerShows(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS),
+            feedbackAnswered = FeedbackPrompt.isAnswered(context),
+            feedbackBannerShows = FeedbackPrompt.bannerShows(context),
+            feedbackCanSend = FeedbackReminder.canSend(context, AppClock.now()),
             syncCardVisible = syncCardShown,
             folderCardVisible = folderCardShown,
             // Dialogs do not wait for the cards; only the banner does, and it is asked again when they arrive.
@@ -672,9 +678,7 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         )
         // A banner that was shown as often as it will be and left alone counts as an answer.
         if (cardsLoaded) {
-            FeatureInterest.reportIgnoredOnce(
-                context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS, UsageEvent.FROM_SETTINGS_BANNER
-            )
+            FeedbackPrompt.reportIgnoredOnce(context)
         }
         if (cardsLoaded && syncCardShown) PromptSurfaces.recordShown(context, PromptIds.SYNC_CARD)
         if (cardsLoaded && folderCardShown) PromptSurfaces.recordShown(context, PromptIds.FOLDER_CARD)
@@ -693,10 +697,10 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
                     scope.launch { NotesWidget.updateAll(context) }
                 }
             }
-            PromptIds.INTEREST_BANNER -> {
-                interestBanner = InterestBannerState.Ask
-                FeatureInterest.recordBannerShown(context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS)
-                FeatureInterest.reportShown(UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS, UsageEvent.FROM_SETTINGS_BANNER)
+            PromptIds.FEEDBACK_BANNER -> {
+                feedbackBanner = true
+                FeedbackPrompt.recordBannerShown(context)
+                FeedbackPrompt.reportShown()
             }
             else -> Unit
         }
@@ -705,7 +709,7 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
         WhatsNewDialogHost(onButtonsChosen = { showAddButtons = it }, onClose = { showWhatsNew = false })
     }
     if (showFeedback) {
-        FeedbackDialogHost(onClose = { showFeedback = false })
+        FeedbackDialogHost(initialThumbs = FeedbackThumbs.from(feedbackThumb), onClose = { showFeedback = false })
     }
 
     if (askAboutReporting && Telemetry.ENABLED && shownPromptId == PromptIds.CONSENT) {
@@ -717,28 +721,19 @@ private fun SetupScreen(modifier: Modifier = Modifier) {
 
     SetupScreenContent(
         vaultName = vaultDisplayName,
-        interestBanner = interestBanner,
-        onInterestYes = {
-            FeatureInterest.answer(
-                context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS, UsageEvent.ANSWER_YES, UsageEvent.FROM_SETTINGS_BANNER
-            )
-            interestBanner = InterestBannerState.Thanks
+        feedbackBanner = feedbackBanner,
+        onFeedbackThumb = { thumbs ->
+            // The thumb is the answer; the form that opens has it chosen and the text is optional.
+            FeedbackPrompt.answer(context, FeedbackPrompt.answerOf(thumbs))
+            feedbackBanner = false
+            feedbackThumb = thumbs.value
+            showFeedback = true
+            Telemetry.event(UsageEvent.FEEDBACK_DIALOG_SHOWN)
         },
-        onInterestNo = {
-            FeatureInterest.answer(
-                context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS, UsageEvent.ANSWER_NO, UsageEvent.FROM_SETTINGS_BANNER
-            )
-            interestBanner = InterestBannerState.Hidden
-        },
-        onInterestDismiss = {
-            // The corner button ends the question like any answer, and is counted as its own; after
-            // a "yes" it only closes the thanks.
-            interestBanner.dismissAnswer()?.let { answer ->
-                FeatureInterest.answer(
-                    context, UsageEvent.FEATURE_MULTI_FOLDER_WIDGETS, answer, UsageEvent.FROM_SETTINGS_BANNER
-                )
-            }
-            interestBanner = InterestBannerState.Hidden
+        onFeedbackDismiss = {
+            // The corner button ends the question like any answer, and is counted as its own.
+            FeedbackPrompt.answer(context, UsageEvent.ANSWER_DISMISSED)
+            feedbackBanner = false
         },
         onSelectVault = { vaultPicker.launch(null) },
         notesFolderName = notesDisplayName,
@@ -1155,10 +1150,9 @@ internal fun SetupScreenContent(
     onSelectNotesFolder: () -> Unit,
     folderDiagnosis: FolderDiagnosis? = null,
     onPickSubfolder: () -> Unit = {},
-    interestBanner: InterestBannerState = InterestBannerState.Hidden,
-    onInterestYes: () -> Unit = {},
-    onInterestNo: () -> Unit = {},
-    onInterestDismiss: () -> Unit = {},
+    feedbackBanner: Boolean = false,
+    onFeedbackThumb: (FeedbackThumbs) -> Unit = {},
+    onFeedbackDismiss: () -> Unit = {},
     extraNotes: List<ExtraNoteEntry> = emptyList(),
     onAddExtraNote: () -> Unit = {},
     onRemoveExtraNote: (ExtraNoteEntry) -> Unit = {},
@@ -1237,12 +1231,11 @@ internal fun SetupScreenContent(
             Spacer(modifier = Modifier.height(24.dp))
         }
 
-        if (interestBanner != InterestBannerState.Hidden) {
-            FeatureInterestBanner(
-                state = interestBanner,
-                onYes = onInterestYes,
-                onNo = onInterestNo,
-                onDismiss = onInterestDismiss
+        if (feedbackBanner) {
+            FeedbackBanner(
+                onUp = { onFeedbackThumb(FeedbackThumbs.Up) },
+                onDown = { onFeedbackThumb(FeedbackThumbs.Down) },
+                onDismiss = onFeedbackDismiss
             )
             Spacer(modifier = Modifier.height(24.dp))
         }

@@ -301,13 +301,6 @@
     <string name="whats_new_160_row">Os widgets podem encolher até uma única linha</string>
     <string name="whats_new_160_large">Uma pasta enorme não quebra mais o widget: ele mostra 60 notas e conta o resto</string>
     <string name="whats_new_160_starter">Ainda sem notas no celular? O guia cria uma pasta Notes com uma nota de exemplo</string>
-    <string name="feature_interest_title">Um widget separado para cada pasta?</string>
-    <string name="feature_interest_text">Você usaria widgets que mostram, cada um, uma pasta diferente?</string>
-    <string name="feature_interest_yes">Sim, eu usaria</string>
-    <string name="feature_interest_no">Não, obrigado</string>
-    <string name="feature_interest_thanks">Obrigado, anotado!</string>
-    <string name="feature_interest_close">Fechar</string>
-    <string name="feature_interest_anonymous">Sua resposta é enviada de forma anônima.</string>
     <string name="onboarding_starter_offer">Ainda não tenho notas neste celular</string>
     <string name="onboarding_starter_title">Comece com um exemplo</string>
     <string name="onboarding_starter_body">Sem problema. Vamos criar uma pasta chamada Notes em Documentos com uma nota de exemplo, para você ver como o widget fica. Na próxima tela, toque em \"Usar esta pasta\" e depois em \"Permitir\". Você pode trocar de pasta a qualquer momento em Configurações.</string>
@@ -332,4 +325,9 @@
     <string name="card_color_blue">Azul</string>
     <string name="card_color_lavender">Lavanda</string>
     <string name="card_color_custom">Personalizado</string>
+
+    <string name="feedback_prompt_title">Como o widget está funcionando para você?</string>
+    <string name="feedback_prompt_up">Funciona bem</string>
+    <string name="feedback_prompt_down">Não funciona bem</string>
+    <string name="feedback_prompt_close">Fechar</string>
 </resources>

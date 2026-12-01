@@ -297,13 +297,6 @@
     <string name="whats_new_160_row">ウィジェットを 1 行まで小さくできます</string>
     <string name="whats_new_160_large">巨大なフォルダでもウィジェットが壊れません。60 件を表示し、残りは件数で示します</string>
     <string name="whats_new_160_starter">スマホにまだノートがない場合は、ガイドがサンプルノート入りの Notes フォルダを作成します</string>
-    <string name="feature_interest_title">フォルダごとに別のウィジェット？</string>
-    <string name="feature_interest_text">それぞれ別のフォルダを表示するウィジェットを使いたいですか？</string>
-    <string name="feature_interest_yes">はい、使いたい</string>
-    <string name="feature_interest_no">いいえ</string>
-    <string name="feature_interest_thanks">ありがとうございます！</string>
-    <string name="feature_interest_close">閉じる</string>
-    <string name="feature_interest_anonymous">回答は匿名で送信されます。</string>
     <string name="onboarding_starter_offer">この端末にはまだノートがありません</string>
     <string name="onboarding_starter_title">サンプルから始めましょう</string>
     <string name="onboarding_starter_body">大丈夫です。ウィジェットの見た目を確認できるよう、ドキュメントに「Notes」というフォルダを作り、サンプルノートを入れます。次の画面で「このフォルダを使用」、続けて「許可」をタップしてください。フォルダは設定でいつでも変更できます。</string>
@@ -328,4 +321,9 @@
     <string name="card_color_blue">ブルー</string>
     <string name="card_color_lavender">ラベンダー</string>
     <string name="card_color_custom">カスタム</string>
+
+    <string name="feedback_prompt_title">ウィジェットの使い心地はいかがですか？</string>
+    <string name="feedback_prompt_up">良い</string>
+    <string name="feedback_prompt_down">良くない</string>
+    <string name="feedback_prompt_close">閉じる</string>
 </resources>

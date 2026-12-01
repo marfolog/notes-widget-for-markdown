@@ -23,7 +23,7 @@ class AfterNotePromptTest {
     @Test
     fun `a prompt that does not belong after a note shows nothing there`() {
         assertEquals(AfterNotePrompt.None, AfterNotePrompt.of(PromptIds.WHATS_NEW))
-        assertEquals(AfterNotePrompt.None, AfterNotePrompt.of(PromptIds.INTEREST_BANNER))
+        assertEquals(AfterNotePrompt.None, AfterNotePrompt.of(PromptIds.FEEDBACK_BANNER))
         assertEquals(AfterNotePrompt.None, AfterNotePrompt.of("something_else"))
     }
 

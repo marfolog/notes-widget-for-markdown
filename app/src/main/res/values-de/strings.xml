@@ -299,13 +299,6 @@
     <string name="whats_new_160_row">Widgets lassen sich auf eine einzige Zeile verkleinern</string>
     <string name="whats_new_160_large">Ein riesiger Ordner bringt das Widget nicht mehr zum Absturz: Es zeigt 60 Notizen und zählt den Rest</string>
     <string name="whats_new_160_starter">Noch keine Notizen auf dem Handy? Die Einrichtung legt einen Ordner Notes mit einer Beispielnotiz an</string>
-    <string name="feature_interest_title">Ein eigenes Widget für jeden Ordner?</string>
-    <string name="feature_interest_text">Würdest du Widgets nutzen, die jeweils einen anderen Ordner zeigen?</string>
-    <string name="feature_interest_yes">Ja, würde ich nutzen</string>
-    <string name="feature_interest_no">Nein, danke</string>
-    <string name="feature_interest_thanks">Danke, notiert!</string>
-    <string name="feature_interest_close">Schließen</string>
-    <string name="feature_interest_anonymous">Deine Antwort wird anonym gesendet.</string>
     <string name="onboarding_starter_offer">Ich habe noch keine Notizen auf diesem Handy</string>
     <string name="onboarding_starter_title">Starte mit einem Beispiel</string>
     <string name="onboarding_starter_body">Kein Problem. Wir legen in Dokumente einen Ordner namens Notes mit einer Beispielnotiz an, damit du siehst, wie das Widget aussieht. Tippe auf dem nächsten Bildschirm auf „Diesen Ordner verwenden“ und dann auf „Zulassen“. Den Ordner kannst du jederzeit in den Einstellungen wechseln.</string>
@@ -330,4 +323,9 @@
     <string name="card_color_blue">Blau</string>
     <string name="card_color_lavender">Lavendel</string>
     <string name="card_color_custom">Eigene</string>
+
+    <string name="feedback_prompt_title">Wie läuft das Widget für dich?</string>
+    <string name="feedback_prompt_up">Gefällt mir</string>
+    <string name="feedback_prompt_down">Gefällt mir nicht</string>
+    <string name="feedback_prompt_close">Schließen</string>
 </resources>

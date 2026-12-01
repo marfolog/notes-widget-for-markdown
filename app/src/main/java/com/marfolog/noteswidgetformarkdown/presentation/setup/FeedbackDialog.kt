@@ -52,10 +52,10 @@ private val FeedbackFormSaver = listSaver<FeedbackForm, Any?>(
 
 /** Holds the form across rotation and carries out the three ways out of the dialog. */
 @Composable
-internal fun FeedbackDialogHost(onClose: () -> Unit) {
+internal fun FeedbackDialogHost(initialThumbs: FeedbackThumbs? = null, onClose: () -> Unit) {
     val context = LocalContext.current
     val sender: FeedbackSendViewModel = viewModel()
-    var form by rememberSaveable(stateSaver = FeedbackFormSaver) { mutableStateOf(FeedbackForm()) }
+    var form by rememberSaveable(stateSaver = FeedbackFormSaver) { mutableStateOf(FeedbackForm(thumbs = initialThumbs)) }
     var errorRes by rememberSaveable { mutableStateOf<Int?>(null) }
 
     fun close(choice: String) {
